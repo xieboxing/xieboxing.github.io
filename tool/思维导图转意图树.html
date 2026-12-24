@@ -25,6 +25,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            padding-right: 80px;
         }
 
         .header h1 {
@@ -200,6 +201,18 @@
 
     <script>
         $(document).ready(function() {
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? ToolI18n.t(text) : text;
+        }
+
+        function dyn(zh, en) {
+            return isEn() ? en : tr(zh);
+        }
+
             // 自动聚焦左侧输入框
             $('#mindInput').focus();
 
@@ -417,7 +430,7 @@
              * 显示复制成功提示
              */
             function showCopySuccess(btnElement, originalText) {
-                $(btnElement).text('复制成功');
+                $(btnElement).text(dyn('复制成功', 'Copied!'));
                 setTimeout(function() {
                     $(btnElement).text(originalText);
                 }, 2000);
@@ -455,15 +468,31 @@
             // 复制思维导图按钮
             $('#copyMindBtn').click(function() {
                 const text = $('#mindInput').val();
-                copyToClipboard(text, this, '复制 思维导图');
+                copyToClipboard(text, this, dyn('复制 思维导图', 'Copy Mind Map'));
             });
 
             // 复制意图树按钮
             $('#copyIntentBtn').click(function() {
                 const text = $('#intentInput').val();
-                copyToClipboard(text, this, '复制 意图树');
+                copyToClipboard(text, this, dyn('复制 意图树', 'Copy Intent Tree'));
             });
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        "思维导图在线转换意图树": "Mind Map to Intent Tree Converter",
+        "清空": "Clear",
+        "思维导图（图元）": "Mind Map (Nodes)",
+        "复制 思维导图": "Copy Mind Map",
+        "请输入思维导图文本，使用制表符或4个空格缩进...": "Enter mind map text, indented with tabs or 4 spaces...",
+        "思维导图 转 意图树": "Mind Map → Intent Tree",
+        "意图树 转 思维导图": "Intent Tree → Mind Map",
+        "意图树（Intent Tree）": "Intent Tree",
+        "复制 意图树": "Copy Intent Tree",
+        "请输入意图树文本...": "Enter intent tree text..."
+};
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

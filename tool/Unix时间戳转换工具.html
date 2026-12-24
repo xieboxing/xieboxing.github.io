@@ -252,6 +252,18 @@
 <script>
     $(document).ready(function () {
 
+    function isEn() {
+        return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+    }
+
+    function tr(text) {
+        return window.ToolI18n ? ToolI18n.t(text) : text;
+    }
+
+    function dyn(zh, en) {
+        return isEn() ? en : tr(zh);
+    }
+
         // ================= 工具函数区 =================
 
         function formatBeijingTime(timestamp_ms) {
@@ -314,7 +326,7 @@
         function convertTsToTime() {
             let valStr = $('#ts-input').val().trim();
             if (valStr === '') {
-                showError($('#result-time'), '错误：请输入时间戳');
+                showError($('#result-time'), dyn('错误：请输入时间戳', 'Error: please enter a timestamp'));
                 return;
             }
             let ts = parseInt(valStr, 10);
@@ -336,7 +348,7 @@
                 $('#result-time').val(formattedTime).removeClass('text-error');
                 highlightInput($('#result-time'));
             } else {
-                showError($('#result-time'), '错误：无效的时间戳');
+                showError($('#result-time'), dyn('错误：无效的时间戳', 'Error: invalid timestamp'));
             }
         }
 
@@ -345,7 +357,7 @@
             let unit = $('#time-unit').val();
             let ms = parseBeijingTime(timeStr);
             if (isNaN(ms)) {
-                showError($('#result-ts'), '错误：时间格式应为 YYYY-MM-DD HH:mm:ss');
+                showError($('#result-ts'), dyn('错误：时间格式应为 YYYY-MM-DD HH:mm:ss', 'Error: format should be YYYY-MM-DD HH:mm:ss'));
                 return;
             }
             let resultTs = (unit === 's') ? Math.floor(ms / 1000) : ms;
@@ -379,13 +391,39 @@
         // 【新增优化核心逻辑】：点击当前时间戳，填充并自动转换
         $('#live-ts').on('click', function() {
             let val = $(this).text();
-            if (val !== '加载中...') {
+            if (val !== '加载中...' && val !== 'Loading...') {
                 $('#ts-input').val(val);
                 convertTsToTime();
             }
         });
+
+        // 语言切换后刷新结果区的错误提示
+        $(window).on('tool-lang-change', function() {
+            $('#ts-input').trigger('input');
+        });
     });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        'Unix时间戳双向转换工具': 'Unix Timestamp Converter',
+        'Unix时间戳 → 时间': 'Unix Timestamp → Time',
+        '时间 → Unix时间戳': 'Time → Unix Timestamp',
+        '时间戳': 'Timestamp',
+        '请输入时间戳': 'Enter a timestamp',
+        '单位': 'Unit',
+        '秒(s)': 'Seconds (s)',
+        '毫秒(ms)': 'Milliseconds (ms)',
+        '转换': 'Convert',
+        '当前时间戳': 'Current timestamp',
+        '点击自动填充并转换': 'Click to fill and convert',
+        '加载中...': 'Loading...',
+        '时间': 'Time',
+        '北京时间格式 (YYYY-MM-DD HH:mm:ss)': 'Beijing time (YYYY-MM-DD HH:mm:ss)',
+        'Unix时间戳结果': 'Unix timestamp result'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

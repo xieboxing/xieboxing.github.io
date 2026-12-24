@@ -322,6 +322,22 @@
             return $('<div>').text(str).html();
         }
 
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function isTw() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'zh-TW');
+        }
+
+        function L(zh, en) {
+            return isEn() ? en : zh;
+        }
+
+        function tw(text) {
+            return (isTw() && window.ToolI18n) ? ToolI18n.convertToTraditional(text) : text;
+        }
+
         // ================= 时区计算 =================
 
         // 常用时区中文名称（其余时区回退显示 IANA 城市名）
@@ -386,7 +402,74 @@
             'Pacific/Galapagos': '加拉帕戈斯（厄瓜多尔）', 'Pacific/Easter': '复活节岛（智利）'
         };
 
+        // 常用时区英文名称（未收录时回退为 IANA 城市名）
+        var ZONE_EN = {
+            'Asia/Shanghai': 'Beijing (China)', 'Asia/Urumqi': 'Urumqi (China)',
+            'Asia/Hong_Kong': 'Hong Kong', 'Asia/Macau': 'Macau', 'Asia/Taipei': 'Taipei',
+            'Asia/Tokyo': 'Tokyo (Japan)', 'Asia/Seoul': 'Seoul (South Korea)', 'Asia/Pyongyang': 'Pyongyang (North Korea)',
+            'Asia/Singapore': 'Singapore', 'Asia/Bangkok': 'Bangkok (Thailand)', 'Asia/Ho_Chi_Minh': 'Ho Chi Minh City (Vietnam)',
+            'Asia/Phnom_Penh': 'Phnom Penh (Cambodia)', 'Asia/Vientiane': 'Vientiane (Laos)', 'Asia/Yangon': 'Yangon (Myanmar)',
+            'Asia/Kuala_Lumpur': 'Kuala Lumpur (Malaysia)', 'Asia/Jakarta': 'Jakarta (Indonesia)', 'Asia/Makassar': 'Makassar (Indonesia)',
+            'Asia/Jayapura': 'Jayapura (Indonesia)', 'Asia/Manila': 'Manila (Philippines)', 'Asia/Brunei': 'Bandar Seri Begawan (Brunei)',
+            'Asia/Dhaka': 'Dhaka (Bangladesh)', 'Asia/Kolkata': 'New Delhi (India)', 'Asia/Calcutta': 'New Delhi (India)',
+            'Asia/Colombo': 'Colombo (Sri Lanka)', 'Asia/Kathmandu': 'Kathmandu (Nepal)', 'Asia/Karachi': 'Karachi (Pakistan)',
+            'Asia/Kabul': 'Kabul (Afghanistan)', 'Asia/Tashkent': 'Tashkent (Uzbekistan)', 'Asia/Almaty': 'Almaty (Kazakhstan)',
+            'Asia/Dushanbe': 'Dushanbe (Tajikistan)', 'Asia/Ashgabat': 'Ashgabat (Turkmenistan)', 'Asia/Bishkek': 'Bishkek (Kyrgyzstan)',
+            'Asia/Tehran': 'Tehran (Iran)', 'Asia/Baghdad': 'Baghdad (Iraq)', 'Asia/Riyadh': 'Riyadh (Saudi Arabia)',
+            'Asia/Dubai': 'Dubai (UAE)', 'Asia/Qatar': 'Doha (Qatar)', 'Asia/Kuwait': 'Kuwait City',
+            'Asia/Bahrain': 'Manama (Bahrain)', 'Asia/Muscat': 'Muscat (Oman)', 'Asia/Aden': 'Aden (Yemen)',
+            'Asia/Beirut': 'Beirut (Lebanon)', 'Asia/Damascus': 'Damascus (Syria)', 'Asia/Amman': 'Amman (Jordan)',
+            'Asia/Jerusalem': 'Jerusalem (Israel)', 'Asia/Hebron': 'Hebron (Palestine)', 'Asia/Baku': 'Baku (Azerbaijan)',
+            'Asia/Tbilisi': 'Tbilisi (Georgia)', 'Asia/Yerevan': 'Yerevan (Armenia)', 'Asia/Istanbul': 'Istanbul (Turkey)',
+            'Asia/Nicosia': 'Nicosia (Cyprus)', 'Asia/Ulaanbaatar': 'Ulaanbaatar (Mongolia)',
+            'Europe/Moscow': 'Moscow (Russia)', 'Europe/Kaliningrad': 'Kaliningrad (Russia)', 'Europe/Samara': 'Samara (Russia)',
+            'Asia/Yekaterinburg': 'Yekaterinburg (Russia)', 'Asia/Omsk': 'Omsk (Russia)', 'Asia/Novosibirsk': 'Novosibirsk (Russia)',
+            'Asia/Krasnoyarsk': 'Krasnoyarsk (Russia)', 'Asia/Irkutsk': 'Irkutsk (Russia)', 'Asia/Yakutsk': 'Yakutsk (Russia)',
+            'Asia/Vladivostok': 'Vladivostok (Russia)', 'Asia/Magadan': 'Magadan (Russia)', 'Asia/Kamchatka': 'Kamchatka (Russia)',
+            'Europe/Kyiv': 'Kyiv (Ukraine)', 'Europe/Kiev': 'Kyiv (Ukraine)', 'Europe/Minsk': 'Minsk (Belarus)',
+            'Europe/Chisinau': 'Chisinau (Moldova)', 'Europe/Warsaw': 'Warsaw (Poland)', 'Europe/Berlin': 'Berlin (Germany)',
+            'Europe/Paris': 'Paris (France)', 'Europe/London': 'London (UK)', 'Europe/Dublin': 'Dublin (Ireland)',
+            'Europe/Madrid': 'Madrid (Spain)', 'Europe/Lisbon': 'Lisbon (Portugal)', 'Europe/Rome': 'Rome (Italy)',
+            'Europe/Amsterdam': 'Amsterdam (Netherlands)', 'Europe/Brussels': 'Brussels (Belgium)', 'Europe/Vienna': 'Vienna (Austria)',
+            'Europe/Zurich': 'Zurich (Switzerland)', 'Europe/Stockholm': 'Stockholm (Sweden)', 'Europe/Oslo': 'Oslo (Norway)',
+            'Europe/Copenhagen': 'Copenhagen (Denmark)', 'Europe/Helsinki': 'Helsinki (Finland)', 'Europe/Athens': 'Athens (Greece)',
+            'Europe/Prague': 'Prague (Czechia)', 'Europe/Budapest': 'Budapest (Hungary)', 'Europe/Bucharest': 'Bucharest (Romania)',
+            'Europe/Sofia': 'Sofia (Bulgaria)', 'Europe/Belgrade': 'Belgrade (Serbia)', 'Europe/Zagreb': 'Zagreb (Croatia)',
+            'Europe/Ljubljana': 'Ljubljana (Slovenia)', 'Europe/Bratislava': 'Bratislava (Slovakia)', 'Europe/Riga': 'Riga (Latvia)',
+            'Europe/Vilnius': 'Vilnius (Lithuania)', 'Europe/Tallinn': 'Tallinn (Estonia)', 'Atlantic/Reykjavik': 'Reykjavik (Iceland)',
+            'Europe/Luxembourg': 'Luxembourg', 'Europe/Monaco': 'Monaco', 'Europe/Malta': 'Malta',
+            'Africa/Cairo': 'Cairo (Egypt)', 'Africa/Johannesburg': 'Johannesburg (South Africa)', 'Africa/Lagos': 'Lagos (Nigeria)',
+            'Africa/Nairobi': 'Nairobi (Kenya)', 'Africa/Addis_Ababa': 'Addis Ababa (Ethiopia)', 'Africa/Casablanca': 'Casablanca (Morocco)',
+            'Africa/Algiers': 'Algiers (Algeria)', 'Africa/Tunis': 'Tunis (Tunisia)', 'Africa/Tripoli': 'Tripoli (Libya)',
+            'Africa/Khartoum': 'Khartoum (Sudan)', 'Africa/Accra': 'Accra (Ghana)', 'Africa/Dar_es_Salaam': 'Dar es Salaam (Tanzania)',
+            'Africa/Kinshasa': 'Kinshasa (DR Congo)', 'Africa/Luanda': 'Luanda (Angola)', 'Africa/Dakar': 'Dakar (Senegal)',
+            'Africa/Abidjan': 'Abidjan (Ivory Coast)', 'Africa/Maputo': 'Maputo (Mozambique)', 'Africa/Harare': 'Harare (Zimbabwe)',
+            'Africa/Kampala': 'Kampala (Uganda)', 'Indian/Mauritius': 'Mauritius', 'Indian/Maldives': 'Maldives',
+            'America/New_York': 'New York (US Eastern)', 'America/Chicago': 'Chicago (US Central)', 'America/Denver': 'Denver (US Mountain)',
+            'America/Los_Angeles': 'Los Angeles (US Pacific)', 'America/Anchorage': 'Anchorage (US Alaska)', 'America/Phoenix': 'Phoenix (US Arizona)',
+            'Pacific/Honolulu': 'Honolulu (US Hawaii)', 'America/Toronto': 'Toronto (Canada Eastern)', 'America/Vancouver': 'Vancouver (Canada Pacific)',
+            'America/Edmonton': 'Edmonton (Canada Mountain)', 'America/Winnipeg': 'Winnipeg (Canada Central)', 'America/Halifax': 'Halifax (Canada)',
+            'America/St_Johns': "St. John's (Canada)", 'America/Mexico_City': 'Mexico City (Mexico)', 'America/Tijuana': 'Tijuana (Mexico)',
+            'America/Guatemala': 'Guatemala City', 'America/Costa_Rica': 'San Jose (Costa Rica)', 'America/Panama': 'Panama City',
+            'America/Havana': 'Havana (Cuba)', 'America/Jamaica': 'Kingston (Jamaica)', 'America/Santo_Domingo': 'Santo Domingo (Dominican Republic)',
+            'America/Puerto_Rico': 'San Juan (Puerto Rico)', 'America/Bogota': 'Bogota (Colombia)', 'America/Lima': 'Lima (Peru)',
+            'America/Caracas': 'Caracas (Venezuela)', 'America/Santiago': 'Santiago (Chile)', 'America/Argentina/Buenos_Aires': 'Buenos Aires (Argentina)',
+            'America/Sao_Paulo': 'Sao Paulo (Brazil)', 'America/Manaus': 'Manaus (Brazil)', 'America/Montevideo': 'Montevideo (Uruguay)',
+            'America/Asuncion': 'Asuncion (Paraguay)', 'America/La_Paz': 'La Paz (Bolivia)', 'America/Guayaquil': 'Guayaquil (Ecuador)',
+            'Australia/Sydney': 'Sydney (Australia)', 'Australia/Adelaide': 'Adelaide (Australia)', 'Australia/Brisbane': 'Brisbane (Australia)',
+            'Australia/Darwin': 'Darwin (Australia)', 'Australia/Perth': 'Perth (Australia)', 'Australia/Hobart': 'Hobart (Australia)',
+            'Pacific/Auckland': 'Auckland (New Zealand)', 'Pacific/Chatham': 'Chatham Islands (New Zealand)', 'Pacific/Fiji': 'Suva (Fiji)',
+            'Pacific/Port_Moresby': 'Port Moresby (Papua New Guinea)', 'Pacific/Guam': 'Guam', 'Pacific/Tahiti': 'Papeete (French Polynesia)',
+            'Pacific/Tongatapu': "Nuku'alofa (Tonga)", 'Pacific/Apia': 'Apia (Samoa)', 'Pacific/Noumea': 'Noumea (New Caledonia)',
+            'Pacific/Galapagos': 'Galapagos (Ecuador)', 'Pacific/Easter': 'Easter Island (Chile)'
+        };
+
         var WEEKDAY_CN = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        var WEEKDAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+        function weekdayName(dow) {
+            return isEn() ? WEEKDAY_EN[dow] : tw(WEEKDAY_CN[dow]);
+        }
 
         // 浏览器内置全部 IANA 时区（旧浏览器回退到常用列表）
         var ALL_ZONES = (function () {
@@ -419,11 +502,15 @@
         })();
 
         function getZoneLabel(iana) {
-            if (ZONE_CN[iana]) return ZONE_CN[iana];
-            if (iana === 'UTC') return 'UTC 协调世界时';
+            if (isEn()) {
+                if (ZONE_EN[iana]) return ZONE_EN[iana];
+                if (iana === 'UTC') return 'UTC (Coordinated Universal Time)';
+                return iana.split('/').pop().replace(/_/g, ' ');
+            }
+            if (ZONE_CN[iana]) return tw(ZONE_CN[iana]);
+            if (iana === 'UTC') return tw('UTC 协调世界时');
             // 未收录中文名时，用 IANA 城市名兜底
-            var city = iana.split('/').pop().replace(/_/g, ' ');
-            return city;
+            return iana.split('/').pop().replace(/_/g, ' ');
         }
 
         var formatterCache = {};
@@ -488,7 +575,7 @@
             var d = new Date(Date.UTC(p.year, p.month - 1, p.day));
             return {
                 parts: p,
-                weekday: WEEKDAY_CN[d.getUTCDay()],
+                weekday: weekdayName(d.getUTCDay()),
                 date: p.year + '-' + pad(p.month) + '-' + pad(p.day),
                 time: pad(p.hour) + ':' + pad(p.minute) + ':' + pad(p.second),
                 full: p.year + '-' + pad(p.month) + '-' + pad(p.day) + ' ' + pad(p.hour) + ':' + pad(p.minute) + ':' + pad(p.second)
@@ -513,17 +600,24 @@
         function initTimezoneSelects() {
             var $source = $('#tz-source');
             var $target = $('#tz-target');
+            var keepSource = $source.val() || 'Asia/Shanghai';
+            var keepTarget = $target.val() || 'America/New_York';
+            $source.empty();
+            $target.empty();
+            var locale = isEn() ? 'en' : (isTw() ? 'zh-Hant' : 'zh-CN');
             var sorted = ALL_ZONES.slice().sort(function (a, b) {
-                return getZoneLabel(a).localeCompare(getZoneLabel(b), 'zh-CN');
+                return getZoneLabel(a).localeCompare(getZoneLabel(b), locale);
             });
+            var openParen = isEn() ? ' (' : '（';
+            var closeParen = isEn() ? ')' : '）';
             sorted.forEach(function (iana) {
                 var label = getZoneLabel(iana);
-                var text = (label === iana ? iana : label + '（' + iana + '）');
+                var text = (label === iana || iana === 'UTC') ? label : label + openParen + iana + closeParen;
                 $source.append($('<option>').val(iana).text(text));
                 $target.append($('<option>').val(iana).text(text));
             });
-            $source.val('Asia/Shanghai');
-            $target.val('America/New_York');
+            $source.val(keepSource);
+            $target.val(keepTarget);
         }
 
         // 用指定时区的当前时间填充输入框
@@ -542,7 +636,7 @@
             var targetTz = $('#tz-target').val();
             var p = parseLocalInput(val);
             if (!p) {
-                $('#tz-error').text('请选择有效的日期时间');
+                $('#tz-error').text(L('请选择有效的日期时间', 'Please select a valid date and time'));
                 $('#tz-target-time').text('-');
                 $('#tz-meta').text('');
                 $('.tz-table tbody').empty();
@@ -558,25 +652,34 @@
 
             var diffText;
             if (diffMin === 0) {
-                diffText = '两地时间相同（无时差）';
+                diffText = L('两地时间相同（无时差）', 'Both zones have the same time (no difference)');
             } else {
                 var absDiff = Math.abs(diffMin);
                 var h = Math.floor(absDiff / 60);
                 var m = absDiff % 60;
-                var dur = (h ? h + ' 小时' : '') + (m ? (h ? ' ' : '') + m + ' 分钟' : '');
-                diffText = '目标时区比源时区' + (diffMin > 0 ? '快 ' : '慢 ') + dur;
+                if (isEn()) {
+                    var durEn = (h ? h + ' hour' + (h > 1 ? 's' : '') : '') +
+                        (m ? (h ? ' ' : '') + m + ' minute' + (m > 1 ? 's' : '') : '');
+                    diffText = 'Target zone is ' + (diffMin > 0 ? 'ahead of' : 'behind') + ' source zone by ' + durEn;
+                } else {
+                    var dur = (h ? h + ' 小时' : '') + (m ? (h ? ' ' : '') + m + ' 分钟' : '');
+                    diffText = '目标时区比源时区' + (diffMin > 0 ? '快 ' : '慢 ') + dur;
+                }
             }
 
+            var openParen = isEn() ? ' (' : '（';
+            var closeParen = isEn() ? ')' : '）';
             $('#tz-target-label').text(
-                '目标时区：' + getZoneLabel(targetTz) + '（' + targetTz + '）'
+                L('目标时区：', 'Target zone: ') + getZoneLabel(targetTz) + openParen + targetTz + closeParen
             );
             $('#tz-target-time').text(
                 targetInfo.date + ' ' + targetInfo.time + ' ' + targetInfo.weekday
             );
+            var sep = isEn() ? ' | ' : '　|　';
             $('#tz-meta').html(
-                '源时间：' + htmlEscape(getZoneLabel(srcTz) + ' ' + srcInfo.full + ' ' + srcInfo.weekday + '（' + formatOffset(srcOffset) + '）') + '<br>' +
-                '目标时区偏移：' + formatOffset(targetOffset) + '　|　' + htmlEscape(diffText) + '<br>' +
-                'UTC 时间：' + htmlEscape(formatZoneDateTime(ts, 'UTC').full) + '　|　Unix 时间戳：' + Math.floor(ts / 1000)
+                L('源时间：', 'Source time: ') + htmlEscape(getZoneLabel(srcTz) + ' ' + srcInfo.full + ' ' + srcInfo.weekday + openParen + formatOffset(srcOffset) + closeParen) + '<br>' +
+                L('目标时区偏移：', 'Target offset: ') + formatOffset(targetOffset) + sep + htmlEscape(diffText) + '<br>' +
+                L('UTC 时间：', 'UTC time: ') + htmlEscape(formatZoneDateTime(ts, 'UTC').full) + sep + L('Unix 时间戳：', 'Unix timestamp: ') + Math.floor(ts / 1000)
             );
 
             // 全球时区对照：按当前换算时刻计算所有时区的当地时间与偏移
@@ -594,11 +697,12 @@
                     offset: offset,
                     offsetText: offsetText,
                     timeText: info.date.slice(5) + ' ' + info.time.slice(0, 5),
-                    searchText: (label + ' ' + iana + ' ' + offsetText + ' utc' + shortOffset + ' gmt' + shortOffset).toLowerCase()
+                    searchText: (label + ' ' + iana + ' ' + (ZONE_CN[iana] || '') + ' ' + (ZONE_EN[iana] || '') + ' ' + offsetText + ' utc' + shortOffset + ' gmt' + shortOffset).toLowerCase()
                 };
             }).sort(function (a, b) {
                 if (a.offset !== b.offset) return a.offset - b.offset;
-                return a.label.localeCompare(b.label, 'zh-CN');
+                var locale = isEn() ? 'en' : (isTw() ? 'zh-Hant' : 'zh-CN');
+                return a.label.localeCompare(b.label, locale);
             });
 
             renderZoneTable();
@@ -621,7 +725,8 @@
                 }
                 matched++;
                 var display = htmlEscape(row.label);
-                if (row.iana !== 'UTC' && !ZONE_CN[row.iana]) {
+                var hasFriendly = isEn() ? !!ZONE_EN[row.iana] : !!ZONE_CN[row.iana];
+                if (row.iana !== 'UTC' && !hasFriendly) {
                     display += '<span class="iana">' + htmlEscape(row.iana) + '</span>';
                 }
                 html.push(
@@ -634,11 +739,11 @@
             });
 
             if (matched === 0) {
-                $('#tz-table-body').html('<tr><td colspan="3" class="tz-empty">未找到匹配的时区</td></tr>');
+                $('#tz-table-body').html('<tr><td colspan="3" class="tz-empty">' + L('未找到匹配的时区', 'No matching time zones found') + '</td></tr>');
             } else {
                 $('#tz-table-body').html(html.join(''));
             }
-            $('#tz-count').text('显示 ' + matched + ' / ' + zoneRows.length + ' 个时区');
+            $('#tz-count').text(L('显示 ' + matched + ' / ' + zoneRows.length + ' 个时区', 'Showing ' + matched + ' / ' + zoneRows.length + ' time zones'));
         }
 
         // ================= 初始化与事件绑定 =================
@@ -670,9 +775,38 @@
             calcTimezone();
         });
 
+        // 切换语言后重建下拉选项并重新计算
+        $(window).on('tool-lang-change', function () {
+            initTimezoneSelects();
+            calcTimezone();
+        });
+
         calcTimezone();
     });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        '时区转换工具 - 全球时区时间转换与时差计算': 'Time Zone Converter - Global Time Zone Conversion & Time Difference',
+        '时区转换': 'Time Zone Converter',
+        '全球常用时区时间互转，自动处理夏令时，实时计算时差': 'Convert times across major world time zones, with automatic DST handling and real-time time difference.',
+        '时区转换 / 时差计算': 'Time Zone Conversion / Time Difference',
+        '日期时间': 'Date & Time',
+        '源时区': 'Source Time Zone',
+        '目标时区': 'Target Time Zone',
+        '转换': 'Convert',
+        '使用当前时间': 'Use Current Time',
+        '交换时区': 'Swap Zones',
+        '目标时区时间': 'Time in Target Zone',
+        '全球时区对照': 'World Time Zones',
+        '搜索国家/地区/城市/时区，如：纽约、英国、+8、America': 'Search country / region / city / time zone, e.g. New York, UK, +8, America',
+        '时区 / 地区': 'Time Zone / Region',
+        '当地时间': 'Local Time',
+        'UTC 偏移': 'UTC Offset',
+        '共收录浏览器内置的全部 IANA 时区，自动处理夏令时；点击任意一行可设为目标时区。': 'Includes all IANA time zones built into your browser, with automatic DST handling; click any row to set it as the target zone.'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

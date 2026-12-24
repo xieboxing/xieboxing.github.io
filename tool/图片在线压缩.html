@@ -218,6 +218,18 @@
 
 <script>
     $(document).ready(function() {
+    function isEn() {
+        return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+    }
+
+    function tr(text) {
+        return window.ToolI18n ? ToolI18n.t(text) : text;
+    }
+
+    function dyn(zh, en) {
+        return isEn() ? en : tr(zh);
+    }
+
         let fileStack = []; // 存储 {id, file, compressedBlob, url}
         let debounceTimer;
 
@@ -267,11 +279,11 @@
 
             for (let file of files) {
                 if (fileStack.length >= 10) {
-                    alert('单次最多处理10张图片');
+                    alert(dyn('单次最多处理10张图片', 'Up to 10 images per batch'));
                     break;
                 }
                 if (!validTypes.includes(file.type)) {
-                    alert(`文件 "${file.name}" 格式暂不支持`);
+                    alert(dyn(`文件 "${file.name}" 格式暂不支持`, `File "${file.name}" format is not supported`));
                     continue;
                 }
                 
@@ -337,16 +349,16 @@
                 const ratio = (((item.original.size - compressedSize) / item.original.size) * 100).toFixed(0);
                 
                 let statusTag = item.isOptimized 
-                    ? `<span class="status-tag tag-success">节省 ${ratio}%</span>` 
-                    : `<span class="status-tag tag-info">已是最小体积</span>`;
+                    ? `<span class="status-tag tag-success">${dyn('节省 ' + ratio + '%', 'Saved ' + ratio + '%')}</span>` 
+                    : `<span class="status-tag tag-info">${dyn('已是最小体积', 'Already smallest')}</span>`;
                 
                 if (item.error) {
                     $imageList.append(`
                         <div class="image-card">
-                            <div class="preview-box">无预览</div>
+                            <div class="preview-box">${dyn('无预览', 'No preview')}</div>
                             <div class="info-box">
-                                <p class="sub-text">原: ${formatBytes(item.original.size)}</p>
-                                <div class="tag-error">❌ 压缩异常: 格式可能不支持</div>
+                                <p class="sub-text">${dyn('原', 'Original')}: ${formatBytes(item.original.size)}</p>
+                                <div class="tag-error">${dyn('❌ 压缩异常: 格式可能不支持', '❌ Compression error: format may be unsupported')}</div>
                                 <div class="card-actions">
                                     <button class="btn-delete" onclick="removeItem(${item.id})">🗑️</button>
                                 </div>
@@ -362,10 +374,10 @@
                             <img src="${item.url}">
                         </div>
                         <div class="info-box">
-                            <div class="info-row">📄 原: ${formatBytes(item.original.size)}</div>
-                            <div class="info-row">📦 压缩后: ${formatBytes(compressedSize)} ${statusTag}</div>
+                            <div class="info-row">📄 ${dyn('原', 'Original')}: ${formatBytes(item.original.size)}</div>
+                            <div class="info-row">📦 ${dyn('压缩后', 'Compressed')}: ${formatBytes(compressedSize)} ${statusTag}</div>
                             <div class="card-actions">
-                                <button class="btn-download" onclick="downloadOne(${item.id})">⬇️ 下载</button>
+                                <button class="btn-download" onclick="downloadOne(${item.id})">⬇️ ${dyn('下载', 'Download')}</button>
                                 <button class="btn-delete" onclick="removeItem(${item.id})">🗑️</button>
                             </div>
                         </div>
@@ -397,6 +409,12 @@
             saveAs(content, "images_package.zip");
         });
 
+        // 切换语言后刷新动态文案
+        $(window).on('tool-lang-change', function() {
+            $('#main-loader').text(dyn('压缩中...', 'Compressing...'));
+            if (fileStack.length > 0) renderGrid();
+        });
+
         function formatBytes(bytes) {
             if (bytes === 0) return '0 B';
             const k = 1024;
@@ -407,5 +425,20 @@
     });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        '图片在线压缩工具-创造AI': 'Image Compressor - ChuangZao AI',
+        '图片在线压缩工具': 'Online Image Compressor',
+        '压缩中...': 'Compressing...',
+        '将图片拖到此处，或点击上传': 'Drag images here, or click to upload',
+        '支持 jpg, png, gif 格式': 'Supports jpg, png, gif formats',
+        '上传后会立即进行压缩，支持逐张添加，也支持批量添加，最多10张图片': 'Compression starts right after upload. Add images one by one or in batches, up to 10 images.',
+        '(本工具基于浏览器来读取数据，文件不会上传至我们的服务器，请放心使用！)': '(This tool reads files in your browser; files are never uploaded to our servers — use with confidence!)',
+        '压缩率': 'Quality',
+        '📦 打包下载 ZIP': '📦 Download All as ZIP'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

@@ -539,11 +539,24 @@
     
     <script>
         $(document).ready(function() {
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function tr(text) {
+                return window.ToolI18n ? ToolI18n.t(text) : text;
+            }
+
+            function dyn(zh, en) {
+                return isEn() ? en : tr(zh);
+            }
+
             // 全局变量
             let selectedFiles = [];
             let currentAlgorithm = 'MD5';
             let isCalculating = false;
             let cancelCalculation = false;
+            let lastResults = [];
             
             // 初始化
             init();
@@ -626,7 +639,7 @@
                 window.addEventListener('beforeunload', function(e) {
                     if (isCalculating) {
                         e.preventDefault();
-                        e.returnValue = '计算正在进行中，确定要离开吗？';
+                        e.returnValue = dyn('计算正在进行中，确定要离开吗？', 'Calculation in progress, are you sure you want to leave?');
                         return e.returnValue;
                     }
                 });
@@ -661,14 +674,14 @@
                 for (let i = 0; i < selectedFiles.length; i++) {
                     const file = selectedFiles[i];
                     const fileSize = formatFileSize(file.size);
-                    const fileType = file.type || '未知类型';
+                    const fileType = file.type || dyn('未知类型', 'Unknown type');
                     
                     const fileItem = $('<div class="file-item"></div>');
                     const fileInfo = $('<div class="file-info"></div>');
                     fileInfo.append(`<div class="file-name">${escapeHtml(file.name)}</div>`);
                     fileInfo.append(`<div class="file-details">${fileSize} | ${fileType}</div>`);
                     
-                    const removeBtn = $('<button class="btn-remove-file">删除</button>');
+                    const removeBtn = $('<button class="btn-remove-file">' + dyn('删除', 'Remove') + '</button>');
                     removeBtn.on('click', function() {
                         selectedFiles.splice(i, 1);
                         renderFileList();
@@ -679,7 +692,7 @@
                     fileList.append(fileItem);
                 }
                 
-                const clearAllBtn = $('<button class="btn-clear-all">清空全部文件</button>');
+                const clearAllBtn = $('<button class="btn-clear-all">' + dyn('清空全部文件', 'Clear All Files') + '</button>');
                 clearAllBtn.on('click', function() {
                     selectedFiles = [];
                     renderFileList();
@@ -710,7 +723,7 @@
                         }
                         
                         const file = selectedFiles[i];
-                        updateProgress((i / totalFiles) * 100, `正在计算: ${escapeHtml(file.name)} (${i+1}/${totalFiles})`);
+                        updateProgress((i / totalFiles) * 100, dyn('正在计算: ', 'Calculating: ') + `${escapeHtml(file.name)} (${i+1}/${totalFiles})`);
                         
                         const hash = await calculateFileHash(file, currentAlgorithm);
                         results.push({
@@ -721,12 +734,12 @@
                     }
                     
                     if (!cancelCalculation) {
-                        updateProgress(100, '计算完成');
+                        updateProgress(100, dyn('计算完成', 'Calculation complete'));
                         renderResults(results);
                     }
                 } catch (error) {
                     console.error('计算哈希值时出错:', error);
-                    showToast('计算出错: ' + error.message);
+                    showToast(dyn('计算出错: ', 'Calculation error: ') + error.message);
                 } finally {
                     isCalculating = false;
                     $('#btnCalculate').prop('disabled', false);
@@ -746,12 +759,12 @@
                         const reader = new FileReader();
                         
                         reader.onerror = function() {
-                            reject(new Error('文件读取失败'));
+                            reject(new Error(dyn('文件读取失败', 'Failed to read file')));
                         };
                         
                         reader.onload = function(e) {
                             if (cancelCalculation) {
-                                reject(new Error('计算已取消'));
+                                reject(new Error(dyn('计算已取消', 'Calculation cancelled')));
                                 return;
                             }
                             
@@ -761,7 +774,7 @@
                             // 更新进度
                             const fileProgress = (currentChunk / chunks) * 100;
                             const totalProgress = ((selectedFiles.indexOf(file) + fileProgress / 100) / selectedFiles.length) * 100;
-                            updateProgress(totalProgress, `正在计算: ${escapeHtml(file.name)} (${Math.round(fileProgress)}%)`);
+                            updateProgress(totalProgress, dyn('正在计算: ', 'Calculating: ') + `${escapeHtml(file.name)} (${Math.round(fileProgress)}%)`);
                             
                             if (currentChunk < chunks) {
                                 loadNextChunk();
@@ -782,12 +795,12 @@
                         const reader = new FileReader();
                         
                         reader.onerror = function() {
-                            reject(new Error('文件读取失败'));
+                            reject(new Error(dyn('文件读取失败', 'Failed to read file')));
                         };
                         
                         reader.onload = function(e) {
                             if (cancelCalculation) {
-                                reject(new Error('计算已取消'));
+                                reject(new Error(dyn('计算已取消', 'Calculation cancelled')));
                                 return;
                             }
                             
@@ -820,17 +833,17 @@
                                 hash = CryptoJS.algo.SHA512.create();
                                 break;
                             default:
-                                reject(new Error('不支持的算法: ' + algorithm));
+                                reject(new Error(dyn('不支持的算法: ', 'Unsupported algorithm: ') + algorithm));
                                 return;
                         }
                         
                         reader.onerror = function() {
-                            reject(new Error('文件读取失败'));
+                            reject(new Error(dyn('文件读取失败', 'Failed to read file')));
                         };
                         
                         reader.onload = function(e) {
                             if (cancelCalculation) {
-                                reject(new Error('计算已取消'));
+                                reject(new Error(dyn('计算已取消', 'Calculation cancelled')));
                                 return;
                             }
                             
@@ -842,7 +855,7 @@
                             // 更新进度
                             const fileProgress = (currentChunk / chunks) * 100;
                             const totalProgress = ((selectedFiles.indexOf(file) + fileProgress / 100) / selectedFiles.length) * 100;
-                            updateProgress(totalProgress, `正在计算: ${escapeHtml(file.name)} (${Math.round(fileProgress)}%)`);
+                            updateProgress(totalProgress, dyn('正在计算: ', 'Calculating: ') + `${escapeHtml(file.name)} (${Math.round(fileProgress)}%)`);
                             
                             if (currentChunk < chunks) {
                                 loadNextChunk();
@@ -865,6 +878,7 @@
             
             // 渲染结果
             function renderResults(results) {
+                lastResults = results;
                 const resultsContainer = $('#resultsContainer');
                 const resultsList = $('#resultsList');
                 resultsList.empty();
@@ -874,12 +888,13 @@
                     const resultItem = $('<div class="result-item"></div>');
                     
                     resultItem.append(`<div class="result-file-name">${escapeHtml(result.file.name)}</div>`);
-                    resultItem.append(`<div class="result-algorithm">算法: ${result.algorithm}</div>`);
+                    const algDiv = $('<div class="result-algorithm"></div>').attr('data-alg', result.algorithm).text(dyn('算法: ', 'Algorithm: ') + result.algorithm);
+                    resultItem.append(algDiv);
                     
                     const hashContainer = $('<div class="result-hash-container"></div>');
                     hashContainer.append(`<div class="result-hash">${result.hash}</div>`);
                     
-                    const copyBtn = $('<button class="btn-copy">复制</button>');
+                    const copyBtn = $('<button class="btn-copy">' + dyn('复制', 'Copy') + '</button>');
                     copyBtn.on('click', function() {
                         copyToClipboard(result.hash, '哈希值已复制到剪贴板');
                     });
@@ -904,9 +919,9 @@
                 let text = '';
                 $('.result-item').each(function() {
                     const fileName = $(this).find('.result-file-name').text();
-                    const algorithm = $(this).find('.result-algorithm').text().replace('算法: ', '');
+                    const algorithm = $(this).find('.result-algorithm').attr('data-alg') || $(this).find('.result-algorithm').text().replace(/^(算法:|Algorithm:)\s*/, '');
                     const hash = $(this).find('.result-hash').text();
-                    text += `文件名: ${fileName}\n算法: ${algorithm}\n哈希值: ${hash}\n\n`;
+                    text += `${dyn('文件名: ', 'File: ')}${fileName}\n${dyn('算法: ', 'Algorithm: ')}${algorithm}\n${dyn('哈希值: ', 'Hash: ')}${hash}\n\n`;
                 });
                 
                 copyToClipboard(text.trim(), '全部结果已复制到剪贴板');
@@ -975,10 +990,16 @@
                 updateProgress(0, '0%');
             }
             
+            // 切换语言后刷新动态文案
+            $(window).on('tool-lang-change', function() {
+                if (selectedFiles.length > 0) renderFileList();
+                if (lastResults.length > 0 && $('#resultsContainer').is(':visible')) renderResults(lastResults);
+            });
+
             // 显示Toast提示
             function showToast(message) {
                 const toast = $('#toast');
-                toast.text(message);
+                toast.text(tr(message));
                 toast.addClass('show');
                 
                 setTimeout(function() {
@@ -1005,5 +1026,40 @@
             }
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        '文件哈希Hash在线计算工具': 'Online File Hash Calculator',
+        '拖放文件到此处或': 'Drag and drop files here or',
+        '选择文件': 'Choose Files',
+        '文件处理完全在浏览器中进行，不会上传到服务器': 'Files are processed entirely in your browser and never uploaded to a server',
+        '选择哈希算法:': 'Choose a hash algorithm:',
+        '计算哈希值': 'Calculate Hash',
+        '重置': 'Reset',
+        '取消计算': 'Cancel',
+        '计算结果': 'Results',
+        '一键复制全部结果': 'Copy All Results',
+        '本工具所有哈希计算均在用户本地浏览器中完成，文件不会上传到任何服务器，全程保障文件数据安全；支持全格式文件哈希计算，覆盖MD5、SHA全系列、CRC32等主流哈希算法。': 'All hash calculations run locally in your browser and files are never uploaded to any server, keeping your data safe. Supports hashing any file type with mainstream algorithms including MD5, the SHA family, and CRC32.',
+        '请先选择需要计算哈希的文件': 'Please select files to hash first',
+        '未知类型': 'Unknown type',
+        '删除': 'Remove',
+        '清空全部文件': 'Clear All Files',
+        '计算完成': 'Calculation complete',
+        '计算已取消': 'Calculation cancelled',
+        '文件读取失败': 'Failed to read file',
+        '不支持的算法: ': 'Unsupported algorithm: ',
+        '计算出错: ': 'Calculation error: ',
+        '正在计算: ': 'Calculating: ',
+        '算法: ': 'Algorithm: ',
+        '文件名: ': 'File: ',
+        '哈希值: ': 'Hash: ',
+        '复制': 'Copy',
+        '哈希值已复制到剪贴板': 'Hash copied to clipboard',
+        '全部结果已复制到剪贴板': 'All results copied to clipboard',
+        '复制失败，请手动复制': 'Copy failed, please copy manually',
+        '计算正在进行中，确定要离开吗？': 'Calculation in progress, are you sure you want to leave?'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

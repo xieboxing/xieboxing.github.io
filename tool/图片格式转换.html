@@ -612,6 +612,18 @@
 
     <script>
         $(document).ready(function() {
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function tr(text) {
+                return window.ToolI18n ? ToolI18n.t(text) : text;
+            }
+
+            function dyn(zh, en) {
+                return isEn() ? en : tr(zh);
+            }
+
             // 存储上传的文件
             let uploadedFiles = [];
             // 存储转换后的图片
@@ -722,7 +734,7 @@
                     const ext = getFileExtension(file.name).toLowerCase();
                     
                     if (!supportedFormats.includes(ext)) {
-                        showToast('文件 ' + file.name + ' 格式不支持');
+                        showToast(dyn('文件 ', 'File ') + file.name + dyn(' 格式不支持', ' format is not supported'));
                         continue;
                     }
 
@@ -759,7 +771,7 @@
                     fileInfo.append('<div class="file-name">' + fileObj.name + '</div>');
                     fileInfo.append('<div class="file-size">' + formatFileSize(fileObj.size) + '</div>');
                     
-                    const deleteBtn = $('<div class="file-delete">删除</div>');
+                    const deleteBtn = $('<div class="file-delete">' + dyn('删除', 'Delete') + '</div>');
                     deleteBtn.on('click', function() {
                         uploadedFiles.splice(index, 1);
                         renderFileList();
@@ -924,12 +936,17 @@
             // 显示Toast
             function showToast(message) {
                 const toast = $('#toast');
-                toast.text(message);
+                toast.text(tr(message));
                 toast.addClass('show');
                 setTimeout(function() {
                     toast.removeClass('show');
                 }, 3000);
             }
+
+            // 切换语言后刷新文件列表中的动态文案
+            $(window).on('tool-lang-change', function() {
+                if (uploadedFiles.length > 0) renderFileList();
+            });
 
             // 显示加载
             function showLoading() {
@@ -942,5 +959,27 @@
             }
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        '在线图片格式转换器': 'Online Image Format Converter',
+        '点击选择文件': 'Choose Files',
+        '请上传需要转换的图片，支持JPG,JPEG,PNG,BMP,ICON,GIF,TIF,TIFF,EMF,WMF格式': 'Upload images to convert. Supported formats: JPG, JPEG, PNG, BMP, ICON, GIF, TIF, TIFF, EMF, WMF',
+        '自定义设置转换如下': 'Conversion Settings',
+        '选择转换格式': 'Target Format',
+        '输出图片名称': 'Output File Name',
+        '请输入图片名称': 'Enter an image name',
+        '开始转换': 'Start Converting',
+        '重置全部': 'Reset All',
+        '转换结果': 'Conversion Results',
+        '单张下载': 'Download Image',
+        '批量打包下载': 'Download All as ZIP',
+        '本工具支持多种图片格式互转，所有转换均在浏览器本地完成，保护您的隐私安全': 'Convert between many image formats. All conversions run locally in your browser to protect your privacy.',
+        '删除': 'Delete',
+        '请先上传需要转换的图片': 'Please upload images to convert first',
+        '格式不支持': 'format is not supported'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

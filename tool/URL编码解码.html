@@ -262,6 +262,18 @@
 
 <script>
     $(document).ready(function() {
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? ToolI18n.t(text) : text;
+        }
+
+        function dyn(zh, en) {
+            return isEn() ? en : tr(zh);
+        }
+
         // 缓存 DOM 元素，提高性能
         const $inputArea = $('#inputArea');
         const $outputArea = $('#outputArea');
@@ -299,7 +311,7 @@
                     return processSingleLine(text, action, mode);
                 }
             } catch (e) {
-                return '处理出错：请检查输入格式是否正确。';
+                return dyn('处理出错：请检查输入格式是否正确。', 'Processing error: please check the input format.');
             }
         }
 
@@ -379,14 +391,14 @@
         $('#copyBtn').on('click', function() {
             const output = $outputArea.val();
             if (!output) {
-                showToast('没有内容可复制');
+                showToast(dyn('没有内容可复制', 'Nothing to copy'));
                 return;
             }
             
             // 使用原生 API 复制
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(output).then(function() {
-                    showToast('复制成功！');
+                    showToast(dyn('复制成功！', 'Copied!'));
                 }, function() {
                     fallbackCopy();
                 });
@@ -397,7 +409,7 @@
             function fallbackCopy() {
                 $outputArea.select();
                 document.execCommand('copy');
-                showToast('复制成功！');
+                showToast(dyn('复制成功！', 'Copied!'));
             }
         });
 
@@ -405,7 +417,7 @@
         $('#downloadBtn').on('click', function() {
             const output = $outputArea.val();
             if (!output) {
-                showToast('没有内容可下载');
+                showToast(dyn('没有内容可下载', 'Nothing to download'));
                 return;
             }
 
@@ -418,7 +430,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('文件已开始下载');
+            showToast(dyn('文件已开始下载', 'Download started'));
         });
 
         // --- 初始化 ---
@@ -427,5 +439,27 @@
     });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        "在线URL编码解码": "Online URL Encoder / Decoder",
+        "请粘贴URL或需要编解码的文本内容...": "Paste a URL or text to encode / decode...",
+        "URL编码": "URL Encode",
+        "URL解码": "URL Decode",
+        "来个Demo": "Try a Demo",
+        "复制": "Copy",
+        "编码模式：": "Encoding mode:",
+        "encodeURI编码": "encodeURI",
+        "encodeURIComponent编码": "encodeURIComponent",
+        "结果将显示在这里...": "Result will appear here...",
+        "说明：": "Notes:",
+        "encodeURI：": "encodeURI:",
+        "主要用于完整的 URL 编码，不会对 `; , / ? : @ & = + $ #` 等字符进行编码。": "Used mainly for encoding a complete URL; it does not encode characters such as `; , / ? : @ & = + $ #`.",
+        "encodeURIComponent：": "encodeURIComponent:",
+        "会对除了字母、数字、`- _ . ! ~ * ' ( )` 之外的所有字符进行编码，适用于编码 URL 参数。": "Encodes all characters except letters, digits and `- _ . ! ~ * ' ( )`; suitable for encoding URL parameters.",
+        "复制成功！": "Copied!"
+};
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

@@ -136,8 +136,16 @@ $(document).ready(function() {
         $('#output').val(res.join('\n'));
     }
 
+    function isEn() {
+        return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+    }
+
+    function L(zh, en) {
+        return isEn() ? en : zh;
+    }
+
     function showToast(m) {
-        $('#toast').text(m).fadeIn().delay(1000).fadeOut();
+        $('#toast').text(window.ToolI18n ? ToolI18n.t(m) : m).fadeIn().delay(1000).fadeOut();
     }
 
     // 版本按钮：切换并立即生成
@@ -159,12 +167,35 @@ $(document).ready(function() {
         el.select();
         document.execCommand('copy');
         document.body.removeChild(el);
-        showToast('复制成功');
+        showToast(L('复制成功', 'Copied!'));
     });
 
     // 初始生成
     generate();
 });
 </script>
+
+<script>
+    window.I18N_EN = {
+        '在线UUID生成器 - 极简专业版': 'Online UUID Generator - Minimal Pro',
+        'uuid在线生成器': 'Online UUID Generator',
+        '请输入数量': 'Count',
+        '生成': 'Generate',
+        '复制': 'Copy',
+        'UUID常见问题': 'UUID FAQ',
+        '什么是UUID': 'What is a UUID',
+        'UUID 是通用唯一识别码（Universally Unique Identifier）的缩写，是一种软件建构的标准，亦为开放软件基金会组织在分布式计算环境领域的一部分。其目的是让分布式系统中的所有元素，都能有唯一的辨识信息，而不需要通过中央控制端来做辨识信息的指定。UUID 是由一组32位数的16进制数字所构成，以连字符分为五段，形式为8-4-4-4-12的32个字符，理论上总数可达2^128个，完全可以满足全球唯一标识的使用需求。': 'UUID stands for Universally Unique Identifier. It is a standard for software construction and part of the Open Software Foundation\'s Distributed Computing Environment. Its purpose is to enable every element in a distributed system to have a unique identification without a central authority assigning it. A UUID consists of 32 hexadecimal digits separated by hyphens into five groups in the form 8-4-4-4-12. With up to 2^128 possible values, it fully satisfies the need for globally unique identifiers.',
+        '如何选择UUID版本': 'How to Choose a UUID Version',
+        'UUID1：': 'UUID1:',
+        '基于时间戳和MAC地址生成，保证全球唯一性，适合分布式环境下的ID生成，缺点是会暴露设备MAC地址，存在隐私风险。': 'Generated from a timestamp and MAC address, ensuring global uniqueness. Suitable for ID generation in distributed environments, but it exposes the device MAC address and carries privacy risks.',
+        'UUID3：': 'UUID3:',
+        '基于命名空间和名称的MD5哈希生成，相同命名空间+相同名称会生成完全一致的UUID，适合需要固定生成结果的场景。': 'Generated from an MD5 hash of a namespace and name. The same namespace + name always produces the same UUID, suitable for scenarios requiring deterministic results.',
+        'UUID4：': 'UUID4:',
+        '基于随机数生成，是使用最广泛的UUID版本，完全随机，不包含任何可追溯信息，隐私性强，适合绝大多数通用场景、数据库主键、会话标识等用途。': 'Generated from random numbers. It is the most widely used UUID version, completely random with no traceable information, strong on privacy, and suitable for most general scenarios such as database primary keys and session IDs.',
+        'UUID5：': 'UUID5:',
+        '基于命名空间和名称的SHA-1哈希生成，和UUID3逻辑一致，仅哈希算法不同，安全性更高，同样适合需要固定生成结果的场景。': 'Generated from a SHA-1 hash of a namespace and name. Same logic as UUID3 but with a different hash algorithm and higher security; also suitable for scenarios requiring deterministic results.'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

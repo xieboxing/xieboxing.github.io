@@ -386,6 +386,18 @@
 
     <script>
         $(document).ready(function() {
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function tr(text) {
+                return window.ToolI18n ? ToolI18n.t(text) : text;
+            }
+
+            function dyn(zh, en) {
+                return isEn() ? en : tr(zh);
+            }
+
             // 页面加载完成后自动填充示例内容
             initSampleData();
             
@@ -396,14 +408,22 @@
             $('#replace-btn').on('click', doReplace);
             
             // 初始化示例数据
-            function initSampleData() {
-                // 待匹配文本：包含10位和13位时间戳的测试文本
-                const sampleText = `这是一段测试文本，包含不同格式的时间戳。
+            const SAMPLE_TEXT_ZH = `这是一段测试文本，包含不同格式的时间戳。
 10位时间戳：1617235200 (2021-04-01)
 13位时间戳：1617235200000 (2021-04-01 00:00:00)
 另一个10位时间戳：1619827200
 另一个13位时间戳：1619827200123
 混合文本：abc1617235200xyz 1617235200000test`;
+            const SAMPLE_TEXT_EN = `This is a sample text containing timestamps in different formats.
+10-digit timestamp: 1617235200 (2021-04-01)
+13-digit timestamp: 1617235200000 (2021-04-01 00:00:00)
+Another 10-digit timestamp: 1619827200
+Another 13-digit timestamp: 1619827200123
+Mixed text: abc1617235200xyz 1617235200000test`;
+
+            function initSampleData() {
+                // 待匹配文本：包含10位和13位时间戳的测试文本
+                const sampleText = dyn(SAMPLE_TEXT_ZH, SAMPLE_TEXT_EN);
                 
                 // 匹配时间戳的示例正则：匹配10位或13位数字
                 const sampleRegex = '\\b(\\d{10}|\\d{13})\\b';
@@ -436,12 +456,12 @@
                 
                 // 容错检查
                 if (!inputText.trim()) {
-                    showToast('请输入待匹配文本');
+                    showToast(dyn('请输入待匹配文本', 'Please enter the text to match'));
                     return;
                 }
                 
                 if (!regexPattern.trim()) {
-                    showToast('请输入正则表达式');
+                    showToast(dyn('请输入正则表达式', 'Please enter a regular expression'));
                     return;
                 }
                 
@@ -475,10 +495,10 @@
                     if (results.length > 0) {
                         $('#match-result').val(results.join('\n'));
                     } else {
-                        $('#match-result').val('未匹配到任何内容');
+                        $('#match-result').val(dyn('未匹配到任何内容', 'No matches found'));
                     }
                 } catch (e) {
-                    showToast('正则表达式语法错误: ' + e.message);
+                    showToast(dyn('正则表达式语法错误: ', 'Regular expression syntax error: ') + e.message);
                 }
             }
             
@@ -492,12 +512,12 @@
                 
                 // 容错检查
                 if (!inputText.trim()) {
-                    showToast('请输入待匹配文本');
+                    showToast(dyn('请输入待匹配文本', 'Please enter the text to match'));
                     return;
                 }
                 
                 if (!regexPattern.trim()) {
-                    showToast('请输入正则表达式');
+                    showToast(dyn('请输入正则表达式', 'Please enter a regular expression'));
                     return;
                 }
                 
@@ -516,10 +536,95 @@
                     // 显示结果
                     $('#replace-result').val(result);
                 } catch (e) {
-                    showToast('正则表达式语法错误: ' + e.message);
+                    showToast(dyn('正则表达式语法错误: ', 'Regular expression syntax error: ') + e.message);
                 }
             }
+
+            // 切换语言时更新示例文本与已生成结果
+            $(window).on('tool-lang-change', function() {
+                const curText = $('#input-text').val();
+                if (curText === SAMPLE_TEXT_ZH || curText === SAMPLE_TEXT_EN) {
+                    $('#input-text').val(dyn(SAMPLE_TEXT_ZH, SAMPLE_TEXT_EN));
+                    if ($('#match-result').val() || $('#replace-result').val()) testMatch();
+                    if ($('#replace-result').val()) doReplace();
+                } else {
+                    var mr = $('#match-result').val();
+                    if (mr === '未匹配到任何内容' || mr === 'No matches found') {
+                        $('#match-result').val(dyn('未匹配到任何内容', 'No matches found'));
+                    }
+                }
+            });
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        "在线正则表达式测试": "Online Regular Expression Tester",
+        "待匹配文本": "Test Text",
+        "在此输入待匹配文本": "Enter text to test here",
+        "正则表达式": "Regular Expression",
+        "在此输入正则表达式": "Enter a regular expression here",
+        "全局搜索": "Global search",
+        "忽略大小写": "Case insensitive",
+        "测试匹配": "Test Match",
+        "匹配结果:": "Match Result:",
+        "匹配结果将显示在这里": "Match results will appear here",
+        "替换文本": "Replacement Text",
+        "在此输入替换文本": "Enter replacement text here",
+        "替换": "Replace",
+        "替换结果:": "Replace Result:",
+        "替换结果将显示在这里": "Replace results will appear here",
+        "正则表达式元字符说明": "Regular Expression Metacharacter Reference",
+        "元字符": "Metacharacter",
+        "描述": "Description",
+        "将下一个字符标记为或特殊字符、或原义字符、或向后引用、或八进制转义符。例如，“\\\\n”匹配\\n。“\\n”匹配换行符。序列“\\\\”匹配“\\”而“\\(”则匹配“(”。即相当于多种编程语言中都有的“转义字符”的概念。": "Marks the next character as a special character, a literal character, a backreference, or an octal escape. For example, \"\\\\n\" matches a newline. The sequence \"\\\\\" matches \"\\\" and \"\\(\" matches \"(\". This is the escape character concept common in many programming languages.",
+        "匹配输入字行首。如果设置了RegExp对象的Multiline属性，^也匹配“\\n”或“\\r”之后的位置。": "Matches the beginning of the input line. If the RegExp Multiline flag is set, ^ also matches after \"\\n\" or \"\\r\".",
+        "匹配输入行尾。如果设置了RegExp对象的Multiline属性，$也匹配“\\n”或“\\r”之前的位置。": "Matches the end of the input line. If the RegExp Multiline flag is set, $ also matches before \"\\n\" or \"\\r\".",
+        "匹配前面的子表达式任意次。例如，zo*能匹配“z”，也能匹配“zo”以及“zoo”。等价于{0,}。": "Matches the preceding subexpression zero or more times. For example, zo* matches \"z\", \"zo\" and \"zoo\". Equivalent to {0,}.",
+        "匹配前面的子表达式一次或多次(大于等于1次）。例如，“zo+”能匹配“zo”以及“zoo”，但不能匹配“z”。+等价于{1,}。": "Matches the preceding subexpression one or more times (at least once). For example, \"zo+\" matches \"zo\" and \"zoo\" but not \"z\". + is equivalent to {1,}.",
+        "匹配前面的子表达式零次或一次。例如，“do(es)?”可以匹配“do”或“does”。?等价于{0,1}。": "Matches the preceding subexpression zero or one time. For example, \"do(es)?\" matches \"do\" or \"does\". ? is equivalent to {0,1}.",
+        "n是一个非负整数。匹配确定的n次。例如，“o{2}”不能匹配“Bob”中的“o”，但是能匹配“food”中的两个o。": "n is a non-negative integer. Matches exactly n times. For example, \"o{2}\" does not match the \"o\" in \"Bob\", but matches the two o's in \"food\".",
+        "n是一个非负整数。至少匹配n次。例如，“o{2,}”不能匹配“Bob”中的“o”，但能匹配“foooood”中的所有o。“o{1,}”等价于“o+”。“o{0,}”则等价于“o*”。": "n is a non-negative integer. Matches at least n times. For example, \"o{2,}\" does not match the \"o\" in \"Bob\", but matches all o's in \"foooood\". \"o{1,}\" is equivalent to \"o+\", and \"o{0,}\" is equivalent to \"o*\".",
+        "m和n均为非负整数，其中n<=m。最少匹配n次且最多匹配m次。例如，“o{1,3}”将匹配“fooooood”中的前三个o为一组，后三个o为一组。“o{0,1}”等价于“o?”。请注意在逗号和两个数之间不能有空格。": "m and n are non-negative integers with n <= m. Matches at least n and at most m times. For example, \"o{1,3}\" matches the first three o's in \"fooooood\" as one group and the last three as another. \"o{0,1}\" is equivalent to \"o?\". Note that no spaces are allowed between the comma and the numbers.",
+        "当该字符紧跟在任何一个其他限制符（*,+,?，{n}，{n,}，{n,m}）后面时，匹配模式是非贪婪的。非贪婪模式尽可能少地匹配所搜索的字符串，而默认的贪婪模式则尽可能多地匹配所搜索的字符串。例如，对于字符串“oooo”，“o+”将尽可能多地匹配“o”，得到结果[“oooo”]，而“o+?”将尽可能少地匹配“o”，得到结果 ['o', 'o', 'o', 'o']": "When this character immediately follows any other quantifier (*, +, ?, {n}, {n,}, {n,m}), the matching mode is non-greedy. Non-greedy mode matches as few characters as possible, while the default greedy mode matches as many as possible. For example, on the string \"oooo\", \"o+\" matches as many o's as possible, giving [\"oooo\"], while \"o+?\" matches as few as possible, giving ['o', 'o', 'o', 'o'].",
+        "匹配除“\\n”和\"\\r\"之外的任何单个字符。要匹配包括“\\n”和\"\\r\"在内的任何字符，请使用像“[\\s\\S]”的模式。": "Matches any single character except \"\\n\" and \"\\r\". To match any character including \"\\n\" and \"\\r\", use a pattern such as \"[\\s\\S]\".",
+        "匹配pattern并获取这一匹配。所获取的匹配可以从产生的Matches集合得到，在VBScript中使用SubMatches集合，在JScript中则使用$0…$9属性。要匹配圆括号字符，请使用“\\(”或“\\)”。": "Matches pattern and captures the match. Captured matches are available from the resulting Matches collection (SubMatches in VBScript, $0…$9 properties in JScript). To match literal parentheses, use \"\\(\" or \"\\)\".",
+        "非获取匹配，匹配pattern但不获取匹配结果，不进行存储供以后使用。这在使用或字符“(|)”来组合一个模式的各个部分时很有用。例如“industr(?:y|ies)”就是一个比“industry|industries”更简略的表达式。": "Non-capturing match: matches pattern but does not capture the result or store it for later use. Useful when combining parts of a pattern with \"|\". For example, \"industr(?:y|ies)\" is a shorter expression than \"industry|industries\".",
+        "非获取匹配，正向肯定预查，在任何匹配pattern的字符串开始处匹配查找字符串，该匹配不需要获取供以后使用。例如，“Windows(?=95|98|NT|2000)”能匹配“Windows2000”中的“Windows”，但不能匹配“Windows3.1”中的“Windows”。预查不消耗字符，也就是说，在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始。": "Non-capturing positive lookahead: matches the search string at any position where it is followed by a string matching pattern, without capturing the lookahead. For example, \"Windows(?=95|98|NT|2000)\" matches \"Windows\" in \"Windows2000\" but not in \"Windows3.1\". Lookahead does not consume characters: after a match, the next search starts right after the matched characters, not after the lookahead.",
+        "非获取匹配，正向否定预查，在任何不匹配pattern的字符串开始处匹配查找字符串，该匹配不需要获取供以后使用。例如“Windows(?!95|98|NT|2000)”能匹配“Windows3.1”中的“Windows”，但不能匹配“Windows2000”中的“Windows”。": "Non-capturing negative lookahead: matches the search string at any position where it is not followed by a string matching pattern, without capturing it. For example, \"Windows(?!95|98|NT|2000)\" matches \"Windows\" in \"Windows3.1\" but not in \"Windows2000\".",
+        "非获取匹配，反向肯定预查，与正向肯定预查类似，只是方向相反。例如，“(?<=95|98|NT|2000)Windows”能匹配“2000Windows”中的“Windows”，但不能匹配“3.1Windows”中的“Windows”。*python的正则表达式没有完全按照正则表达式规范实现，所以一些高级特性建议使用其他语言如java、scala等": "Non-capturing positive lookbehind: similar to positive lookahead but in the opposite direction. For example, \"(?<=95|98|NT|2000)Windows\" matches \"Windows\" in \"2000Windows\" but not in \"3.1Windows\". *Note: Python's regex implementation does not fully follow the spec, so use another language such as Java or Scala for some advanced features.",
+        "非获取匹配，反向否定预查，与正向否定预查类似，只是方向相反。例如，“(?<!95|98|NT|2000)Windows”能匹配“3.1Windows”中的“Windows”，但不能匹配“2000Windows”中的“Windows”。*python的正则表达式没有完全按照正则表达式规范实现，所以一些高级特性建议使用其他语言如java、scala等": "Non-capturing negative lookbehind: similar to negative lookahead but in the opposite direction. For example, \"(?<!95|98|NT|2000)Windows\" matches \"Windows\" in \"3.1Windows\" but not in \"2000Windows\". *Note: Python's regex implementation does not fully follow the spec, so use another language such as Java or Scala for some advanced features.",
+        "匹配x或y。例如，“z|food”能匹配“z”或“food”(此处请谨慎)。“[z|f]ood”则匹配“zood”或“food”。": "Matches x or y. For example, \"z|food\" matches \"z\" or \"food\" (use carefully). \"[z|f]ood\" matches \"zood\" or \"food\".",
+        "字符集合。匹配所包含的任意一个字符。例如，“[abc]”可以匹配“plain”中的“a”。": "Character set. Matches any one of the included characters. For example, \"[abc]\" matches the \"a\" in \"plain\".",
+        "负值字符集合。匹配未包含的任意字符。例如，“[^abc]”可以匹配“plain”中的“plin”任一字符。": "Negated character set. Matches any character not included. For example, \"[^abc]\" matches any of the characters \"p\", \"l\", \"i\", \"n\" in \"plain\".",
+        "字符范围。匹配指定范围内的任意字符。例如，“[a-z]”可以匹配“a”到“z”范围内的任意小写字母字符。注意:只有连字符在字符组内部时,并且出现在两个字符之间时,才能表示字符的范围; 如果出字符组的开头,则只能表示连字符本身.": "Character range. Matches any character in the specified range. For example, \"[a-z]\" matches any lowercase letter from \"a\" to \"z\". Note: a hyphen denotes a range only when it is inside a character class and between two characters; at the start of a class it matches only a literal hyphen.",
+        "负值字符范围。匹配任何不在指定范围内的任意字符。例如，“[^a-z]”可以匹配任何不在“a”到“z”范围内的任意字符。": "Negated character range. Matches any character not in the specified range. For example, \"[^a-z]\" matches any character not between \"a\" and \"z\".",
+        "匹配一个单词的边界，也就是指单词和空格间的位置（即正则表达式的“匹配”有两种概念，一种是匹配字符，一种是匹配位置，这里的\\b就是匹配位置的）。例如，“er\\b”可以匹配“never”中的“er”，但不能匹配“verb”中的“er”；“\\b1_”可以匹配“1_23”中的“1_”，但不能匹配“21_3”中的“1_”。": "Matches a word boundary, i.e. the position between a word character and a space (regex matching can match characters or positions; \\b matches a position). For example, \"er\\b\" matches \"er\" in \"never\" but not in \"verb\"; \"\\b1_\" matches \"1_\" in \"1_23\" but not in \"21_3\".",
+        "匹配非单词边界。“er\\B”能匹配“verb”中的“er”，但不能匹配“never”中的“er”。": "Matches a non-word boundary. \"er\\B\" matches \"er\" in \"verb\" but not in \"never\".",
+        "匹配由x指明的控制字符。例如，\\cM匹配一个Control-M或回车符。x的值必须为A-Z或a-z之一。否则，将c视为一个原义的“c”字符。": "Matches a control character specified by x. For example, \\cM matches Control-M or a carriage return. x must be one of A-Z or a-z; otherwise c is treated as a literal \"c\".",
+        "匹配一个数字字符。等价于[0-9]。grep 要加上-P，perl正则支持": "Matches a digit. Equivalent to [0-9]. In grep, use -P (Perl-compatible regex).",
+        "匹配一个非数字字符。等价于[^0-9]。grep要加上-P，perl正则支持": "Matches a non-digit character. Equivalent to [^0-9]. In grep, use -P (Perl-compatible regex).",
+        "匹配一个换页符。等价于\\x0c和\\cL。": "Matches a form feed. Equivalent to \\x0c and \\cL.",
+        "匹配一个换行符。等价于\\x0a和\\cJ。": "Matches a newline. Equivalent to \\x0a and \\cJ.",
+        "匹配一个回车符。等价于\\x0d和\\cM。": "Matches a carriage return. Equivalent to \\x0d and \\cM.",
+        "匹配任何不可见字符，包括空格、制表符、换页符等等。等价于[ \\f\\n\\r\\t\\v]。": "Matches any whitespace character, including space, tab, form feed, etc. Equivalent to [ \\f\\n\\r\\t\\v].",
+        "匹配任何可见字符。等价于[^ \\f\\n\\r\\t\\v]。": "Matches any visible (non-whitespace) character. Equivalent to [^ \\f\\n\\r\\t\\v].",
+        "匹配一个制表符。等价于\\x09和\\cI。": "Matches a tab. Equivalent to \\x09 and \\cI.",
+        "匹配一个垂直制表符。等价于\\x0b和\\cK。": "Matches a vertical tab. Equivalent to \\x0b and \\cK.",
+        "匹配包括下划线的任何单词字符。类似但不等价于“[A-Za-z0-9_]”，这里的\"单词\"字符使用Unicode字符集。": "Matches any word character including underscore. Similar to but not the same as \"[A-Za-z0-9_]\"; here \"word\" characters use the Unicode character set.",
+        "匹配任何非单词字符。等价于“[^A-Za-z0-9_]”。": "Matches any non-word character. Equivalent to \"[^A-Za-z0-9_]\".",
+        "匹配n，其中n为十六进制转义值。十六进制转义值必须为确定的两个数字长。例如，“\\x41”匹配“A”。“\\x041”则等价于“\\x04&1”。正则表达式中可以使用ASCII编码。": "Matches n, where n is a hexadecimal escape value of exactly two hex digits. For example, \"\\x41\" matches \"A\", while \"\\x041\" is equivalent to \"\\x04\" followed by \"1\". ASCII codes can be used in regexes.",
+        "匹配num，其中num是一个正整数。对所获取的匹配的引用。例如，“(.)\\1”匹配两个连续的相同字符。": "Matches num, where num is a positive integer: a backreference to a previously captured match. For example, \"(.)\\1\" matches two consecutive identical characters.",
+        "标识一个八进制转义值或一个向后引用。如果\\n之前至少n个获取的子表达式，则n为向后引用。否则，如果n为八进制数字（0-7），则n为一个八进制转义值。": "Denotes an octal escape or a backreference. If there are at least n captured subexpressions before \\n, then n is a backreference; otherwise, if n is an octal digit (0-7), it is an octal escape.",
+        "标识一个八进制转义值或一个向后引用。如果\\nm之前至少有nm个获得子表达式，则nm为向后引用。如果\\nm之前至少有n个获取，则n为一个后跟文字m的向后引用。如果前面的条件都不满足，若n和m均为八进制数字（0-7），则\\nm将匹配八进制转义值nm。": "Denotes an octal escape or a backreference. If there are at least nm captured subexpressions before \\nm, then nm is a backreference. If there are at least n captures before \\nm, then n is a backreference followed by literal m. Otherwise, if n and m are both octal digits (0-7), \\nm matches the octal escape nm.",
+        "如果n为八进制数字（0-7），且m和l均为八进制数字（0-7），则匹配八进制转义值nml。": "If n is an octal digit (0-7) and both m and l are octal digits (0-7), matches the octal escape nml.",
+        "匹配n，其中n是一个用四个十六进制数字表示的Unicode字符。例如，\\u00A9匹配版权符号（©）。": "Matches n, where n is a Unicode character represented by four hexadecimal digits. For example, \\u00A9 matches the copyright symbol (©).",
+        "小写 p 是 property 的意思，表示 Unicode 属性，用于 Unicode 正表达式的前缀。中括号内的“P”表示Unicode 字符集七个字符属性之一：标点字符。其他六个属性：L：字母；M：标记符号（一般不会单独出现）；Z：分隔符（比如空格、换行等）；S：符号（比如数学符号、货币符号等）；N：数字（比如阿拉伯数字、罗马数字等）；C：其他字符。*注：此语法部分语言不支持，例：javascript。": "Lowercase p stands for property and denotes a Unicode property prefix in Unicode regexes. \"P\" in braces denotes one of the seven Unicode character properties: punctuation. The other six are L: letters; M: marks (rarely alone); Z: separators (space, newline, etc.); S: symbols (math symbols, currency symbols, etc.); N: numbers (Arabic numerals, Roman numerals, etc.); C: other characters. *Note: not all languages support this syntax, e.g. JavaScript.",
+        "匹配词（word）的开始（\\<）和结束（\\>）。例如正则表达式\\<the\\>能够匹配字符串\"for the wise\"中的\"the\"，但是不能匹配字符串\"otherwise\"中的\"the\"。注意：这个元字符不是所有的软件都支持的。": "Matches the start (\\<) and end (\\>) of a word. For example, \\<the\\> matches \"the\" in \"for the wise\" but not in \"otherwise\". Note: not all software supports this metacharacter.",
+        "将( 和 ) 之间的表达式定义为“组”（group），并且将匹配这个表达式的字符保存到一个临时区域（一个正则表达式中最多可以保存9个），它们可以用 \\1 到\\9 的符号来引用。": "Defines the expression between ( and ) as a group and stores the matched characters in a temporary area (up to 9 per regex); they can be referenced with \\1 through \\9.",
+        "将两个匹配条件进行逻辑“或”（or）运算。例如正则表达式(him|her) 匹配\"it belongs to him\"和\"it belongs to her\"，但是不能匹配\"it belongs to them.\"。注意：这个元字符不是所有的软件都支持的。": "Performs a logical OR between two matching conditions. For example, (him|her) matches \"it belongs to him\" and \"it belongs to her\" but not \"it belongs to them.\". Note: not all software supports this metacharacter."
+};
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

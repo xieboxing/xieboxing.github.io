@@ -171,13 +171,21 @@
              * 更新统计结果到DOM
              * @param {object} stats - 统计结果对象
              */
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function L(zh, en) {
+                return isEn() ? en : zh;
+            }
+
             function updateStatsDOM(stats) {
                 $('#totalChars').text(stats.total);
                 $('#chineseChars').text(stats.chinese);
                 $('#englishChars').text(stats.english);
                 $('#numberChars').text(stats.number);
                 $('#symbolChars').text(stats.symbol);
-                $('#placeholderLength').text(`${stats.placeholder} (中文字符按2个字符宽度，其他按1个字符宽度计算)`);
+                $('#placeholderLength').text(stats.placeholder + L(' (中文字符按2个字符宽度，其他按1个字符宽度计算)', ' (Chinese chars count as 2, others as 1)'));
             }
 
             /**
@@ -189,9 +197,31 @@
                 updateStatsDOM(stats);
             });
 
+            // 切换语言后刷新输出
+            $(window).on('tool-lang-change', function() {
+                updateStatsDOM(calculateStringStats($('#inputString').val() || ''));
+            });
+
             // 页面初始化时强制更新一次（确保初始值为0）
             updateStatsDOM(calculateStringStats(''));
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        '在线字符串长度统计工具': 'Online String Length Counter',
+        '请输入需要统计的字符串：': 'Enter the string to count:',
+        '请输入需要统计的字符串...（无长度限制，输入时实时统计）': 'Enter a string... (no length limit, counted in real time)',
+        '统计结果': 'Results',
+        '字符共计：': 'Total Characters:',
+        '中文总数：': 'Chinese Characters:',
+        '英文总数：': 'English Letters:',
+        '数字总数：': 'Digits:',
+        '符号总数：': 'Symbols:',
+        '占位长度：': 'Placeholder Length:',
+        '0 (中文占2，其他占1)': '0 (Chinese = 2, others = 1)'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

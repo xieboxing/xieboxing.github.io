@@ -343,6 +343,29 @@
             { label: '星期', min: 0, max: 7, names: DOW_NAMES, isDow: true }
         ];
 
+        var WEEKDAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var FIELD_EN = { '分钟': 'Minute', '小时': 'Hour', '日': 'Day', '月': 'Month', '星期': 'Weekday' };
+
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function L(zh, en) {
+            return isEn() ? en : zh;
+        }
+
+        function fieldLabel(field) {
+            return isEn() ? (FIELD_EN[field.label] || field.label) : field.label;
+        }
+
+        function weekdayName(v) {
+            return isEn() ? WEEKDAY_EN[v] : WEEKDAY_CN[v];
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? ToolI18n.t(text) : text;
+        }
+
         // ================= 工具函数 =================
 
         function pad(n) {
@@ -365,19 +388,19 @@
                     return field.names[upper];
                 }
                 if (!/^\d+$/.test(token)) {
-                    throw new Error('无法识别的值 "' + token + '"');
+                    throw new Error(L('无法识别的值 "' + token + '"', 'Unrecognized value "' + token + '"'));
                 }
                 var num = parseInt(token, 10);
                 if (num < field.min || num > field.max) {
-                    throw new Error('值 ' + num + ' 超出范围（' + field.min + '-' + field.max + '）');
+                    throw new Error(L('值 ' + num + ' 超出范围（' + field.min + '-' + field.max + '）', 'Value ' + num + ' is out of range (' + field.min + '-' + field.max + ')'));
                 }
                 return num;
             }
 
-            if (!raw) throw new Error('字段不能为空');
+            if (!raw) throw new Error(L('字段不能为空', 'Field cannot be empty'));
 
             parts.forEach(function (part) {
-                if (part === '') throw new Error('存在空的枚举项');
+                if (part === '') throw new Error(L('存在空的枚举项', 'Empty list item'));
 
                 var rangePart = part;
                 var step = 1;
@@ -385,10 +408,10 @@
 
                 if (part.indexOf('/') !== -1) {
                     var stepSplit = part.split('/');
-                    if (stepSplit.length !== 2) throw new Error('步长格式错误 "' + part + '"');
+                    if (stepSplit.length !== 2) throw new Error(L('步长格式错误 "' + part + '"', 'Invalid step format "' + part + '"'));
                     rangePart = stepSplit[0];
                     if (!/^\d+$/.test(stepSplit[1]) || parseInt(stepSplit[1], 10) < 1) {
-                        throw new Error('步长必须是正整数 "' + stepSplit[1] + '"');
+                        throw new Error(L('步长必须是正整数 "' + stepSplit[1] + '"', 'Step must be a positive integer "' + stepSplit[1] + '"'));
                     }
                     step = parseInt(stepSplit[1], 10);
                     hasStep = true;
@@ -400,10 +423,10 @@
                     end = field.max;
                 } else if (rangePart.indexOf('-') !== -1) {
                     var rangeSplit = rangePart.split('-');
-                    if (rangeSplit.length !== 2) throw new Error('范围格式错误 "' + rangePart + '"');
+                    if (rangeSplit.length !== 2) throw new Error(L('范围格式错误 "' + rangePart + '"', 'Invalid range format "' + rangePart + '"'));
                     start = parseValue(rangeSplit[0]);
                     end = parseValue(rangeSplit[1]);
-                    if (start > end) throw new Error('范围起始值不能大于结束值 "' + rangePart + '"');
+                    if (start > end) throw new Error(L('范围起始值不能大于结束值 "' + rangePart + '"', 'Range start cannot be greater than end "' + rangePart + '"'));
                 } else {
                     start = parseValue(rangePart);
                     end = hasStep ? field.max : start;
@@ -422,7 +445,7 @@
         function parseCron(expr) {
             var tokens = expr.trim().split(/\s+/).filter(Boolean);
             if (tokens.length !== 5) {
-                throw new Error('Cron 表达式需要 5 个字段（分 时 日 月 周），当前为 ' + tokens.length + ' 个');
+                throw new Error(L('Cron 表达式需要 5 个字段（分 时 日 月 周），当前为 ' + tokens.length + ' 个', 'Cron expression requires 5 fields (min hour day month weekday), got ' + tokens.length));
             }
 
             var hasSet = function (arr, v) { return arr.indexOf(v) !== -1; };
@@ -444,10 +467,10 @@
                 try {
                     result[keys[i]] = parseField(tokens[i], FIELDS[i]);
                 } catch (e) {
-                    throw new Error(FIELDS[i].label + '字段错误：' + e.message);
+                    throw new Error(fieldLabel(FIELDS[i]) + L('字段错误：', ' field error: ') + e.message);
                 }
                 if (result[keys[i]].length === 0) {
-                    throw new Error(FIELDS[i].label + '字段没有可匹配的值');
+                    throw new Error(fieldLabel(FIELDS[i]) + L('字段没有可匹配的值', ' field has no matching values'));
                 }
             }
             return result;
@@ -529,28 +552,38 @@
 
         // 生成字段含义文本
         function describeStepOrValue(raw, field) {
+            var name = fieldLabel(field);
             if (raw === '*' || raw === '?') {
-                return '任意值（每 1 个' + field.label + '，' + field.min + '-' + field.max + '）';
+                return L(
+                    '任意值（每 1 个' + field.label + '，' + field.min + '-' + field.max + '）',
+                    'Any value (every 1 ' + name.toLowerCase() + ', ' + field.min + '-' + field.max + ')'
+                );
             }
             var stepMatch = raw.match(/^\*\/(\d+)$/);
             if (stepMatch) {
-                return '每 ' + stepMatch[1] + ' ' + field.label + '（步长 ' + stepMatch[1] + '）';
+                return L(
+                    '每 ' + stepMatch[1] + ' ' + field.label + '（步长 ' + stepMatch[1] + '）',
+                    'Every ' + stepMatch[1] + ' ' + name.toLowerCase() + '(s) (step ' + stepMatch[1] + ')'
+                );
             }
             var rangeStep = raw.match(/^([^-]+)-([^/]+)\/(\d+)$/);
             if (rangeStep) {
-                return '范围 ' + rangeStep[1] + ' 至 ' + rangeStep[2] + '，每 ' + rangeStep[3] + ' ' + field.label;
+                return L(
+                    '范围 ' + rangeStep[1] + ' 至 ' + rangeStep[2] + '，每 ' + rangeStep[3] + ' ' + field.label,
+                    'Range ' + rangeStep[1] + ' to ' + rangeStep[2] + ', every ' + rangeStep[3] + ' ' + name.toLowerCase() + '(s)'
+                );
             }
             if (raw.indexOf('-') !== -1) {
-                return '范围 ' + raw.replace('-', ' 至 ');
+                return L('范围 ' + raw.replace('-', ' 至 '), 'Range ' + raw.replace('-', ' to '));
             }
             if (raw.indexOf(',') !== -1) {
-                return '枚举：' + raw;
+                return L('枚举：' + raw, 'List: ' + raw);
             }
-            return '指定值：' + raw;
+            return L('指定值：' + raw, 'Value: ' + raw);
         }
 
-        // 生成人类可读说明
-        function describeCron(cron) {
+        // 生成中文人类可读说明
+        function describeCronZh(cron) {
             var minuteRaw = cron.raw[0];
             var hourRaw = cron.raw[1];
 
@@ -612,19 +645,79 @@
             return dateText + ' ' + timeText + ' 执行';
         }
 
+
+        // 生成英文人类可读说明
+        function describeCronEn(cron) {
+            var minuteRaw = cron.raw[0];
+            var hourRaw = cron.raw[1];
+
+            var dateText;
+            var dowNames = cron.dow.map(function (v) { return weekdayName(v); }).join(', ');
+            if (!cron.domAny && !cron.dowAny) {
+                dateText = 'on day ' + cron.dom.join(', ') + ' of the month or every ' + dowNames;
+            } else if (!cron.domAny) {
+                dateText = 'on day ' + cron.dom.join(', ') + ' of each month';
+            } else if (!cron.dowAny) {
+                dateText = 'every ' + dowNames;
+            } else {
+                dateText = 'every day';
+            }
+            if (cron.raw[3] !== '*') {
+                dateText = 'in month ' + cron.raw[3] + ', ' + dateText;
+            }
+
+            var minList = cron.minute.map(pad).join(', ');
+            var timeText;
+            var minStep = minuteRaw.match(/^\*\/(\d+)$/);
+            var hourStep = hourRaw.match(/^\*\/(\d+)$/);
+
+            if (minuteRaw === '*' && hourRaw === '*') {
+                timeText = 'every minute';
+            } else if (hourRaw === '*' && minStep) {
+                timeText = 'every ' + minStep[1] + ' minutes';
+            } else if (hourRaw === '*') {
+                timeText = 'at minute ' + minList + ' of every hour';
+            } else if (hourStep && minuteRaw === '*') {
+                timeText = 'every minute during every ' + hourStep[1] + ' hours (at hours ' + cron.hour.join(', ') + ')';
+            } else if (hourStep) {
+                timeText = 'every ' + hourStep[1] + ' hours (at hours ' + cron.hour.join(', ') + ') at minute ' + minList;
+            } else if (minuteRaw === '*') {
+                timeText = 'every minute during hours ' + cron.hour.join(', ');
+            } else {
+                var times = [];
+                cron.hour.forEach(function (h) {
+                    cron.minute.forEach(function (m) {
+                        times.push(pad(h) + ':' + pad(m));
+                    });
+                });
+                if (times.length > 12) {
+                    timeText = 'at ' + times.slice(0, 12).join(', ') + ' and more';
+                } else {
+                    timeText = 'at ' + times.join(', ');
+                }
+            }
+
+            var sentence = dateText + ', ' + timeText + '.';
+            return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+        }
+
+        function describeCron(cron) {
+            return isEn() ? describeCronEn(cron) : describeCronZh(cron);
+        }
+
         // ================= 渲染逻辑 =================
 
         function showError(msg) {
-            $('#error-box').text(msg).show();
-            $('#describe-box').text('解析失败，请检查表达式').css('color', '#c0392b');
+            $('#error-box').text(tr(msg)).show();
+            $('#describe-box').text(L('解析失败，请检查表达式', 'Parse failed, please check the expression')).css('color', '#c0392b');
             $('#field-tbody').empty();
-            $('#run-list').empty().append('<li><span class="until">无执行时间</span></li>');
+            $('#run-list').empty().append('<li><span class="until">' + L('无执行时间', 'No run time') + '</span></li>');
         }
 
         function parseAndRender() {
             var expr = $('#cron-input').val().trim();
             if (!expr) {
-                showError('请输入 Cron 表达式');
+                showError(L('请输入 Cron 表达式', 'Please enter a Cron expression'));
                 return;
             }
 
@@ -642,7 +735,7 @@
             cron.monthAny = cron.raw[3] === '*';
 
             $('#error-box').hide();
-            $('#describe-box').text('解析结果：' + describeCron(cron)).css('color', '#2c3e50');
+            $('#describe-box').text(L('解析结果：', 'Result: ') + describeCron(cron)).css('color', '#2c3e50');
 
             // 字段拆解表
             var $tbody = $('#field-tbody').empty();
@@ -651,13 +744,13 @@
                 var raw = cron.raw[idx];
                 var values = cron[keys[idx]];
                 var meaning = describeStepOrValue(raw, field);
-                var detail = '匹配值：' + values.map(function (v) {
-                    if (field.isDow) return v + '(' + WEEKDAY_CN[v] + ')';
+                var detail = L('匹配值：', 'Matches: ') + values.map(function (v) {
+                    if (field.isDow) return v + '(' + weekdayName(v) + ')';
                     return v;
                 }).join(', ');
                 $tbody.append(
                     '<tr>' +
-                    '<td>' + field.label + '</td>' +
+                    '<td>' + fieldLabel(field) + '</td>' +
                     '<td><code>' + $('<div>').text(raw).html() + '</code></td>' +
                     '<td>' + $('<div>').text(meaning).html() + '<br><span style="color:#888;font-size:12px">' + $('<div>').text(detail).html() + '</span></td>' +
                     '</tr>'
@@ -668,7 +761,7 @@
             var runs = getNextRuns(cron, 10, new Date());
             var $list = $('#run-list').empty();
             if (runs.length === 0) {
-                $list.append('<li><span class="until">在未来 8 年内没有匹配的执行时间（例如 2 月 30 日这类无效日期）</span></li>');
+                $list.append('<li><span class="until">' + L('在未来 8 年内没有匹配的执行时间（例如 2 月 30 日这类无效日期）', 'No matching run time within the next 8 years (e.g. an invalid date such as Feb 30)') + '</span></li>');
                 return;
             }
             runs.forEach(function (date) {
@@ -676,14 +769,14 @@
                 var diffMin = Math.round(diffMs / 60000);
                 var until;
                 if (diffMin < 60) {
-                    until = diffMin + ' 分钟后';
+                    until = L(diffMin + ' 分钟后', 'in ' + diffMin + ' min');
                 } else if (diffMin < 1440) {
-                    until = Math.floor(diffMin / 60) + ' 小时 ' + (diffMin % 60) + ' 分钟后';
+                    until = L(Math.floor(diffMin / 60) + ' 小时 ' + (diffMin % 60) + ' 分钟后', 'in ' + Math.floor(diffMin / 60) + 'h ' + (diffMin % 60) + 'm');
                 } else {
-                    until = Math.floor(diffMin / 1440) + ' 天 ' + Math.floor((diffMin % 1440) / 60) + ' 小时后';
+                    until = L(Math.floor(diffMin / 1440) + ' 天 ' + Math.floor((diffMin % 1440) / 60) + ' 小时后', 'in ' + Math.floor(diffMin / 1440) + 'd ' + Math.floor((diffMin % 1440) / 60) + 'h');
                 }
                 $list.append(
-                    '<li><span>' + formatDate(date) + ' <span class="until">' + WEEKDAY_CN[date.getDay()] + '</span></span>' +
+                    '<li><span>' + formatDate(date) + ' <span class="until">' + weekdayName(date.getDay()) + '</span></span>' +
                     '<span class="until">' + until + '</span></li>'
                 );
             });
@@ -710,9 +803,55 @@
             parseAndRender();
         });
 
+        // 切换语言后重新渲染动态结果
+        $(window).on('tool-lang-change', function () {
+            parseAndRender();
+        });
+
         parseAndRender();
     });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        'Cron表达式解析工具 - 在线解析与下次执行时间': 'Cron Expression Parser - Online Parser & Next Run Times',
+        'Cron 表达式解析': 'Cron Expression Parser',
+        '支持标准 5 位 Cron（分 时 日 月 周），解析含义并预测下次执行时间（按本机时区）': 'Supports standard 5-field Cron (min hour day month weekday). Explains the expression and predicts upcoming run times in your local time zone.',
+        '输入 Cron 表达式': 'Enter Cron Expression',
+        '每分钟': 'Every minute',
+        '每5分钟': 'Every 5 min',
+        '每小时整点': 'Hourly',
+        '每天零点': 'Daily at midnight',
+        '每天9点': 'Daily at 9:00',
+        '工作日9点': 'Weekdays at 9:00',
+        '每周一零点': 'Mondays at midnight',
+        '每月1号零点': '1st of month, midnight',
+        '每年1月1日零点': 'Jan 1, midnight',
+        '表达式': 'Expression',
+        '例如：*/5 * * * *': 'e.g. */5 * * * *',
+        '解析': 'Parse',
+        '正在解析…': 'Parsing…',
+        '字段': 'Field',
+        '原始值': 'Raw Value',
+        '含义': 'Meaning',
+        '接下来 10 次执行时间': 'Next 10 Run Times',
+        'Cron 语法说明': 'Cron Syntax Reference',
+        '分钟': 'Minute',
+        '小时': 'Hour',
+        '日': 'Day',
+        '月': 'Month',
+        '星期': 'Weekday',
+        '任意值；': 'any value; ',
+        '每 5 个单位；': 'every 5 units; ',
+        '范围；': 'range; ',
+        '枚举；': 'list; ',
+        '范围内按步长取值。': 'range with step.',
+        '· 星期字段：0 和 7 都表示周日，1 表示周一，依次类推；也支持英文缩写 MON、TUE…，月份支持 JAN、FEB…。': '· Weekday field: both 0 and 7 mean Sunday, 1 means Monday, and so on; English abbreviations like MON, TUE… are also supported. Month supports JAN, FEB….',
+        '· 当「日」和「星期」同时被指定（都不是 *）时，按标准 Cron 规则满足任意一个即可匹配。': '· When both day-of-month and weekday are specified (neither is *), a date matches if either one matches, per standard Cron rules.',
+        '· 执行时间按当前浏览器所在时区计算。': '· Run times are calculated in the current browser time zone.'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

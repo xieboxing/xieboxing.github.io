@@ -32,7 +32,7 @@
         .header {
             background-color: #fff;
             border-bottom: 1px solid #e6e9ed;
-            padding: 0 20px;
+            padding: 0 90px 0 20px;
             height: 60px;
             display: flex;
             align-items: center;
@@ -229,7 +229,7 @@
 
             .header {
                 height: 50px;
-                padding: 0 10px;
+                padding: 0 72px 0 10px;
             }
 
             .header-title {
@@ -294,6 +294,18 @@
 
     <script>
         $(function () {
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function tr(text) {
+                return window.ToolI18n ? ToolI18n.t(text) : text;
+            }
+
+            function dyn(zh, en) {
+                return isEn() ? en : tr(zh);
+            }
+
             // ========== 全局工具函数 ==========
             /**
              * 显示Toast提示
@@ -303,7 +315,7 @@
              */
             function showToast(msg, type = 'default', duration = 2000) {
                 const $toast = $('#toast');
-                $toast.text(msg)
+                $toast.text(tr(msg))
                     .removeClass('show success error')
                     .addClass(`show ${type}`);
 
@@ -336,14 +348,14 @@
                     // 1. 校验JSON格式
                     const jsonObj = validateJSON(jsonStr);
                     if (!jsonObj) {
-                        return { success: false, error: 'JSON格式不合法，请检查！' };
+                        return { success: false, error: dyn('JSON格式不合法，请检查！', 'Invalid JSON format, please check!') };
                     }
 
                     // 2. TOON编码（可替换为自定义编解码逻辑）
                     const toonStr = window.toonEncode(jsonObj);
                     return { success: true, data: toonStr };
                 } catch (e) {
-                    return { success: false, error: `JSON转TOON失败：${e.message}` };
+                    return { success: false, error: dyn('JSON转TOON失败：', 'JSON to TOON failed: ') + e.message };
                 }
             }
 
@@ -360,12 +372,12 @@
                     // 2. 校验解码后的JSON合法性
                     const jsonStr = JSON.stringify(jsonObj);
                     if (!validateJSON(jsonStr)) {
-                        return { success: false, error: 'TOON解码后JSON格式不合法！' };
+                        return { success: false, error: dyn('TOON解码后JSON格式不合法！', 'Decoded JSON is invalid!') };
                     }
 
                     return { success: true, data: jsonStr };
                 } catch (e) {
-                    return { success: false, error: `TOON转JSON失败：${e.message}` };
+                    return { success: false, error: dyn('TOON转JSON失败：', 'TOON to JSON failed: ') + e.message };
                 }
             }
 
@@ -563,6 +575,37 @@
             });
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        'TOON格式在线转换': 'TOON Online Converter',
+        '复制TOON内容': 'Copy TOON',
+        'JSON内容': 'JSON Content',
+        '请输入JSON格式内容...': 'Enter JSON content...',
+        'JSON转TOON': 'JSON to TOON',
+        'TOON转JSON': 'TOON to JSON',
+        'TOON内容': 'TOON Content',
+        '请输入TOON格式内容...': 'Enter TOON content...',
+        'JSON格式不合法，请检查！': 'Invalid JSON format, please check!',
+        'JSON转TOON成功！': 'JSON converted to TOON!',
+        'TOON转JSON成功！': 'TOON converted to JSON!',
+        '请输入JSON内容！': 'Please enter JSON content!',
+        '请输入TOON内容！': 'Please enter TOON content!',
+        'TOON内容为空，无法复制！': 'TOON content is empty, nothing to copy!',
+        'TOON内容复制成功！': 'TOON content copied!',
+        'TOON内容复制失败，请手动复制！': 'Failed to copy TOON content, please copy manually!',
+        'JSON内容美化成功！': 'JSON beautified!',
+        'JSON格式不合法，无法美化！': 'Invalid JSON format, cannot beautify!',
+        'TOON内容美化成功！': 'TOON beautified!',
+        'TOON格式不合法，无法美化！': 'Invalid TOON format, cannot beautify!',
+        '请先输入JSON或TOON内容！': 'Please enter JSON or TOON content first!',
+        'JSON内容压缩成功！': 'JSON compressed!',
+        'JSON格式不合法，无法压缩！': 'Invalid JSON format, cannot compress!',
+        'TOON内容压缩成功！': 'TOON compressed!',
+        'TOON格式不合法，无法压缩！': 'Invalid TOON format, cannot compress!'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 
 </html>

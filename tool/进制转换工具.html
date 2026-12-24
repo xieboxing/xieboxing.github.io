@@ -197,19 +197,41 @@
 
 <script>
 $(document).ready(function() {
+    function isEn() {
+        return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+    }
+
+    function tr(text) {
+        return window.ToolI18n ? ToolI18n.t(text) : text;
+    }
+
+    function dyn(zh, en) {
+        return isEn() ? en : tr(zh);
+    }
+
     const $srcSelect = $('#src-base-select');
     const $dstSelect = $('#dst-base-select');
     const $inputNum = $('#input-num');
     const $outputNum = $('#output-num');
     const presetBases = ['2', '4', '8', '10', '16', '32'];
 
+    function baseLabel(i) {
+        return dyn(i + '进制', i + '-base');
+    }
+
+    function refreshBaseLabels() {
+        $srcSelect.find('option').each(function() { $(this).text(baseLabel(this.value)); });
+        $dstSelect.find('option').each(function() { $(this).text(baseLabel(this.value)); });
+    }
+
     // 1. 初始化下拉列表 (2-36)
     for (let i = 2; i <= 36; i++) {
-        $srcSelect.append(`<option value="${i}">${i}进制</option>`);
-        $dstSelect.append(`<option value="${i}">${i}进制</option>`);
+        $srcSelect.append(`<option value="${i}">${baseLabel(i)}</option>`);
+        $dstSelect.append(`<option value="${i}">${baseLabel(i)}</option>`);
     }
     $srcSelect.val('10');
     $dstSelect.val('16');
+    $outputNum.data('ph', true).val(dyn('转换结果', 'Result'));
 
     // 2. 双向联动逻辑
     function syncBase(type, value) {
@@ -236,7 +258,7 @@ $(document).ready(function() {
     function convert() {
         const val = $inputNum.val().trim();
         if (!val) {
-            $outputNum.val('转换结果');
+            $outputNum.data('ph', true).val(dyn('转换结果', 'Result'));
             return;
         }
 
@@ -248,7 +270,7 @@ $(document).ready(function() {
         const regex = new RegExp(`^[${validChars}.]+$`, 'i');
         
         if (!regex.test(val) || (val.split('.').length > 2)) {
-            showToast(`请输入合法的 ${srcBase} 进制数字`);
+            showToast(dyn(`请输入合法的 ${srcBase} 进制数字`, `Please enter a valid base-${srcBase} number`));
             return;
         }
 
@@ -277,21 +299,27 @@ $(document).ready(function() {
                     decimalFrac -= digit;
                     precision--;
                 }
-                $outputNum.val(resultInt + "." + resultFrac);
+                $outputNum.removeData('ph').val(resultInt + "." + resultFrac);
             } else {
-                $outputNum.val(resultInt);
+                $outputNum.removeData('ph').val(resultInt);
             }
         } catch (e) {
-            showToast("转换出错，请检查输入");
+            showToast(dyn("转换出错，请检查输入", "Conversion failed, please check your input"));
         }
     }
 
     // 4. 事件监听
     $inputNum.on('input', convert);
 
+    // 切换语言后刷新选项和结果
+    $(window).on('tool-lang-change', function() {
+        refreshBaseLabels();
+        convert();
+    });
+
     // 5. 辅助功能：点击全选
     $outputNum.click(function() {
-        if (this.value !== '转换结果') {
+        if (!$outputNum.data('ph')) {
             this.select();
         }
     });
@@ -299,16 +327,16 @@ $(document).ready(function() {
     // 6. 复制功能
     $('#btn-copy').click(function() {
         const text = $outputNum.val();
-        if (text === '转换结果' || !text) return;
+        if ($outputNum.data('ph') || !text) return;
         
         const tempInput = $("<input>");
         $("body").append(tempInput);
         tempInput.val(text).select();
         try {
             document.execCommand("copy");
-            showToast("复制成功");
+            showToast(dyn("复制成功", "Copied!"));
         } catch (err) {
-            showToast("复制失败");
+            showToast(dyn("复制失败", "Copy failed"));
         }
         tempInput.remove();
     });
@@ -322,5 +350,27 @@ $(document).ready(function() {
 });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        '在线进制转换 - OSCHINA.NET': 'Online Number Base Converter',
+        '在线进制转换': 'Online Number Base Converter',
+        '支持在2~36进制之间进行任意转换，支持浮点型': 'Convert numbers freely between bases 2 and 36, including decimals.',
+        '源进制': 'Source Base',
+        '转换数字': 'Number',
+        '在此输入待转换数字': 'Enter a number to convert',
+        '目标进制': 'Target Base',
+        '转换结果': 'Result',
+        '复制结果': 'Copy Result',
+        '2进制': 'Base 2',
+        '4进制': 'Base 4',
+        '8进制': 'Base 8',
+        '10进制': 'Base 10',
+        '16进制': 'Base 16',
+        '32进制': 'Base 32',
+        '创造 AI | Copyright ©2020-2026': 'Created by AI | Copyright ©2020-2026'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

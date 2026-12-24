@@ -262,8 +262,8 @@
         /* Toast 提示样式 */
         .toast-container {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 54px;
+            right: 12px;
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -303,6 +303,10 @@
             .center-panel {
                 min-height: auto;
                 order: -1;
+            }
+            .toast-container {
+                top: 46px;
+                right: 10px;
             }
         }
     </style>
@@ -439,6 +443,18 @@
     </div>
 
     <script>
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? ToolI18n.t(text) : text;
+        }
+
+        function dyn(zh, en) {
+            return isEn() ? en : tr(zh);
+        }
+
         // 算法分类：对称/非对称
         const SYMMETRIC_ALGS = ['HS256', 'HS384', 'HS512'];
         const ASYMMETRIC_ALGS = ['RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'PS512', 'ES256', 'ES384', 'ES512'];
@@ -617,7 +633,7 @@
                 $('#jwtToken').val(token);
                 showToast('编码成功', 'success');
             } catch (e) {
-                showToast('编码失败: ' + (e.message || 'JSON格式错误/密钥无效'), 'error');
+                showToast(dyn('编码失败: ', 'Encoding failed: ') + (e.message || dyn('JSON格式错误/密钥无效', 'Invalid JSON or key')), 'error');
                 console.error('JWT编码错误', e);
             }
         }
@@ -703,7 +719,7 @@
                     showToast('校验失败: 签名无效或内容被篡改', 'error');
                 }
             } catch (e) {
-                showToast('校验出错: ' + (e.message || '密钥格式错误/算法不匹配'), 'error');
+                showToast(dyn('校验出错: ', 'Verification error: ') + (e.message || dyn('密钥格式错误/算法不匹配', 'Invalid key or algorithm mismatch')), 'error');
                 console.error('JWT校验错误', e);
             }
         }
@@ -798,9 +814,9 @@
                 $('#jwtPrivateKey').val(privateKeyPEM);
                 $('#jwtPublicKey').val(publicKeyPEM);
 
-                showToast(`${alg} 公私钥对已生成`, 'success');
+                showToast(alg + dyn(' 公私钥对已生成', ' key pair generated'), 'success');
             } catch (e) {
-                showToast('密钥生成失败: ' + e.message, 'error');
+                showToast(dyn('密钥生成失败: ', 'Key generation failed: ') + e.message, 'error');
                 console.error('密钥生成错误', e);
             }
         }
@@ -821,7 +837,7 @@
             document.execCommand('copy');
             tempInput.remove();
             
-            showToast(desc + ' 复制成功', 'success');
+            showToast(tr(desc) + dyn(' 复制成功', ' copied'), 'success');
         }
 
         /**
@@ -843,7 +859,7 @@
          * 显示Toast提示
          */
         function showToast(message, type = 'info') {
-            const $toast = $('<div class="toast ' + type + '">' + message + '</div>');
+            const $toast = $('<div class="toast ' + type + '">').text(tr(message));
             $('#toastContainer').append($toast);
             
             setTimeout(function() {
@@ -853,5 +869,55 @@
             }, 3000);
         }
     </script>
+
+<script>
+    window.I18N_EN = {
+        'jwt解密/加密': 'JWT Decoder / Encoder',
+        '编码区域': 'Encoding',
+        '操作区域': 'Actions',
+        '解码区域': 'Decoding',
+        '在此输入或生成 JWT Token...': 'Enter or generate a JWT token here...',
+        '签名算法:': 'Algorithm:',
+        '← 编码': '← Encode',
+        '→ 解码': '→ Decode',
+        '✓ 校验': '✓ Verify',
+        '头部/Header': 'Header',
+        '载荷/Payload': 'Payload',
+        '随机': 'Random',
+        '随机生成': 'Generate randomly',
+        '复制': 'Copy',
+        '对称密钥': 'Symmetric Secret',
+        '输入对称签名密钥...': 'Enter symmetric signing secret...',
+        '私钥 (PEM格式)': 'Private Key (PEM)',
+        '-----BEGIN PRIVATE KEY-----\n输入或粘贴PEM格式私钥，失焦后自动解析公钥\n-----END PRIVATE KEY-----': '-----BEGIN PRIVATE KEY-----\nEnter or paste a PEM private key; the public key is extracted automatically on blur\n-----END PRIVATE KEY-----',
+        '生成对应算法的公私钥对': 'Generate a key pair for the selected algorithm',
+        '随机生成': 'Generate randomly',
+        '私钥': 'Private Key',
+        '公钥 (PEM或JWKS)': 'Public Key (PEM or JWKS)',
+        '-----BEGIN PUBLIC KEY-----\n公钥将在输入私钥后自动填充\n-----END PUBLIC KEY-----': '-----BEGIN PUBLIC KEY-----\nThe public key is filled in automatically after entering a private key\n-----END PUBLIC KEY-----',
+        '公钥': 'Public Key',
+        'JWT依赖库加载失败，请检查网络连接': 'Failed to load the JWT library, please check your network connection',
+        'JWT依赖库未加载，无法执行编码': 'JWT library not loaded, cannot encode',
+        'JWT依赖库未加载，无法执行解码': 'JWT library not loaded, cannot decode',
+        'JWT依赖库未加载，无法执行校验': 'JWT library not loaded, cannot verify',
+        '请输入对称密钥': 'Please enter the symmetric secret',
+        '请输入PEM格式私钥': 'Please enter a PEM private key',
+        '请输入PEM格式公钥': 'Please enter a PEM public key',
+        '请输入 JWT Token': 'Please enter a JWT token',
+        '编码成功': 'Encoded successfully',
+        '解码成功': 'Decoded successfully',
+        '解码失败: Token格式无效': 'Decode failed: invalid token format',
+        '校验成功: 签名有效，内容未被篡改': 'Verified: signature is valid and content is intact',
+        '校验失败: 签名无效或内容被篡改': 'Verification failed: invalid signature or tampered content',
+        'Header 已更新': 'Header updated',
+        'Payload 已生成': 'Payload generated',
+        '对称密钥已生成': 'Symmetric secret generated',
+        '密钥生成依赖未加载': 'Key generation library not loaded',
+        '当前算法不支持自动生成密钥对': 'The current algorithm does not support automatic key pair generation',
+        '没有内容可复制': 'Nothing to copy',
+        '复制成功': 'copied'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

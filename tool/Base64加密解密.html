@@ -279,6 +279,18 @@
             // 确保 jQuery 已加载，但使用 $ 安全
             $(document).ready(function() {
 
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? ToolI18n.t(text) : text;
+        }
+
+        function dyn(zh, en) {
+            return isEn() ? en : tr(zh);
+        }
+
                 // --- DOM 元素 ---
                 const $input = $('#inputText');
                 const $output = $('#outputText');
@@ -299,7 +311,7 @@
                         // 注意: unescape 和 escape 虽已弃用但非常稳定，兼容性好
                         return btoa(unescape(encodeURIComponent(str)));
                     } catch (e) {
-                        throw new Error('编码失败：包含无法处理的字符');
+                        throw new Error(dyn('编码失败：包含无法处理的字符', 'Encoding failed: input contains unsupported characters'));
                     }
                 }
 
@@ -312,7 +324,7 @@
                         // atob 解码，再通过 decodeURIComponent + escape 还原 Unicode
                         return decodeURIComponent(escape(atob(cleaned)));
                     } catch (e) {
-                        throw new Error('无效的 Base64 字符串 (无法解析)');
+                        throw new Error(dyn('无效的 Base64 字符串 (无法解析)', 'Invalid Base64 string (cannot decode)'));
                     }
                 }
 
@@ -321,11 +333,11 @@
                     if (currentMode === 'encode') {
                         $encodeBtn.removeClass('secondary').addClass('primary');
                         $decodeBtn.removeClass('primary').addClass('secondary');
-                        $modeHint.text('编码');
+                        $modeHint.text(dyn('编码', 'Encode'));
                     } else {
                         $decodeBtn.removeClass('secondary').addClass('primary');
                         $encodeBtn.removeClass('primary').addClass('secondary');
-                        $modeHint.text('解码');
+                        $modeHint.text(dyn('解码', 'Decode'));
                     }
                 }
 
@@ -344,7 +356,7 @@
                             $output.select();
                         }
                     } catch (e) {
-                        $output.val('❌ 编码错误: ' + e.message);
+                        $output.val(dyn('❌ 编码错误: ', '❌ Encoding error: ') + e.message);
                         $output.focus();  // 出错时也聚焦，方便查看
                     }
                 }
@@ -358,7 +370,7 @@
                         $output.focus();   // 自动获得焦点
                         // 注意：解码永远不自动全选 (根据需求，只有编码后自动全选)
                     } catch (e) {
-                        $output.val('❌ 解码失败: ' + e.message);
+                        $output.val(dyn('❌ 解码失败: ', '❌ Decoding failed: ') + e.message);
                         $output.focus();
                     }
                 }
@@ -431,7 +443,7 @@
                     // 复制成功视觉反馈
                     function showCopySuccess() {
                         const originalText = $copyBtn.text();
-                        $copyBtn.text('✅ 已复制!').addClass('copied');
+                        $copyBtn.text(dyn('✅ 已复制!', '✅ Copied!')).addClass('copied');
                         setTimeout(() => {
                             $copyBtn.text(originalText).removeClass('copied');
                         }, 1200);
@@ -448,10 +460,10 @@
                             if (success) {
                                 showCopySuccess();
                             } else {
-                                alert('无法复制，请手动选中后 Ctrl+C');
+                                alert(dyn('无法复制，请手动选中后 Ctrl+C', 'Unable to copy; please select the text and press Ctrl+C'));
                             }
                         } catch (err) {
-                            alert('复制失败: ' + err);
+                            alert(dyn('复制失败: ', 'Copy failed: ') + err);
                         }
                     }
                 });
@@ -461,6 +473,11 @@
                 // 如果用户希望输出框也能手动修改，可以去掉 readonly。但为了符合传统工具习惯，保留只读。
                 // 但交换功能需要将输出框旧值赋给输入框，所以只读不影响赋值。
                 // 已设 readonly，同时不影响复制。
+
+                // 切换语言时刷新模式提示与界面文案
+                $(window).on('tool-lang-change', function() {
+                    updateButtonsStyle();
+                });
 
                 // 设置默认模式
                 currentMode = 'encode';
@@ -478,5 +495,26 @@
             });
         })();
     </script>
+
+<script>
+    window.I18N_EN = {
+        "在线Base64编码解码 · 工具站": "Online Base64 Encoder / Decoder",
+        "⚡ Base64 编码/解码": "⚡ Base64 Encode / Decode",
+        "📥 请输入要进行 Base64 编码或解码的字符": "📥 Enter text to Base64 encode or decode",
+        "支持换行 · 自动去空白(解码)": "Multiline supported · whitespace auto-trimmed (decode)",
+        "例如: Hello 世界 或 5L2g5aW9 ...": "e.g. Hello World or 5L2g5aW9 ...",
+        "编码 (Encode)": "Encode",
+        "解码 (Decode)": "Decode",
+        "⇄ 交换": "⇄ Swap",
+        "⌘ + Enter (编/解码快捷键)": "⌘ + Enter (encode/decode shortcut)",
+        "📋 Base64 编码或解码的结果:": "📋 Base64 result:",
+        "编码后自动全选": "Auto-select after encoding",
+        "复制到剪贴板": "Copy to clipboard",
+        "📋 复制": "📋 Copy",
+        "这里将显示结果...": "Result will appear here...",
+        "Ctrl + Enter 触发当前模式 (当前:": "Ctrl + Enter runs current mode (current:"
+};
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

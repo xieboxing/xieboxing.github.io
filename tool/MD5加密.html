@@ -83,6 +83,16 @@
 
     <script>
         $(document).ready(function() {
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function L(zh, en) {
+                return isEn() ? en : zh;
+            }
+
+            var lastOriginalText = null;
+
             // ---------------- 核心加密函数 ----------------
             function generateMD5(text) {
                 const md5_32_lower = CryptoJS.MD5(text).toString();
@@ -120,33 +130,33 @@
                 function getStepHtml(stepNum, results) {
                     const hints = {
                         1: {
-                            md5_32_upper: `原始文本: ${originalText}`,
-                            md5_32_lower: `原始文本: ${originalText}`,
-                            md5_16_upper: `原始文本: ${originalText}`,
-                            md5_16_lower: `原始文本: ${originalText}`
+                            md5_32_upper: `${L('原始文本', 'Original')}: ${originalText}`,
+                            md5_32_lower: `${L('原始文本', 'Original')}: ${originalText}`,
+                            md5_16_upper: `${L('原始文本', 'Original')}: ${originalText}`,
+                            md5_16_lower: `${L('原始文本', 'Original')}: ${originalText}`
                         },
                         2: {
-                            md5_32_upper: `第1次32大写: ${step1.md5_32_upper.substring(0, 10)}...`,
-                            md5_32_lower: `第1次32小写: ${step1.md5_32_lower.substring(0, 10)}...`,
-                            md5_16_upper: `第1次16大写: ${step1.md5_16_upper}`,
-                            md5_16_lower: `第1次16小写: ${step1.md5_16_lower}`
+                            md5_32_upper: `${L('第1次32大写', 'Step 1 32-upper')}: ${step1.md5_32_upper.substring(0, 10)}...`,
+                            md5_32_lower: `${L('第1次32小写', 'Step 1 32-lower')}: ${step1.md5_32_lower.substring(0, 10)}...`,
+                            md5_16_upper: `${L('第1次16大写', 'Step 1 16-upper')}: ${step1.md5_16_upper}`,
+                            md5_16_lower: `${L('第1次16小写', 'Step 1 16-lower')}: ${step1.md5_16_lower}`
                         },
                         3: {
-                            md5_32_upper: `第2次32大写: ${step2.md5_32_upper.substring(0, 10)}...`,
-                            md5_32_lower: `第2次32小写: ${step2.md5_32_lower.substring(0, 10)}...`,
-                            md5_16_upper: `第2次16大写: ${step2.md5_16_upper}`,
-                            md5_16_lower: `第2次16小写: ${step2.md5_16_lower}`
+                            md5_32_upper: `${L('第2次32大写', 'Step 2 32-upper')}: ${step2.md5_32_upper.substring(0, 10)}...`,
+                            md5_32_lower: `${L('第2次32小写', 'Step 2 32-lower')}: ${step2.md5_32_lower.substring(0, 10)}...`,
+                            md5_16_upper: `${L('第2次16大写', 'Step 2 16-upper')}: ${step2.md5_16_upper}`,
+                            md5_16_lower: `${L('第2次16小写', 'Step 2 16-lower')}: ${step2.md5_16_lower}`
                         }
                     };
 
                     return `
                         <div id="step-${stepNum}" class="p-2 border border-gray-200 rounded-lg bg-gray-50"> <!-- 减少卡片内边距 -->
-                            <h3 class="font-semibold text-gray-700 mb-1 text-sm">第 ${stepNum} 次加密</h3> <!-- 缩小标题、减少间距 -->
+                            <h3 class="font-semibold text-gray-700 mb-1 text-sm">${L('第 ' + stepNum + ' 次加密', 'Encryption #' + stepNum)}</h3> <!-- 缩小标题、减少间距 -->
                             <div class="space-y-1"> <!-- 减少格式项之间的间距 -->
                                 <!-- 32位大写：黑色 -->
                                 <div class="flex items-start justify-between">
                                     <div>
-                                        <span class="text-xs text-gray-600">32位大写：</span> <!-- 缩小标签字体 -->
+                                        <span class="text-xs text-gray-600">${L('32位大写：', '32-bit Upper:')}</span> <!-- 缩小标签字体 -->
                                         <div class="input-hint">${hints[stepNum].md5_32_upper}</div>
                                     </div>
                                     <div class="flex items-center">
@@ -157,7 +167,7 @@
                                 <!-- 32位小写：橙色 -->
                                 <div class="flex items-start justify-between">
                                     <div>
-                                        <span class="text-xs text-gray-600">32位小写：</span>
+                                        <span class="text-xs text-gray-600">${L('32位小写：', '32-bit Lower:')}</span>
                                         <div class="input-hint">${hints[stepNum].md5_32_lower}</div>
                                     </div>
                                     <div class="flex items-center">
@@ -168,7 +178,7 @@
                                 <!-- 16位大写：保留原有红色 -->
                                 <div class="flex items-start justify-between">
                                     <div>
-                                        <span class="text-xs text-gray-600">16位大写：</span>
+                                        <span class="text-xs text-gray-600">${L('16位大写：', '16-bit Upper:')}</span>
                                         <div class="input-hint">${hints[stepNum].md5_16_upper}</div>
                                     </div>
                                     <div class="flex items-center">
@@ -179,7 +189,7 @@
                                 <!-- 16位小写：紫色 -->
                                 <div class="flex items-start justify-between">
                                     <div>
-                                        <span class="text-xs text-gray-600">16位小写：</span>
+                                        <span class="text-xs text-gray-600">${L('16位小写：', '16-bit Lower:')}</span>
                                         <div class="input-hint">${hints[stepNum].md5_16_lower}</div>
                                     </div>
                                     <div class="flex items-center">
@@ -207,7 +217,7 @@
                         toast.removeClass('show');
                     }, 2000);
                 }).catch(err => {
-                    alert('复制失败：' + err);
+                    alert(L('复制失败：', 'Copy failed: ') + err);
                 });
             }
 
@@ -215,9 +225,10 @@
             $('#encryptBtn').click(function() {
                 const inputText = $('#inputText').val().trim();
                 if (!inputText) {
-                    alert('请输入需要加密的文本！');
+                    alert(L('请输入需要加密的文本！', 'Please enter the text to encrypt!'));
                     return;
                 }
+                lastOriginalText = inputText;
                 renderProgressiveResults(inputText);
             });
 
@@ -227,7 +238,15 @@
 
             $('#clearBtn').click(function() {
                 $('#inputText').val('');
+                lastOriginalText = null;
                 $('#resultContainer').empty();
+            });
+
+            // 切换语言后重新渲染已有结果
+            $(window).on('tool-lang-change', function() {
+                if (lastOriginalText !== null) {
+                    renderProgressiveResults(lastOriginalText);
+                }
             });
 
             $(document).on('click', '.copy-icon', function() {
@@ -236,5 +255,19 @@
             });
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        '在线MD5加密工具': 'Online MD5 Hash Tool',
+        '复制成功！': 'Copied!',
+        '输入需要加密的文本': 'Enter Text to Hash',
+        '请输入需要进行MD5加密的文本...': 'Enter text to encrypt with MD5...',
+        '加密': 'Encrypt',
+        '来个 Demo': 'Try a Demo',
+        '清空': 'Clear',
+        '递进加密结果（共3次）': 'Progressive Results (3 Rounds)'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

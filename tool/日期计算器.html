@@ -274,6 +274,21 @@
             return $('<div>').text(str).html();
         }
 
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function L(zh, en) {
+            return isEn() ? en : zh;
+        }
+
+        var WEEKDAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var WEEKDAY_CN = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+        function weekdayName(dow) {
+            return isEn() ? WEEKDAY_EN[dow] : WEEKDAY_CN[dow];
+        }
+
         // ================= 日期差计算 =================
 
         // 将 YYYY-MM-DD 解析为 UTC 零点时间戳，避免夏令时影响
@@ -312,7 +327,7 @@
             var endTs = parseDateUTC(endStr);
             if (isNaN(startTs) || isNaN(endTs)) {
                 $('#diff-result .value').text('-');
-                note.text('请选择有效的开始和结束日期').css('color', '#c0392b');
+                note.text(L('请选择有效的开始和结束日期', 'Please select valid start and end dates')).css('color', '#c0392b');
                 return;
             }
 
@@ -322,7 +337,7 @@
                 startTs = endTs;
                 endTs = tmp;
                 swapped = true;
-                note.text('结束日期早于开始日期，已按较早日期 → 较晚日期计算').css('color', '#856404');
+                note.text(L('结束日期早于开始日期，已按较早日期 → 较晚日期计算', 'End date is earlier than start date; calculated from earlier → later date')).css('color', '#856404');
             }
 
             var DAY_MS = 86400000;
@@ -368,22 +383,22 @@
             var weeks = Math.floor(totalDays / 7);
             var remDays = totalDays % 7;
 
-            $('#diff-days').text(totalDays + ' 天');
+            $('#diff-days').text(totalDays + L(' 天', ' days'));
             $('#diff-ymd').html(
-                years + '<small> 年 </small>' + months + '<small> 月 </small>' + days + '<small> 天</small>'
+                years + L('<small> 年 </small>', '<small> yrs </small>') + months + L('<small> 月 </small>', '<small> mos </small>') + days + L('<small> 天</small>', '<small> days</small>')
             );
             $('#diff-weeks').html(
-                weeks + '<small> 周 </small>' + (remDays ? remDays + '<small> 天</small>' : '')
+                weeks + L('<small> 周 </small>', '<small> weeks </small>') + (remDays ? remDays + L('<small> 天</small>', '<small> days</small>') : '')
             );
-            $('#diff-inclusive').text((totalDays + 1) + ' 天');
-            $('#diff-hours').text(totalDays * 24 + ' 小时');
-            $('#diff-minutes').text((totalDays * 1440).toLocaleString('en-US') + ' 分钟');
-            $('#diff-seconds').text((totalDays * 86400).toLocaleString('en-US') + ' 秒');
-            $('#diff-workdays').text(workdays + ' 天');
-            $('#diff-weekend').text(weekend + ' 天');
+            $('#diff-inclusive').text((totalDays + 1) + L(' 天', ' days'));
+            $('#diff-hours').text(totalDays * 24 + L(' 小时', ' hours'));
+            $('#diff-minutes').text((totalDays * 1440).toLocaleString('en-US') + L(' 分钟', ' minutes'));
+            $('#diff-seconds').text((totalDays * 86400).toLocaleString('en-US') + L(' 秒', ' seconds'));
+            $('#diff-workdays').text(workdays + L(' 天', ' days'));
+            $('#diff-weekend').text(weekend + L(' 天', ' days'));
 
             if (swapped) {
-                note.text('结束日期早于开始日期，已按较早日期 → 较晚日期计算').css('color', '#856404');
+                note.text(L('结束日期早于开始日期，已按较早日期 → 较晚日期计算', 'End date is earlier than start date; calculated from earlier → later date')).css('color', '#856404');
             }
         }
 
@@ -399,8 +414,7 @@
             }
             var result = formatUTCDate(baseTs + offset * 86400000);
             var d = new Date(parseDateUTC(result));
-            var weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-            $('#add-result').html(htmlEscape(result) + ' <small>' + weekdays[d.getUTCDay()] + '</small>');
+            $('#add-result').html(htmlEscape(result) + ' <small>' + weekdayName(d.getUTCDay()) + '</small>');
         }
 
         // ================= 初始化与事件绑定 =================
@@ -432,11 +446,46 @@
 
         $('#add-base, #add-days').on('input change', calcDateAdd);
 
+        // 切换语言后重新计算输出
+        $(window).on('tool-lang-change', function () {
+            calcDateDiff();
+            calcDateAdd();
+        });
+
         // 初次计算
         calcDateDiff();
         calcDateAdd();
     });
 </script>
 
+
+<script>
+    window.I18N_EN = {
+        '日期计算器 - 日期差计算与日期推算': 'Date Calculator - Date Difference & Date Add/Subtract',
+        '日期计算器': 'Date Calculator',
+        '日期差计算 · 日期推算（加减天数）': 'Date Difference · Date Add/Subtract',
+        '日期差计算': 'Date Difference',
+        '开始日期': 'Start Date',
+        '结束日期': 'End Date',
+        '计算相差': 'Calculate Difference',
+        '交换日期': 'Swap Dates',
+        '开始日期设为今天': 'Set Start to Today',
+        '相隔天数': 'Days Apart',
+        '日历相差（年/月/天）': 'Calendar Difference (Y/M/D)',
+        '折合周数': 'In Weeks',
+        '包含首尾共': 'Inclusive Total',
+        '总小时': 'Total Hours',
+        '总分钟': 'Total Minutes',
+        '总秒数': 'Total Seconds',
+        '工作日（周一至周五）': 'Workdays (Mon–Fri)',
+        '周末天数': 'Weekend Days',
+        '工作日与周末天数按「开始日期含、结束日期不含」的区间统计，未扣除法定节假日。': 'Workdays and weekend days count the range [start, end): start included, end excluded. Public holidays are not excluded.',
+        '日期推算（加减天数）': 'Date Add / Subtract',
+        '基准日期': 'Base Date',
+        '相差天数（负数表示往前推）': 'Days to Add (negative = backwards)',
+        '推算结果': 'Result'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

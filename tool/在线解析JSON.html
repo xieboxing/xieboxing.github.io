@@ -20,7 +20,10 @@
 
         header {
             height: 64px; background: var(--bg-card); display: flex; align-items: center; justify-content: space-between;
-            padding: 0 24px; border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 0 120px 0 24px; border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        @media (max-width: 1100px) and (min-width: 769px) {
+            header { padding-right: 90px; }
         }
         .brand { font-size: 20px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; }
         
@@ -189,6 +192,18 @@
 
     <script>
         $(document).ready(function() {
+    function isEn() {
+        return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+    }
+
+    function tr(text) {
+        return window.ToolI18n ? ToolI18n.t(text) : text;
+    }
+
+    function dyn(zh, en) {
+        return isEn() ? en : tr(zh);
+    }
+
             const $input = $('#json-input');
             const $content = $('#view-content');
             const $error = $('#error-overlay');
@@ -216,7 +231,7 @@
                     $error.hide();
                     renderByMode(obj);
                 } catch (e) {
-                    $error.html('<strong>解析错误:</strong><br>' + e.message).show();
+                    $error.html('<strong>' + dyn('解析错误:', 'Parse error:') + '</strong><br>' + e.message).show();
                     $content.empty();
                 }
             }
@@ -307,7 +322,7 @@
                 textArea.select();
                 document.execCommand("copy");
                 document.body.removeChild(textArea);
-                $('#toast').text('预览内容已复制').fadeIn().delay(1000).fadeOut();
+                $('#toast').text(dyn('预览内容已复制', 'Preview copied')).fadeIn().delay(1000).fadeOut();
             }
 
             $('#btn-copy-view').click(function() {
@@ -345,9 +360,31 @@
                 "multiline": "这是第一行\n这是第二行",
                 "status": "Ready"
             };
+            // 切换语言后刷新错误提示与视图
+            $(window).on('tool-lang-change', function() {
+                updateView();
+            });
+
             $input.val(JSON.stringify(example, null, 4));
             updateView();
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        '在线解析JSON': 'Online JSON Viewer',
+        '保留转义': 'Show Escapes',
+        '可视化美化': 'Tree View',
+        '压缩预览': 'Minified View',
+        '转 XML 视图': 'XML View',
+        '复制预览内容': 'Copy Preview',
+        '清空': 'Clear',
+        'SOURCE JSON (源码输入)': 'SOURCE JSON (input)',
+        'PREVIEW (只读预览)': 'PREVIEW (read-only)',
+        '粘贴 JSON 到这里...': 'Paste JSON here...',
+        '已成功复制': 'Copied'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

@@ -343,8 +343,10 @@
                 let visibleCount = 0;
                 
                 $('.tool-card').each(function() {
-                    const name = $(this).find('.tool-name').text().toLowerCase();
-                    if (name.includes(keyword)) {
+                    const $name = $(this).find('.tool-name');
+                    const shown = $name.text().toLowerCase();
+                    const orig = String($name.data('orig') || '').toLowerCase();
+                    if (shown.includes(keyword) || orig.includes(keyword)) {
                         $(this).show();
                         visibleCount++;
                     } else {
@@ -374,7 +376,7 @@
                 const toolCard = $(`
                     <div class="tool-card">
                         ${badgeHtml}
-                        <span class="tool-name">${tool.name}</span>
+                        <span class="tool-name" data-orig="${tool.name}">${tool.name}</span>
                     </div>
                 `);
 
@@ -390,5 +392,45 @@
             $('#tool-count').text(tools.length);
         }
     </script>
+
+    <script>
+        window.I18N_EN = {
+            '创造AI | 免费实用工具箱': 'ChuangZao AI | Free Online Tools',
+            '大星精选免费工具': "Boxing's Curated Free Tools",
+            'AI创造 | 精选收集 | 永久免费': 'AI Created | Handpicked | Free Forever',
+            '输入关键字查找工具...': 'Search tools...',
+            '创造 AI | Copyright ©2026': 'Created by AI | Copyright ©2026',
+            '未找到匹配的工具': 'No matching tools found',
+            '三方协作': 'Third-party service',
+            '在线解析JSON': 'Online JSON Parser',
+            'JSON在线转TOON': 'JSON to TOON Converter',
+            'Excel在线转JSON': 'Excel to JSON Converter',
+            'Unix时间戳转换工具': 'Unix Timestamp Converter',
+            'Cron表达式解析': 'Cron Expression Parser',
+            '日期计算器': 'Date Calculator',
+            '时区转换': 'Time Zone Converter',
+            '正则表达式测试': 'Regex Tester',
+            '图片在线压缩': 'Image Compressor',
+            '图片Base64转换': 'Image to Base64',
+            '图片格式转换': 'Image Format Converter',
+            '进制转换工具': 'Number Base Converter',
+            '科学计算器': 'Scientific Calculator',
+            'PDF格式转换': 'PDF Converter',
+            '二维码生成/解码': 'QR Code Generator / Decoder',
+            'IP信息查询': 'IP Address Lookup',
+            '临时邮箱': 'Temporary Email',
+            'URL编码解码': 'URL Encoder / Decoder',
+            '在线Hash计算': 'Hash Calculator',
+            '字符串长度计算': 'String Length Counter',
+            'JWT加密解密': 'JWT Encoder / Decoder',
+            'Base64加密解密': 'Base64 Encoder / Decoder',
+            'SHA加密工具': 'SHA Hash Generator',
+            'MD5加密工具': 'MD5 Hash Generator',
+            'UUID生成器': 'UUID Generator',
+            '随机密码生成器': 'Random Password Generator',
+            '思维导图转意图树': 'Mind Map to Intent Tree'
+        };
+    </script>
+    <script src="i18n.js"></script>
 </body>
 </html>

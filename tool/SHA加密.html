@@ -269,6 +269,14 @@
             // 当前选中的算法，默认为SHA256
             let currentAlgorithm = 'SHA256';
             
+            function isEn() {
+                return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+            }
+
+            function L(zh, en) {
+                return isEn() ? en : zh;
+            }
+
             // 示例文本
             const exampleText = '这是一段用于测试SHA加密的示例文本！';
 
@@ -288,7 +296,7 @@
                 
                 // 校验输入是否为空
                 if (!inputText.trim()) {
-                    showToast('请输入需要加密的文本');
+                    showToast(L('请输入需要加密的文本', 'Please enter the text to encrypt'));
                     return;
                 }
                 
@@ -304,7 +312,7 @@
                 
                 // 校验结果是否为空
                 if (!resultText) {
-                    showToast('请先进行加密操作');
+                    showToast(L('请先进行加密操作', 'Please encrypt first'));
                     return;
                 }
                 
@@ -343,9 +351,9 @@
                 try {
                     // 执行复制命令
                     document.execCommand('copy');
-                    showToast('复制成功');
+                    showToast(L('复制成功', 'Copied!'));
                 } catch (err) {
-                    showToast('复制失败，请手动复制');
+                    showToast(L('复制失败，请手动复制', 'Copy failed, please copy manually'));
                 }
                 
                 // 移除临时textarea元素
@@ -364,10 +372,36 @@
                 }, 3000);
             }
 
+            // 切换语言时刷新示例与结果
+            $(window).on('tool-lang-change', function() {
+                var cur = $('#input-text').val();
+                var zhExample = '这是一段用于测试SHA加密的示例文本！';
+                if (!cur || cur === zhExample) {
+                    $('#input-text').val(L(zhExample, 'This is a sample text for testing SHA encryption!'));
+                    if ($('#result-text').val()) {
+                        $('#result-text').val(encrypt($('#input-text').val(), currentAlgorithm));
+                    }
+                }
+            });
+
             // 页面加载完成后自动填充示例文本并加密
             $('#input-text').val(exampleText);
             $('#encrypt-btn').click();
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        '在线SHA加密工具': 'Online SHA Hash Tool',
+        '请输入待加密文本': 'Enter Text to Hash',
+        '在此输入需要加密的文本内容...': 'Enter the text to encrypt here...',
+        '加密': 'Encrypt',
+        '复制结果': 'Copy Result',
+        '加密结果（哈希值）:': 'Hash Result:',
+        'SHA加密说明': 'About SHA',
+        'SHA（Secure Hash Algorithm，安全哈希算法）是一种不可逆的加密算法，将任意长度的输入转换为固定长度的哈希值。本工具支持SHA1、SHA224、SHA256、SHA384、SHA512及SHA3系列算法，广泛应用于数据完整性校验、数字签名等场景。': 'SHA (Secure Hash Algorithm) is a one-way cryptographic hash function that converts an input of any length into a fixed-length hash value. This tool supports SHA1, SHA224, SHA256, SHA384, SHA512 and SHA3. It is widely used for data integrity verification, digital signatures and more.'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>

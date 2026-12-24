@@ -420,12 +420,24 @@
     <div class="toast" id="toast"></div>
 
     <script>
+        function isEn() {
+            return !!(window.ToolI18n && ToolI18n.getLang() === 'en');
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? ToolI18n.t(text) : text;
+        }
+
+        function dyn(zh, en) {
+            return isEn() ? en : tr(zh);
+        }
+
         // ==================== 工具函数模块 ====================
         
         // Toast提示函数
         function showToast(message, type = 'default') {
             const $toast = $('#toast');
-            $toast.text(message).removeClass('success error').addClass(type);
+            $toast.text(tr(message)).removeClass('success error').addClass(type);
             if (type === 'success' || type === 'error') {
                 $toast.addClass(type);
             }
@@ -682,7 +694,7 @@
                 
             } catch (e) {
                 console.error(e);
-                showToast('数据解析失败：' + e.message, 'error');
+                showToast(dyn('数据解析失败：', 'Failed to parse data: ') + e.message, 'error');
             }
         }
 
@@ -772,7 +784,7 @@
             const url = URL.createObjectURL(blob);
             const $a = $('<a>');
             $a.attr('href', url);
-            $a.attr('download', '转换结果.json');
+            $a.attr('download', dyn('转换结果', 'converted') + '.json');
             $a.css('display', 'none');
             $('body').append($a);
             $a[0].click();
@@ -834,5 +846,34 @@
             loadDemo();
         });
     </script>
+
+<script>
+    window.I18N_EN = {
+        'Excel转JSON - 在线转换工具': 'Excel to JSON - Online Converter',
+        'Excel/CSV 转 JSON': 'Excel/CSV to JSON',
+        '请输入Excel/CSV/制表符分隔的表格数据，首行将作为JSON的表头key': 'Enter Excel/CSV/tab-separated table data; the first row is used as JSON header keys',
+        '转换': 'Convert',
+        '来个Demo': 'Try a Demo',
+        '清空': 'Clear',
+        '复制': 'Copy',
+        '下载': 'Download',
+        '值全部用字符串': 'Treat all values as strings',
+        '分隔符': 'Delimiter',
+        '默认是制表符': 'Default is tab',
+        '转换类型': 'Output Type',
+        '按行转成对象': 'Rows as objects',
+        '按行转成数组': 'Rows as arrays',
+        '请输入需要转换的表格数据': 'Please enter table data to convert',
+        '未能解析到有效数据': 'No valid data could be parsed',
+        'Demo数据已加载': 'Demo data loaded',
+        '已清空': 'Cleared',
+        '暂无转换结果可复制': 'No conversion result to copy',
+        '复制成功': 'Copied!',
+        '复制失败，请手动复制': 'Copy failed, please copy manually',
+        '暂无转换结果可下载': 'No conversion result to download',
+        '下载已开始': 'Download started'
+    };
+</script>
+<script src="i18n.js"></script>
 </body>
 </html>
