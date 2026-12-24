@@ -3,15 +3,299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>创造AI | 免费实用工具箱</title>
+    <title>免费在线工具箱 - JSON解析、图片压缩、科学计算器 | 创造AI</title>
 
-    <meta name="title" content="产品经理 | 创造AI">
-    <meta name="description" content="产品经理大星的个人主页, 专注数据驱动与AI赋能">
-    
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" crossorigin="anonymous"> -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script> -->
+    <meta name="description" content="免费在线工具箱：JSON 解析、图片压缩与格式转换、科学计算器、随机密码生成、正则测试、时间戳/时区转换、Hash/JWT/Base64 等 20+ 款工具，免安装、免注册，支持简中/繁中/English，全球免费使用。Free online tools: JSON, image compressor, calculator.">
+    <meta name="keywords" content="免费在线工具,在线工具,工具箱,JSON解析,JSON格式化,图片压缩,图片格式转换,科学计算器,随机密码生成,正则表达式测试,时间戳转换,时区转换,Hash计算,JWT解密,Base64编解码,Cron表达式,free online tools,online tools,JSON parser,JSON formatter,image compressor,image converter,scientific calculator,password generator,regex tester,unix timestamp converter,timezone converter,hash calculator,base64 encoder,jwt decoder">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://chuangzaoai.com/tool/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="创造AI">
+    <meta property="og:title" content="免费在线工具箱 - JSON解析、图片压缩、科学计算器 | 创造AI">
+    <meta property="og:description" content="20+ 款免费在线工具：JSON 解析、图片压缩与格式转换、科学计算器、随机密码生成、正则测试、时间戳/时区转换、Hash/JWT/Base64 等，全球免费使用。">
+    <meta property="og:url" content="https://chuangzaoai.com/tool/">
+    <meta property="og:image" content="https://chuangzaoai.com/static/picture/avatar_small.png">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="免费在线工具箱 - JSON解析、图片压缩、科学计算器 | 创造AI">
+    <meta name="twitter:description" content="20+ 款免费在线工具：JSON、图片压缩、科学计算器、密码生成、正则、Hash、JWT、Base64 等，全球免费使用。">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj48cmVjdCB4PSIxMCIgeT0iMzUiIHdpZHRoPSI4MCIgaGVpZ2h0PSI1MCIgcng9IjUiIGZpbGw9IiMwMGYwZmYiIHN0cm9rZT0iIzBlNzQ5MCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMjAiIHk9IjI1IiB3aWR0aD0iNjAiIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjMDBmMGZmIiBzdHJva2U9IiMwZTc0OTAiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zNSAyNSBDMzUgMTggNDIgMTIgNTAgMTIgQzU4IDEyIDY1IDE4IDY1IDI1IiBzdHJva2U9IiMwZTc0OTAiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIvPjxyZWN0IHg9IjQ1IiB5PSI0NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzBlNzQ5MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+">
+
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chuangzaoai.com/#website",
+      "url": "https://chuangzaoai.com/",
+      "name": "创造AI",
+      "alternateName": "创造AI 免费在线工具箱",
+      "description": "创造AI 免费在线工具箱，提供 20+ 款免注册、免安装的在线工具，覆盖 JSON、图片处理、计算器、密码生成、编码加密等场景，支持简体中文、繁體中文与 English。",
+      "inLanguage": [
+        "zh-CN",
+        "zh-TW",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://chuangzaoai.com/tool/#webapp",
+      "name": "创造AI 免费在线工具箱",
+      "alternateName": [
+        "Free Online Tools by ChuangZao AI",
+        "大星精选免费工具"
+      ],
+      "url": "https://chuangzaoai.com/tool/",
+      "description": "20+ 款免费在线工具：JSON 解析与格式化、图片压缩、图片格式转换、科学计算器、随机密码生成、正则表达式测试、Unix 时间戳转换、时区转换、Hash / JWT / Base64 等。无需安装、无需注册，全球免费使用。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "inLanguage": [
+        "zh-CN",
+        "zh-TW",
+        "en"
+      ],
+      "isPartOf": {
+        "@id": "https://chuangzaoai.com/#website"
+      },
+      "featureList": [
+        "在线解析JSON / Online JSON Parser",
+        "图片在线压缩 / Image Compressor",
+        "图片格式转换 / Image Format Converter",
+        "科学计算器 / Scientific Calculator",
+        "随机密码生成器 / Random Password Generator",
+        "Unix时间戳转换工具 / Unix Timestamp Converter",
+        "正则表达式测试 / Regex Tester",
+        "时区转换 / Time Zone Converter"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://chuangzaoai.com/tool/#toollist",
+      "name": "免费在线工具列表",
+      "numberOfItems": 27,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "在线解析JSON / Online JSON Parser",
+          "url": "https://chuangzaoai.com/tool/在线解析JSON.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "图片在线压缩 / Image Compressor",
+          "url": "https://chuangzaoai.com/tool/图片在线压缩.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "图片格式转换 / Image Format Converter",
+          "url": "https://chuangzaoai.com/tool/图片格式转换.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "科学计算器 / Scientific Calculator",
+          "url": "https://chuangzaoai.com/tool/科学计算器/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "随机密码生成器 / Random Password Generator",
+          "url": "https://chuangzaoai.com/tool/随机密码生成.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Unix时间戳转换工具 / Unix Timestamp Converter",
+          "url": "https://chuangzaoai.com/tool/Unix时间戳转换工具.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "正则表达式测试 / Regex Tester",
+          "url": "https://chuangzaoai.com/tool/正则表达式测试.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "时区转换 / Time Zone Converter",
+          "url": "https://chuangzaoai.com/tool/时区转换.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "图片Base64转换 / Image to Base64",
+          "url": "https://chuangzaoai.com/tool/图片Base64转换.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "JSON在线转TOON / JSON to TOON Converter",
+          "url": "https://chuangzaoai.com/tool/JSON转TOON.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Excel在线转JSON / Excel to JSON Converter",
+          "url": "https://chuangzaoai.com/tool/Excel在线转JSON.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "日期计算器 / Date Calculator",
+          "url": "https://chuangzaoai.com/tool/日期计算器.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Cron表达式解析 / Cron Expression Parser",
+          "url": "https://chuangzaoai.com/tool/Cron表达式解析.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Base64加密解密 / Base64 Encoder / Decoder",
+          "url": "https://chuangzaoai.com/tool/Base64加密解密.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "URL编码解码 / URL Encoder / Decoder",
+          "url": "https://chuangzaoai.com/tool/URL编码解码.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "在线Hash计算 / Hash Calculator",
+          "url": "https://chuangzaoai.com/tool/在线Hash计算.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "JWT加密解密 / JWT Encoder / Decoder",
+          "url": "https://chuangzaoai.com/tool/JWT加密解密.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "UUID生成器 / UUID Generator",
+          "url": "https://chuangzaoai.com/tool/UUID生成器.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "SHA加密工具 / SHA Hash Generator",
+          "url": "https://chuangzaoai.com/tool/SHA加密.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MD5加密工具 / MD5 Hash Generator",
+          "url": "https://chuangzaoai.com/tool/MD5加密.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "进制转换工具 / Number Base Converter",
+          "url": "https://chuangzaoai.com/tool/进制转换工具.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "字符串长度计算 / String Length Counter",
+          "url": "https://chuangzaoai.com/tool/字符串长度在线计算.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "思维导图转意图树 / Mind Map to Intent Tree",
+          "url": "https://chuangzaoai.com/tool/思维导图转意图树.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "二维码生成/解码 / QR Code Generator / Decoder",
+          "url": "https://cli.im/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "PDF格式转换 / PDF Converter",
+          "url": "https://tools.pdf24.org/zh/all-tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "IP信息查询 / IP Address Lookup",
+          "url": "https://www.ip.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "临时邮箱 / Temporary Email",
+          "url": "https://maildrop.cc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://chuangzaoai.com/tool/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这些在线工具真的免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的，所有工具均可免费使用，无需注册或登录。部分第三方工具会跳转到合作网站。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的数据会被上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全部工具完全在浏览器本地运行，文件和数据不会上传到服务器；跳转使用第三方工具时请以对应网站的隐私政策为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些语言？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工具页支持简体中文、繁體中文和 English，会根据浏览器语言自动切换，也可以在右上角手动选择。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以在手机上使用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。所有工具均适配手机、平板和桌面浏览器，随时随地免费使用。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
 
     <style>
         * {
@@ -21,14 +305,14 @@
         }
 
         body {
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            font-family: 'Segoe UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: #f8fafc;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 40px 20px;
+            padding: 56px 20px 24px;
             position: relative;
             overflow-x: hidden;
         }
@@ -46,61 +330,94 @@
             z-index: -1;
         }
 
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #22d3ee;
+            outline-offset: 2px;
+        }
+
         .container {
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            text-align: center;
             z-index: 1;
         }
 
-        .header {
-            margin-bottom: 30px;
+        /* 顶部介绍区 */
+        .site-header {
+            text-align: center;
+            margin-bottom: 34px;
         }
 
         .title {
-            font-size: 2.8rem;
+            font-size: 2.6rem;
             font-weight: 700;
-            /* 融入副标题的核心青色#00f0ff，增强呼应 */
             background: linear-gradient(90deg, #06b6d4, #00f0ff, #06b6d4);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            /* 动画时长稍长于副标题（4s），形成节奏差 */
             animation: gradient 4s ease infinite;
-            text-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+            line-height: 1.25;
         }
 
-        /* 副标题样式 - 新增自动字体流光特效 */
         .subtitle {
-            font-size: 1.2rem;
-            margin-top: 15px; /* 新增：标题和副标题的间距，可根据需求调整数值（如20px/25px） */
-            margin-bottom: 25px;
+            font-size: 1.1rem;
+            margin: 10px 0 14px;
             letter-spacing: 1px;
-            /* 字体流光渐变 */
             background: linear-gradient(90deg, #00f0ff, #a020f0, #0080ff, #00f0ff);
             background-size: 300% 300%;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            /* 自动循环动画 */
             animation: rainbowText 6s linear infinite;
-            /* 文字发光增强效果 */
-            text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
         }
 
-        /* 搜索容器样式 */
+        .hero-desc {
+            max-width: 820px;
+            margin: 0 auto 10px;
+            color: #94a3b8;
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .hero-contact-hint {
+            margin: 0 auto 20px;
+            font-size: 0.84rem;
+        }
+
+        .hero-contact-hint a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #22d3ee;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(34, 211, 238, 0.45);
+            padding-bottom: 2px;
+            transition: color 0.18s, border-color 0.18s;
+        }
+
+        .hero-contact-hint a:hover {
+            color: #67e8f9;
+            border-color: rgba(103, 232, 249, 0.8);
+        }
+
+        .hero-contact-hint i {
+            font-size: 0.76rem;
+        }
+
         .search-container {
-            max-width: 500px;
-            margin: 0 auto 40px;
+            max-width: 580px;
+            margin: 0 auto 16px;
             position: relative;
         }
 
         .search-input {
             width: 100%;
-            padding: 12px 20px 12px 45px;
-            background: rgba(15, 23, 42, 0.6);
+            padding: 12px 20px 12px 46px;
+            background: rgba(15, 23, 42, 0.65);
             border: 1px solid rgba(6, 182, 212, 0.3);
             border-radius: 30px;
             color: #f8fafc;
@@ -110,10 +427,14 @@
             backdrop-filter: blur(5px);
         }
 
+        .search-input::placeholder {
+            color: #64748b;
+        }
+
         .search-input:focus {
-            border-color: #06b6d4;
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-            background: rgba(15, 23, 42, 0.8);
+            border-color: #22d3ee;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.35);
+            background: rgba(15, 23, 42, 0.85);
         }
 
         .search-icon {
@@ -122,315 +443,1333 @@
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
+            pointer-events: none;
         }
 
         .search-input:focus + .search-icon {
-            color: #06b6d4;
+            color: #22d3ee;
         }
 
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(6, 182, 212, 0.18);
+            color: #94a3b8;
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .trust-badge i {
+            color: #22d3ee;
+            font-size: 0.72rem;
+        }
+
+        /* 区块标题 */
+        .section-heading {
+            margin-bottom: 16px;
+        }
+
+        .section-heading-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.35;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #22d3ee, #3b82f6);
+            flex-shrink: 0;
+        }
+
+        .section-sub {
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .tool-count {
+            color: #22d3ee;
+            font-size: 0.76rem;
+            font-weight: 500;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* 分类图标配色 */
+        .cat-dev { background: rgba(6, 182, 212, 0.14); color: #22d3ee; }
+        .cat-image { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+        .cat-security { background: rgba(34, 197, 94, 0.14); color: #4ade80; }
+        .cat-calc { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+        .cat-other { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+        /* 热门工具 */
+        .featured-section {
+            margin-bottom: 32px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .featured-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 18px 16px 15px;
+            border-radius: 16px;
+            text-decoration: none;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(6, 182, 212, 0.18);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            color: inherit;
+        }
+
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(6, 182, 212, 0.16), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 211, 238, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(34, 211, 238, 0.15);
+        }
+
+        .featured-card:hover::before {
+            opacity: 1;
+        }
+
+        .featured-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .featured-name {
+            color: #f8fafc;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 2px 0 0;
+            line-height: 1.4;
+        }
+
+        .featured-desc {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .featured-cta {
+            color: #22d3ee;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .featured-cta i {
+            font-size: 0.7rem;
+            transition: transform 0.2s;
+        }
+
+        .featured-card:hover .featured-cta i {
+            transform: translateX(3px);
+        }
+
+        /* 全部工具 */
         .content-box {
             background: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(6, 182, 212, 0.15);
             border-radius: 20px;
-            padding: 30px;
-            min-height: 400px;
+            padding: 24px;
+            min-height: 300px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .category-tab {
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(15, 23, 42, 0.5);
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            font-family: inherit;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .category-tab:hover {
+            border-color: rgba(34, 211, 238, 0.45);
+            color: #e2e8f0;
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            border-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.28);
         }
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
         }
 
-        /* 工具卡片样式 - 替换为流光边框特效 */
         .tool-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.8));
-            border-radius: 12px;
-            padding: 20px 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: all 0.22s ease;
+            color: inherit;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(34, 211, 238, 0.45);
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .tool-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 80px;
-            /* 关键：为伪元素预留空间 */
-            background-clip: padding-box;
-            border: 1px solid transparent; /* 占位边框 */
-            overflow: visible;
+            font-size: 0.9rem;
+            flex-shrink: 0;
         }
 
-        /* 流光边框伪元素 - 核心特效 */
-        .tool-card::after {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: -3px;
-            right: -3px;
-            bottom: -3px;
-            border-radius: calc(12px + 3px);
-            background-image: linear-gradient(45deg, #00f0ff, #0080ff, #a020f0, #00f0ff);
-            background-size: 300% 300%;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-            /* 只显示边框区域 */
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            mask-composite: exclude;
-            padding: 3px;
+        .tool-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
         }
 
-        /* 卡片hover效果 - 显示流光边框 + 轻微上浮 */
-        .tool-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        /* hover时激活流光动画 */
-        .tool-card:hover::after {
-            opacity: 1;
-            animation: rainbowBorder 2s linear infinite;
+        .tool-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .tool-name {
-            font-size: 0.95rem;
-            font-weight: 500;
+            font-size: 0.92rem;
+            font-weight: 600;
             color: #e2e8f0;
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
-        .third-party-badge {
-            position: absolute;
-            top: 6px;
-            right: 6px;
-            color: #06b6d4;
-            font-size: 0.75rem;
-            background: rgba(6, 182, 212, 0.1);
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            border: 1px solid rgba(6, 182, 212, 0.2);
+        .tool-desc {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            line-height: 1.55;
+        }
+
+        .mini-badge {
+            font-size: 0.64rem;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 1px 6px;
+            border-radius: 999px;
+            line-height: 1.4;
+            white-space: nowrap;
         }
 
         .empty-state {
             grid-column: 1 / -1;
-            padding: 60px;
+            padding: 50px 20px;
+            text-align: center;
             color: #64748b;
-        }
-
-        footer {
-            margin-top: 40px;
-            padding-bottom: 20px;
             font-size: 0.9rem;
+        }
+
+        /* 常见问题 */
+        .faq-section {
+            margin-top: 32px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(6, 182, 212, 0.12);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .faq-item h3 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.5;
+        }
+
+        .faq-item h3 i {
+            color: #22d3ee;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .faq-item p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            line-height: 1.68;
+        }
+
+        /* 页脚 */
+        footer {
+            margin-top: 34px;
+            padding: 22px 0 26px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.82rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.18s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .footer-links a:hover {
+            color: #22d3ee;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: #475569;
+            margin-top: 4px;
+            line-height: 1.65;
+        }
+
+        /* 第三方工具风险提示弹框 */
+        .tp-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(4px);
+        }
+
+        .tp-modal[hidden] {
+            display: none !important;
+        }
+
+        html.tp-modal-lock,
+        body.tp-modal-lock {
+            overflow: hidden !important;
+        }
+
+        .tp-dialog {
+            width: min(460px, 100%);
+            padding: 26px 24px 22px;
+            border-radius: 18px;
+            background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(245, 158, 11, 0.36);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: tp-pop 0.18s ease-out;
+        }
+
+        @keyframes tp-pop {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .tp-icon {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+        }
+
+        .tp-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .tp-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .tp-desc {
+            color: #94a3b8;
+            font-size: 0.86rem;
+            line-height: 1.75;
+            text-align: left;
+        }
+
+        .tp-target {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .tp-target-label {
             color: #64748b;
         }
 
-        /* 原有渐变动画 */
+        .tp-target-name {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .tp-target-domain {
+            color: #22d3ee;
+            font-family: 'Monaco', 'Consolas', monospace;
+        }
+
+        .tp-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tp-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .tp-cancel {
+            background: rgba(148, 163, 184, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            color: #cbd5e1;
+        }
+
+        .tp-cancel:hover {
+            background: rgba(148, 163, 184, 0.2);
+            color: #f8fafc;
+        }
+
+        .tp-continue {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: 1px solid transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+        }
+
+        .tp-continue:hover {
+            filter: brightness(1.08);
+        }
+
+        @media (max-width: 480px) {
+            .tp-dialog {
+                padding: 22px 16px 18px;
+            }
+
+            .tp-actions {
+                flex-direction: column-reverse;
+            }
+        }
+
         @keyframes gradient {
             0% { background-position: 0% center; }
             50% { background-position: 100% center; }
             100% { background-position: 0% center; }
         }
 
-        /* 新增：字体流光动画 */
         @keyframes rainbowText {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* 新增：边框流光动画 */
-        @keyframes rainbowBorder {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        @media (max-width: 1000px) {
+            .featured-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
-        @media (max-width: 480px) {
-            .title { font-size: 1.8rem; }
-            .subtitle { font-size: 0.9rem; }
-            .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .tool-card { min-height: 70px; padding: 15px 10px; }
-            .tool-name { font-size: 0.85rem; }
+        @media (max-width: 900px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 48px 12px 20px;
+            }
+
+            .site-header {
+                margin-bottom: 24px;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .hero-desc {
+                font-size: 0.82rem;
+                line-height: 1.65;
+            }
+
+            .hero-contact-hint {
+                font-size: 0.78rem;
+            }
+
+            .search-input {
+                font-size: 0.9rem;
+                padding: 10px 16px 10px 40px;
+            }
+
+            .search-icon {
+                left: 15px;
+            }
+
+            .trust-badge {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+
+            .section-title {
+                font-size: 1.15rem;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .featured-card {
+                padding: 14px;
+            }
+
+            .content-box {
+                padding: 14px;
+                border-radius: 16px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .tool-card {
+                padding: 12px;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-item {
+                padding: 14px;
+            }
         }
     </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj48cmVjdCB4PSIxMCIgeT0iMzUiIHdpZHRoPSI4MCIgaGVpZ2h0PSI1MCIgcng9IjUiIGZpbGw9IiMwMGYwZmYiIHN0cm9rZT0iIzBlNzQ5MCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMjAiIHk9IjI1IiB3aWR0aD0iNjAiIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjMDBmMGZmIiBzdHJva2U9IiMwZTc0OTAiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zNSAyNSBDMzUgMTggNDIgMTIgNTAgMTIgQzU4IDEyIDY1IDE4IDY1IDI1IiBzdHJva2U9IiMwZTc0OTAiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIvPjxyZWN0IHg9IjQ1IiB5PSI0NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzBlNzQ5MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+">
-    
 </head>
 <body>
     <div class="bg-grid"></div>
 
     <div class="container">
-        <header class="header">
+        <header class="site-header">
             <h1 class="title">大星精选免费工具</h1>
             <p class="subtitle">AI创造 | 精选收集 | 永久免费</p>
-            
+            <p class="hero-desc">免费在线工具箱，涵盖 JSON 解析、图片压缩与格式转换、科学计算器、随机密码生成、正则测试、时间戳与时区转换、Hash / JWT / Base64 等实用工具。无需安装、无需注册，支持简体中文、繁體中文与 English，全球免费使用。</p>
+            <p class="hero-contact-hint"><a href="mailto:a513567678@gmail.com" data-sf-open><i class="fas fa-envelope" aria-hidden="true"></i>有需要新增的功能或建议可以联系作者。</a></p>
+
             <div class="search-container">
-                <input type="text" id="toolSearch" class="search-input" placeholder="输入关键字查找工具...">
+                <input type="text" id="toolSearch" class="search-input" placeholder="搜索工具，例如：JSON、图片压缩、密码、计算器..." aria-label="搜索工具">
                 <i class="fas fa-search search-icon"></i>
             </div>
-        </header>
 
-        <main class="content-box">
-            <div id="tools-container" class="tools-grid">
+            <div class="trust-badges">
+                <span class="trust-badge"><i class="fas fa-bolt"></i>无需安装</span>
+                <span class="trust-badge"><i class="fas fa-user-slash"></i>无需注册</span>
+                <span class="trust-badge"><i class="fas fa-shield-alt"></i>全部本地处理，不会上传数据到云端</span>
+            </div>
+        </header>
+<section class="featured-section" id="featured-section" aria-labelledby="featured-title">
+            <div class="section-heading">
+                <div class="section-heading-row">
+                    <h2 class="section-title" id="featured-title">热门工具</h2>
                 </div>
+                <p class="section-sub">常用高频工具，打开即用</p>
+            </div>
+            <div class="featured-grid">
+                <a class="featured-card" href="./在线解析JSON.html" target="_blank" rel="noopener" title="在线格式化、校验和解析 JSON，支持树形查看、压缩与错误定位。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-dev"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">在线解析JSON</h3>
+                    <p class="featured-desc">在线格式化、校验和解析 JSON，支持树形查看、压缩与错误定位。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./图片在线压缩.html" target="_blank" rel="noopener" title="浏览器本地压缩 JPG、PNG、GIF 图片，可批量处理并打包下载。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-image"><i class="fa-solid fa-compress" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">图片在线压缩</h3>
+                    <p class="featured-desc">浏览器本地压缩 JPG、PNG、GIF 图片，可批量处理并打包下载。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./图片格式转换.html" target="_blank" rel="noopener" title="在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-image"><i class="fa-solid fa-file-image" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">图片格式转换</h3>
+                    <p class="featured-desc">在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./科学计算器/index.html" target="_blank" rel="noopener" title="支持三角函数、对数、阶乘、幂运算、角度切换与历史记录的科学计算器。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-calc"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">科学计算器</h3>
+                    <p class="featured-desc">支持三角函数、对数、阶乘、幂运算、角度切换与历史记录的科学计算器。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./随机密码生成.html" target="_blank" rel="noopener" title="生成高强度随机密码，可自定义字符类型、长度与批量数量。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-security"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">随机密码生成器</h3>
+                    <p class="featured-desc">生成高强度随机密码，可自定义字符类型、长度与批量数量。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./Unix时间戳转换工具.html" target="_blank" rel="noopener" title="Unix 时间戳与日期时间双向转换，支持秒、毫秒和时区显示。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-calc"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">Unix时间戳转换工具</h3>
+                    <p class="featured-desc">Unix 时间戳与日期时间双向转换，支持秒、毫秒和时区显示。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./正则表达式测试.html" target="_blank" rel="noopener" title="在线测试正则表达式，实时高亮匹配结果并展示分组信息。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-dev"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">正则表达式测试</h3>
+                    <p class="featured-desc">在线测试正则表达式，实时高亮匹配结果并展示分组信息。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="featured-card" href="./时区转换.html" target="_blank" rel="noopener" title="查询全球时区并换算时间，支持常用时区对照与国家/地区搜索。">
+                    <div class="featured-top">
+                        <span class="card-icon cat-calc"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+                        <span class="featured-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门</span>
+                    </div>
+                    <h3 class="featured-name">时区转换</h3>
+                    <p class="featured-desc">查询全球时区并换算时间，支持常用时区对照与国家/地区搜索。</p>
+                    <span class="featured-cta">立即使用 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <main class="content-box" id="all-tools" aria-labelledby="all-tools-title">
+            <div class="section-heading">
+                <div class="section-heading-row">
+                    <h2 class="section-title" id="all-tools-title">全部工具</h2>
+                    <span class="tool-count" id="tool-count">共 27 款可用工具</span>
+                </div>
+                <p class="section-sub">按分类浏览全部免费工具</p>
+            </div>
+            <div class="category-tabs" role="group" aria-label="工具分类">
+                <button type="button" class="category-tab active" data-category="all" aria-pressed="true">全部</button>
+                <button type="button" class="category-tab" data-category="dev" aria-pressed="false">开发与数据</button>
+                <button type="button" class="category-tab" data-category="image" aria-pressed="false">图片处理</button>
+                <button type="button" class="category-tab" data-category="security" aria-pressed="false">加密与安全</button>
+                <button type="button" class="category-tab" data-category="calc" aria-pressed="false">计算与时间</button>
+                <button type="button" class="category-tab" data-category="other" aria-pressed="false">更多工具</button>
+            </div>
+            <div class="tools-grid" id="tools-container">
+                <a class="tool-card" href="./在线解析JSON.html" target="_blank" rel="noopener" title="在线格式化、校验和解析 JSON，支持树形查看、压缩与错误定位。" data-category="dev" data-keywords="JSON parser formatter validator beautify minify json在线解析 格式化 校验 在线解析JSON Online JSON Parser">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">在线解析JSON</span></div>
+                        <div class="tool-desc">在线格式化、校验和解析 JSON，支持树形查看、压缩与错误定位。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./图片在线压缩.html" target="_blank" rel="noopener" title="浏览器本地压缩 JPG、PNG、GIF 图片，可批量处理并打包下载。" data-category="image" data-keywords="image compressor compress jpg png gif webp 图片 压缩 图片在线压缩 Image Compressor">
+                    <div class="tool-icon cat-image"><i class="fa-solid fa-compress" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">图片在线压缩</span></div>
+                        <div class="tool-desc">浏览器本地压缩 JPG、PNG、GIF 图片，可批量处理并打包下载。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./图片格式转换.html" target="_blank" rel="noopener" title="在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。" data-category="image" data-keywords="image format converter jpg png webp gif convert 图片 格式 转换 图片格式转换 Image Format Converter">
+                    <div class="tool-icon cat-image"><i class="fa-solid fa-file-image" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">图片格式转换</span></div>
+                        <div class="tool-desc">在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./科学计算器/index.html" target="_blank" rel="noopener" title="支持三角函数、对数、阶乘、幂运算、角度切换与历史记录的科学计算器。" data-category="calc" data-keywords="scientific calculator trigonometry log factorial sin cos tan 科学计算器 计算器 科学计算器 Scientific Calculator">
+                    <div class="tool-icon cat-calc"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">科学计算器</span></div>
+                        <div class="tool-desc">支持三角函数、对数、阶乘、幂运算、角度切换与历史记录的科学计算器。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./随机密码生成.html" target="_blank" rel="noopener" title="生成高强度随机密码，可自定义字符类型、长度与批量数量。" data-category="security" data-keywords="random password generator strong password secure 随机 密码 生成器 随机密码生成器 Random Password Generator">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-key" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">随机密码生成器</span></div>
+                        <div class="tool-desc">生成高强度随机密码，可自定义字符类型、长度与批量数量。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./Unix时间戳转换工具.html" target="_blank" rel="noopener" title="Unix 时间戳与日期时间双向转换，支持秒、毫秒和时区显示。" data-category="calc" data-keywords="unix timestamp converter epoch time date 时间戳 转换 Unix时间戳转换工具 Unix Timestamp Converter">
+                    <div class="tool-icon cat-calc"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">Unix时间戳转换工具</span></div>
+                        <div class="tool-desc">Unix 时间戳与日期时间双向转换，支持秒、毫秒和时区显示。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./正则表达式测试.html" target="_blank" rel="noopener" title="在线测试正则表达式，实时高亮匹配结果并展示分组信息。" data-category="dev" data-keywords="regex regular expression tester matcher 正则 表达式 测试 正则表达式测试 Regex Tester">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">正则表达式测试</span></div>
+                        <div class="tool-desc">在线测试正则表达式，实时高亮匹配结果并展示分组信息。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./时区转换.html" target="_blank" rel="noopener" title="查询全球时区并换算时间，支持常用时区对照与国家/地区搜索。" data-category="calc" data-keywords="time zone converter timezone utc world clock 时区 换算 时区转换 Time Zone Converter">
+                    <div class="tool-icon cat-calc"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">时区转换</span></div>
+                        <div class="tool-desc">查询全球时区并换算时间，支持常用时区对照与国家/地区搜索。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./图片Base64转换.html" target="_blank" rel="noopener" title="图片与 Base64 编码互相转换，支持预览与一键复制。" data-category="image" data-keywords="image to base64 encoder decoder data uri 图片 base64 图片Base64转换 Image to Base64">
+                    <div class="tool-icon cat-image"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">图片Base64转换</span></div>
+                        <div class="tool-desc">图片与 Base64 编码互相转换，支持预览与一键复制。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./JSON转TOON.html" target="_blank" rel="noopener" title="将 JSON 转换为更紧凑易读的 TOON 格式，也支持反向转换。" data-category="dev" data-keywords="json to toon converter transform token oriented object notation json转toon JSON在线转TOON JSON to TOON Converter">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">JSON在线转TOON</span></div>
+                        <div class="tool-desc">将 JSON 转换为更紧凑易读的 TOON 格式，也支持反向转换。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./Excel在线转JSON.html" target="_blank" rel="noopener" title="读取 Excel 文件并在线转换为 JSON，支持表格预览与导出。" data-category="dev" data-keywords="excel to json converter xlsx xls spreadsheet excel转json Excel在线转JSON Excel to JSON Converter">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-file-excel" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">Excel在线转JSON</span></div>
+                        <div class="tool-desc">读取 Excel 文件并在线转换为 JSON，支持表格预览与导出。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./日期计算器.html" target="_blank" rel="noopener" title="计算两个日期之间的天数差，或推算指定天数前后的日期。" data-category="calc" data-keywords="date calculator days between dates duration 日期 天数 计算 日期计算器 Date Calculator">
+                    <div class="tool-icon cat-calc"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">日期计算器</span></div>
+                        <div class="tool-desc">计算两个日期之间的天数差，或推算指定天数前后的日期。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./Cron表达式解析.html" target="_blank" rel="noopener" title="解析 Cron 表达式，查看未来执行时间并生成表达式说明。" data-category="dev" data-keywords="cron expression parser generator schedule crontab 定时任务 Cron表达式解析 Cron Expression Parser">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">Cron表达式解析</span></div>
+                        <div class="tool-desc">解析 Cron 表达式，查看未来执行时间并生成表达式说明。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./Base64加密解密.html" target="_blank" rel="noopener" title="文本与 Base64 编码在线互相转换，支持中文与一键复制。" data-category="security" data-keywords="base64 encoder decoder encode decode 加密 解密 编码 解码 Base64加密解密 Base64 Encoder / Decoder">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">Base64加密解密</span></div>
+                        <div class="tool-desc">文本与 Base64 编码在线互相转换，支持中文与一键复制。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./URL编码解码.html" target="_blank" rel="noopener" title="在线进行 URL 编码与解码，快速处理链接与查询参数。" data-category="dev" data-keywords="url encoder decoder encodeuricomponent urlencode 编码 解码 URL编码解码 URL Encoder / Decoder">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-link" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">URL编码解码</span></div>
+                        <div class="tool-desc">在线进行 URL 编码与解码，快速处理链接与查询参数。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./在线Hash计算.html" target="_blank" rel="noopener" title="在线计算文件或文本的 MD5、SHA 等哈希值，支持多种算法。" data-category="security" data-keywords="hash calculator md5 sha1 sha256 sha512 file hash 哈希 计算 在线Hash计算 Hash Calculator">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">在线Hash计算</span></div>
+                        <div class="tool-desc">在线计算文件或文本的 MD5、SHA 等哈希值，支持多种算法。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./JWT加密解密.html" target="_blank" rel="noopener" title="解析、校验和生成 JWT，支持 HMAC 与 RSA 密钥对。" data-category="security" data-keywords="jwt encoder decoder json web token hmac rsa jwt解密 加密 JWT加密解密 JWT Encoder / Decoder">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">JWT加密解密</span></div>
+                        <div class="tool-desc">解析、校验和生成 JWT，支持 HMAC 与 RSA 密钥对。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./UUID生成器.html" target="_blank" rel="noopener" title="在线生成标准 UUID，支持批量生成与一键复制。" data-category="security" data-keywords="uuid generator guid generator uuid v4 生成器 UUID生成器 UUID Generator">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-id-badge" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">UUID生成器</span></div>
+                        <div class="tool-desc">在线生成标准 UUID，支持批量生成与一键复制。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./SHA加密.html" target="_blank" rel="noopener" title="在线计算文本的 SHA-1、SHA-256、SHA-512 等哈希摘要。" data-category="security" data-keywords="sha hash generator sha1 sha256 sha512 加密 SHA加密工具 SHA Hash Generator">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-shield-alt" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">SHA加密工具</span></div>
+                        <div class="tool-desc">在线计算文本的 SHA-1、SHA-256、SHA-512 等哈希摘要。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./MD5加密.html" target="_blank" rel="noopener" title="快速计算文本或字符串的 MD5 哈希值。" data-category="security" data-keywords="md5 hash generator md5 加密 MD5加密工具 MD5 Hash Generator">
+                    <div class="tool-icon cat-security"><i class="fa-solid fa-shield" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">MD5加密工具</span></div>
+                        <div class="tool-desc">快速计算文本或字符串的 MD5 哈希值。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./进制转换工具.html" target="_blank" rel="noopener" title="支持 2 到 36 进制之间的整数与小数互转。" data-category="dev" data-keywords="number base converter binary hex decimal octal 进制 转换 进制转换工具 Number Base Converter">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">进制转换工具</span></div>
+                        <div class="tool-desc">支持 2 到 36 进制之间的整数与小数互转。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./字符串长度在线计算.html" target="_blank" rel="noopener" title="实时统计字符串的字符数、字节数、中文与英文数量。" data-category="dev" data-keywords="string length counter characters bytes words 字符串 长度 统计 字符串长度计算 String Length Counter">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-ruler" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">字符串长度计算</span></div>
+                        <div class="tool-desc">实时统计字符串的字符数、字节数、中文与英文数量。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="./思维导图转意图树.html" target="_blank" rel="noopener" title="将思维导图内容整理为结构化的意图树，便于梳理需求与对话逻辑。" data-category="dev" data-keywords="mind map intent tree converter 思维导图 意图树 思维导图转意图树 Mind Map to Intent Tree">
+                    <div class="tool-icon cat-dev"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">思维导图转意图树</span></div>
+                        <div class="tool-desc">将思维导图内容整理为结构化的意图树，便于梳理需求与对话逻辑。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="https://cli.im/" target="_blank" rel="noopener noreferrer" title="在线生成二维码或识别图片中的二维码内容（第三方工具）。" data-category="other" data-keywords="qr code generator decoder scanner 二维码 生成 解码 二维码生成/解码 QR Code Generator / Decoder">
+                    <div class="tool-icon cat-other"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">二维码生成/解码</span><span class="mini-badge" title="第三方工具">第三方</span></div>
+                        <div class="tool-desc">在线生成二维码或识别图片中的二维码内容（第三方工具）。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="https://tools.pdf24.org/zh/all-tools" target="_blank" rel="noopener noreferrer" title="PDF 与其他文档格式在线互转（第三方工具）。" data-category="other" data-keywords="pdf converter pdf24 pdf 格式 转换 PDF格式转换 PDF Converter">
+                    <div class="tool-icon cat-other"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">PDF格式转换</span><span class="mini-badge" title="第三方工具">第三方</span></div>
+                        <div class="tool-desc">PDF 与其他文档格式在线互转（第三方工具）。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="https://www.ip.cn/" target="_blank" rel="noopener noreferrer" title="查询当前 IP 地址及归属地、运营商等信息（第三方工具）。" data-category="other" data-keywords="ip address lookup geolocation isp ip查询 归属地 IP信息查询 IP Address Lookup">
+                    <div class="tool-icon cat-other"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">IP信息查询</span><span class="mini-badge" title="第三方工具">第三方</span></div>
+                        <div class="tool-desc">查询当前 IP 地址及归属地、运营商等信息（第三方工具）。</div>
+                    </div>
+                </a>
+                <a class="tool-card" href="https://maildrop.cc/" target="_blank" rel="noopener noreferrer" title="使用一次性临时邮箱接收验证码与邮件（第三方工具）。" data-category="other" data-keywords="temporary email disposable mail temp mailbox 临时邮箱 临时邮箱 Temporary Email">
+                    <div class="tool-icon cat-other"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i></div>
+                    <div class="tool-info">
+                        <div class="tool-name-row"><span class="tool-name">临时邮箱</span><span class="mini-badge" title="第三方工具">第三方</span></div>
+                        <div class="tool-desc">使用一次性临时邮箱接收验证码与邮件（第三方工具）。</div>
+                    </div>
+                </a>
+                <div class="empty-state" id="empty-msg" hidden>未找到匹配的工具</div>
+            </div>
         </main>
 
-        <footer class="footer">
-            <p>创造 AI | Copyright ©2026</p>
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="section-heading">
+                <div class="section-heading-row">
+                    <h2 class="section-title" id="faq-title">常见问题</h2>
+                </div>
+            </div>
+            <div class="faq-grid">
+                <article class="faq-item">
+                    <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>这些在线工具真的免费吗？</h3>
+                    <p>是的，所有工具均可免费使用，无需注册或登录。部分第三方工具会跳转到合作网站。</p>
+                </article>
+                <article class="faq-item">
+                    <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>我的数据会被上传到服务器吗？</h3>
+                    <p>全部工具完全在浏览器本地运行，文件和数据不会上传到服务器；跳转使用第三方工具时请以对应网站的隐私政策为准。</p>
+                </article>
+                <article class="faq-item">
+                    <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>支持哪些语言？</h3>
+                    <p>工具页支持简体中文、繁體中文和 English，会根据浏览器语言自动切换，也可以在右上角手动选择。</p>
+                </article>
+                <article class="faq-item">
+                    <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>可以在手机上使用吗？</h3>
+                    <p>可以。所有工具均适配手机、平板和桌面浏览器，随时随地免费使用。</p>
+                </article>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="../home/"><i class="fa-solid fa-user" aria-hidden="true"></i>关于作者</a>
+                <a href="./"><i class="fa-solid fa-toolbox" aria-hidden="true"></i>免费在线工具</a>
+                <a href="./terms.html"><i class="fa-solid fa-file-contract" aria-hidden="true"></i>服务条款</a>
+                <a href="./privacy.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>隐私政策</a>
+            </div>
+            <div>创造 AI | Copyright ©2026</div>
+            <p class="footer-note">全球免费使用 · 无需安装 · 无需注册</p>
+            <p class="footer-note">所有工具均免费提供，本站在线工具均在浏览器本地运行，数据不会上传服务器。</p>
         </footer>
     </div>
 
+    <div class="tp-modal" id="tp-modal" role="dialog" aria-modal="true" aria-labelledby="tp-title" aria-describedby="tp-desc" hidden>
+        <div class="tp-dialog">
+            <div class="tp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <h2 class="tp-title" id="tp-title">第三方工具风险提示</h2>
+            <p class="tp-desc" id="tp-desc">您即将跳转到第三方网站，目标工具由第三方提供。其数据处理方式、隐私保护与内容安全由对应网站负责，请在使用前仔细阅读该网站的隐私政策与服务条款。</p>
+            <div class="tp-target">
+                <span class="tp-target-label">即将访问</span>
+                <span class="tp-target-name" id="tp-tool-name"></span>
+                <span class="tp-target-domain" id="tp-domain"></span>
+            </div>
+            <div class="tp-actions">
+                <button type="button" class="tp-btn tp-cancel" id="tp-cancel">取消</button>
+                <a class="tp-btn tp-continue" id="tp-continue" href="#" target="_blank" rel="noopener noreferrer">继续前往</a>
+            </div>
+        </div>
+    </div>
     <script>
-        const toolFiles = [
-            
-            { name: '在线解析JSON', file: '在线解析JSON.html' },
-            { name: 'JSON在线转TOON', file: 'JSON转TOON.html' },
-            { name: 'Excel在线转JSON', file: 'Excel在线转JSON.html' },
-            { name: 'Unix时间戳转换工具', file: 'Unix时间戳转换工具.html' },
-            { name: 'Cron表达式解析', file: 'Cron表达式解析.html' },
-            { name: '日期计算器', file: '日期计算器.html' },
-            { name: '时区转换', file: '时区转换.html' },
-            { name: '正则表达式测试', file: '正则表达式测试.html' },
+        (function () {
+            function tr(text) {
+                return window.ToolI18n ? window.ToolI18n.t(text) : text;
+            }
 
-            
+            $(function () {
+                var $search = $('#toolSearch');
+                var $cards = $('#tools-container .tool-card');
+                var $featured = $('#featured-section');
+                var $tabs = $('.category-tab');
+                var $empty = $('#empty-msg');
+                var $count = $('#tool-count');
+                var total = $cards.length;
+                var activeCategory = 'all';
 
-            { name: '图片在线压缩', file: '图片在线压缩.html' },
-            { name: '图片Base64转换', file: '图片Base64转换.html' },
-            { name: '图片格式转换', file: '图片格式转换.html' },
-            { name: '进制转换工具', file: '进制转换工具.html' },
-            { name: '科学计算器', file: './科学计算器/index.html' },
+                function applyFilters() {
+                    var kw = $.trim($search.val() || '').toLowerCase();
+                    var visible = 0;
 
-            { name: 'PDF格式转换', file: 'https://tools.pdf24.org/zh/all-tools', type: "三方" },
-            { name: '二维码生成/解码', file: 'https://cli.im/', type: "三方" },
-            { name: 'IP信息查询', file: 'https://www.ip.cn/', type: "三方" },
-            { name: '临时邮箱', file: 'https://maildrop.cc/', type: "三方" },
-            { name: 'URL编码解码', file: 'URL编码解码.html' },
+                    $cards.each(function () {
+                        var $card = $(this);
+                        var matchCat = activeCategory === 'all' || $card.attr('data-category') === activeCategory;
+                        var haystack = ($card.text() + ' ' + ($card.attr('data-keywords') || '')).toLowerCase();
+                        var matchKw = !kw || haystack.indexOf(kw) !== -1;
+                        var show = matchCat && matchKw;
+                        $card.toggle(show);
+                        if (show) visible++;
+                    });
 
-            { name: '在线Hash计算', file: '在线Hash计算.html' },
-            { name: '字符串长度计算', file: '字符串长度在线计算.html' },
-            { name: 'JWT加密解密', file: 'JWT加密解密.html' },
-            { name: 'Base64加密解密', file: 'Base64加密解密.html' },
-            { name: 'SHA加密工具', file: 'SHA加密.html' },
+                    // 搜索或筛选时隐藏热门区，避免重复展示
+                    $featured.toggle(activeCategory === 'all' && !kw);
+                    $empty.prop('hidden', visible > 0);
 
-            { name: 'MD5加密工具', file: 'MD5加密.html' },
-            { name: 'UUID生成器', file: 'UUID生成器.html' },
-            { name: '随机密码生成器', file: '随机密码生成.html' },
-            { name: '思维导图转意图树', file: '思维导图转意图树.html' },
-
-
-
-            
-
-
-
-        ];
-
-        $(document).ready(function() {
-            renderTools(toolFiles);
-
-            // 实时搜索逻辑
-            $('#toolSearch').on('input', function() {
-                const keyword = $(this).val().toLowerCase().trim();
-                let visibleCount = 0;
-                
-                $('.tool-card').each(function() {
-                    const $name = $(this).find('.tool-name');
-                    const shown = $name.text().toLowerCase();
-                    const orig = String($name.data('orig') || '').toLowerCase();
-                    if (shown.includes(keyword) || orig.includes(keyword)) {
-                        $(this).show();
-                        visibleCount++;
+                    if (!kw && activeCategory === 'all') {
+                        $count.text(tr('共 ' + total + ' 款可用工具'));
                     } else {
-                        $(this).hide();
+                        $count.text(tr('显示 ' + visible + ' / ' + total + ' 款工具'));
                     }
-                });
-
-                if (visibleCount === 0) {
-                    if ($('#empty-msg').length === 0) {
-                        $('#tools-container').append('<div id="empty-msg" class="empty-state">未找到匹配的工具</div>');
-                    }
-                } else {
-                    $('#empty-msg').remove();
                 }
-            });
-        });
 
-        function renderTools(tools) {
-            const container = $('#tools-container');
-            container.empty();
+                $search.on('input', applyFilters);
 
-            tools.forEach(tool => {
-                const badgeHtml = tool.type === "三方" 
-                    ? '<div class="third-party-badge" title="三方协作"><i class="fas fa-handshake"></i></div>' 
-                    : '';
-
-                const toolCard = $(`
-                    <div class="tool-card">
-                        ${badgeHtml}
-                        <span class="tool-name" data-orig="${tool.name}">${tool.name}</span>
-                    </div>
-                `);
-
-                toolCard.click(function() {
-                    window.open(tool.file, '_blank');
-                    $(this).css('transform', 'scale(0.95)');
-                    setTimeout(() => $(this).css('transform', ''), 150);
+                $tabs.on('click', function () {
+                    activeCategory = $(this).attr('data-category') || 'all';
+                    $tabs.removeClass('active').attr('aria-pressed', 'false');
+                    $(this).addClass('active').attr('aria-pressed', 'true');
+                    applyFilters();
                 });
 
-                container.append(toolCard);
+                // 切换语言后刷新计数与空状态文案
+                $(window).on('tool-lang-change', applyFilters);
+
+                applyFilters();
             });
-
-            $('#tool-count').text(tools.length);
-        }
+        })();
     </script>
+    <script>
+        (function () {
+            function initThirdPartyNotice() {
+                var modal = document.getElementById('tp-modal');
+                if (!modal) return;
 
+                var toolNameEl = document.getElementById('tp-tool-name');
+                var domainEl = document.getElementById('tp-domain');
+                var cancelBtn = document.getElementById('tp-cancel');
+                var continueBtn = document.getElementById('tp-continue');
+                var triggers = document.querySelectorAll('#tools-container a.tool-card[href^="http"]');
+                var pendingLink = null;
+                var lastFocus = null;
+
+                function isOpen() {
+                    return !modal.hidden;
+                }
+
+                function getToolName(link) {
+                    var el = link ? link.querySelector('.tool-name') : null;
+                    return el ? el.textContent.trim() : '';
+                }
+
+                function lockScroll(on) {
+                    document.documentElement.classList.toggle('tp-modal-lock', on);
+                    document.body.classList.toggle('tp-modal-lock', on);
+                }
+
+                function openModal(link) {
+                    pendingLink = link;
+                    lastFocus = link;
+                    toolNameEl.textContent = getToolName(link);
+                    try {
+                        domainEl.textContent = new URL(link.href).hostname.replace(/^www\./, '');
+                    } catch (e) {
+                        domainEl.textContent = link.href;
+                    }
+                    continueBtn.href = link.href;
+                    modal.hidden = false;
+                    lockScroll(true);
+                    try { cancelBtn.focus(); } catch (e) {}
+                }
+
+                function closeModal() {
+                    if (!isOpen()) return;
+                    modal.hidden = true;
+                    lockScroll(false);
+                    pendingLink = null;
+                    if (lastFocus && typeof lastFocus.focus === 'function') {
+                        try { lastFocus.focus(); } catch (e) {}
+                    }
+                    lastFocus = null;
+                }
+
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].addEventListener('click', function (e) {
+                        e.preventDefault();
+                        openModal(this);
+                    });
+                }
+
+                cancelBtn.addEventListener('click', closeModal);
+                continueBtn.addEventListener('click', function () {
+                    // 让 <a target="_blank"> 的默认行为在新标签页打开目标网站
+                    closeModal();
+                });
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeModal();
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (!isOpen()) return;
+                    if (e.key === 'Escape' || e.keyCode === 27) {
+                        e.preventDefault();
+                        closeModal();
+                        return;
+                    }
+                    if (e.key === 'Tab' || e.keyCode === 9) {
+                        var items = modal.querySelectorAll('button:not([disabled]), a[href]');
+                        var list = [];
+                        for (var j = 0; j < items.length; j++) {
+                            if (items[j].offsetParent !== null) list.push(items[j]);
+                        }
+                        if (!list.length) return;
+                        var first = list[0];
+                        var last = list[list.length - 1];
+                        if (e.shiftKey) {
+                            if (document.activeElement === first || !modal.contains(document.activeElement)) {
+                                e.preventDefault();
+                                last.focus();
+                            }
+                        } else if (document.activeElement === last) {
+                            e.preventDefault();
+                            first.focus();
+                        }
+                    }
+                });
+
+                window.addEventListener('tool-lang-change', function () {
+                    if (isOpen() && pendingLink) {
+                        toolNameEl.textContent = getToolName(pendingLink);
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initThirdPartyNotice);
+            } else {
+                initThirdPartyNotice();
+            }
+        })();
+    </script>
     <script>
         window.I18N_EN = {
-            '创造AI | 免费实用工具箱': 'ChuangZao AI | Free Online Tools',
-            '大星精选免费工具': "Boxing's Curated Free Tools",
-            'AI创造 | 精选收集 | 永久免费': 'AI Created | Handpicked | Free Forever',
-            '输入关键字查找工具...': 'Search tools...',
-            '创造 AI | Copyright ©2026': 'Created by AI | Copyright ©2026',
-            '未找到匹配的工具': 'No matching tools found',
-            '三方协作': 'Third-party service',
-            '在线解析JSON': 'Online JSON Parser',
-            'JSON在线转TOON': 'JSON to TOON Converter',
-            'Excel在线转JSON': 'Excel to JSON Converter',
-            'Unix时间戳转换工具': 'Unix Timestamp Converter',
-            'Cron表达式解析': 'Cron Expression Parser',
-            '日期计算器': 'Date Calculator',
-            '时区转换': 'Time Zone Converter',
-            '正则表达式测试': 'Regex Tester',
-            '图片在线压缩': 'Image Compressor',
-            '图片Base64转换': 'Image to Base64',
-            '图片格式转换': 'Image Format Converter',
-            '进制转换工具': 'Number Base Converter',
-            '科学计算器': 'Scientific Calculator',
-            'PDF格式转换': 'PDF Converter',
-            '二维码生成/解码': 'QR Code Generator / Decoder',
-            'IP信息查询': 'IP Address Lookup',
-            '临时邮箱': 'Temporary Email',
-            'URL编码解码': 'URL Encoder / Decoder',
-            '在线Hash计算': 'Hash Calculator',
-            '字符串长度计算': 'String Length Counter',
-            'JWT加密解密': 'JWT Encoder / Decoder',
-            'Base64加密解密': 'Base64 Encoder / Decoder',
-            'SHA加密工具': 'SHA Hash Generator',
-            'MD5加密工具': 'MD5 Hash Generator',
-            'UUID生成器': 'UUID Generator',
-            '随机密码生成器': 'Random Password Generator',
-            '思维导图转意图树': 'Mind Map to Intent Tree'
+            "免费在线工具箱 - JSON解析、图片压缩、科学计算器 | 创造AI": "Free Online Tools - JSON Parser, Image Compressor, Scientific Calculator | ChuangZao AI",
+            "大星精选免费工具": "Boxing's Curated Free Tools",
+            "AI创造 | 精选收集 | 永久免费": "AI Created | Handpicked | Free Forever",
+            "免费在线工具箱，涵盖 JSON 解析、图片压缩与格式转换、科学计算器、随机密码生成、正则测试、时间戳与时区转换、Hash / JWT / Base64 等实用工具。无需安装、无需注册，支持简体中文、繁體中文与 English，全球免费使用。": "A free online toolbox with JSON parsing, image compression and format conversion, a scientific calculator, password generator, regex tester, timestamp and timezone converters, and Hash / JWT / Base64 utilities. No install, no sign-up — supports Simplified Chinese, Traditional Chinese and English, free for everyone.",
+            "搜索工具，例如：JSON、图片压缩、密码、计算器...": "Search tools, e.g. JSON, image compressor, password, calculator...",
+            "搜索工具": "Search tools",
+            "有需要新增的功能或建议可以联系作者。": "Need a new feature or have a suggestion? Contact the author.",
+            "无需安装": "No install needed",
+            "无需注册": "No sign-up required",
+            "全部本地处理，不会上传数据到云端": "All processing is local — data never leaves your browser",
+            "热门工具": "Popular Tools",
+            "常用高频工具，打开即用": "Most-used tools, ready to use",
+            "热门": "Popular",
+            "立即使用": "Use now",
+            "全部工具": "All Tools",
+            "按分类浏览全部免费工具": "Browse all free tools by category",
+            "工具分类": "Tool categories",
+            "全部": "All",
+            "开发与数据": "Developer & Data",
+            "图片处理": "Image Tools",
+            "加密与安全": "Security & Encoding",
+            "计算与时间": "Math & Time",
+            "更多工具": "More Tools",
+            "共 {0} 款可用工具": "{0} tools available",
+            "显示 {0} / {1} 款工具": "Showing {0} of {1} tools",
+            "未找到匹配的工具": "No matching tools found",
+            "第三方": "Third-party",
+            "第三方工具": "Third-party tool",
+            "常见问题": "Frequently Asked Questions",
+            "这些在线工具真的免费吗？": "Are these online tools really free?",
+            "是的，所有工具均可免费使用，无需注册或登录。部分第三方工具会跳转到合作网站。": "Yes. All tools are free to use with no sign-up or login required. Some third-party tools open partner websites.",
+            "我的数据会被上传到服务器吗？": "Will my data be uploaded to a server?",
+            "全部工具完全在浏览器本地运行，文件和数据不会上传到服务器；跳转使用第三方工具时请以对应网站的隐私政策为准。": "All tools run entirely in your browser — your files and data are never uploaded to a server. When you follow a link to a third-party tool, please refer to that website's privacy policy.",
+            "支持哪些语言？": "Which languages are supported?",
+            "工具页支持简体中文、繁體中文和 English，会根据浏览器语言自动切换，也可以在右上角手动选择。": "The toolbox supports Simplified Chinese, Traditional Chinese and English. It switches automatically based on your browser language, or you can choose manually in the top-right corner.",
+            "可以在手机上使用吗？": "Can I use these tools on mobile?",
+            "可以。所有工具均适配手机、平板和桌面浏览器，随时随地免费使用。": "Yes. All tools are responsive and work on mobile, tablet and desktop browsers.",
+            "全球免费使用 · 无需安装 · 无需注册": "Free worldwide · No install · No sign-up",
+            "关于作者": "About the Author",
+            "免费在线工具": "Free Online Tools",
+            "服务条款": "Terms of Service",
+            "隐私政策": "Privacy Policy",
+            "第三方工具风险提示": "Third-Party Tool Notice",
+            "您即将跳转到第三方网站，目标工具由第三方提供。其数据处理方式、隐私保护与内容安全由对应网站负责，请在使用前仔细阅读该网站的隐私政策与服务条款。": "You are about to leave this site for a third-party website. The target tool is provided by a third party, and its data handling, privacy protection and content security are the responsibility of that website. Please read its privacy policy and terms of service carefully before use.",
+            "即将访问": "You are about to visit",
+            "取消": "Cancel",
+            "继续前往": "Continue",
+            "所有工具均免费提供，本站在线工具均在浏览器本地运行，数据不会上传服务器。": "All tools are free to use. All online tools on this site run locally in your browser — your data is never uploaded to our server.",
+            "创造 AI | Copyright ©2026": "Created by AI | Copyright ©2026",
+            "在线解析JSON": "Online JSON Parser",
+            "在线格式化、校验和解析 JSON，支持树形查看、压缩与错误定位。": "Format, validate and explore JSON with tree view, minification and error hints.",
+            "图片在线压缩": "Image Compressor",
+            "浏览器本地压缩 JPG、PNG、GIF 图片，可批量处理并打包下载。": "Compress JPG, PNG and GIF images locally in your browser, with batch download.",
+            "图片格式转换": "Image Format Converter",
+            "在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。": "Convert images between JPG, PNG, WebP and more, with batch support.",
+            "科学计算器": "Scientific Calculator",
+            "支持三角函数、对数、阶乘、幂运算、角度切换与历史记录的科学计算器。": "Scientific calculator with trigonometry, logarithms, factorials, powers, angle modes and history.",
+            "随机密码生成器": "Random Password Generator",
+            "生成高强度随机密码，可自定义字符类型、长度与批量数量。": "Generate strong random passwords with custom character sets, length and batch size.",
+            "Unix时间戳转换工具": "Unix Timestamp Converter",
+            "Unix 时间戳与日期时间双向转换，支持秒、毫秒和时区显示。": "Convert Unix timestamps to dates and back, supporting seconds, milliseconds and time zones.",
+            "正则表达式测试": "Regex Tester",
+            "在线测试正则表达式，实时高亮匹配结果并展示分组信息。": "Test regular expressions online with live match highlighting and group details.",
+            "时区转换": "Time Zone Converter",
+            "查询全球时区并换算时间，支持常用时区对照与国家/地区搜索。": "Convert times across global time zones and search countries or regions by UTC offset.",
+            "图片Base64转换": "Image to Base64",
+            "图片与 Base64 编码互相转换，支持预览与一键复制。": "Convert images to Base64 strings and back, with preview and copy.",
+            "JSON在线转TOON": "JSON to TOON Converter",
+            "将 JSON 转换为更紧凑易读的 TOON 格式，也支持反向转换。": "Convert JSON to compact, readable TOON format and back.",
+            "Excel在线转JSON": "Excel to JSON Converter",
+            "读取 Excel 文件并在线转换为 JSON，支持表格预览与导出。": "Read Excel spreadsheets and convert them to JSON online with preview and export.",
+            "日期计算器": "Date Calculator",
+            "计算两个日期之间的天数差，或推算指定天数前后的日期。": "Calculate the days between two dates or add and subtract days from a date.",
+            "Cron表达式解析": "Cron Expression Parser",
+            "解析 Cron 表达式，查看未来执行时间并生成表达式说明。": "Parse Cron expressions, preview upcoming run times and explain each field.",
+            "Base64加密解密": "Base64 Encoder / Decoder",
+            "文本与 Base64 编码在线互相转换，支持中文与一键复制。": "Encode and decode Base64 online, with Unicode support and one-click copy.",
+            "URL编码解码": "URL Encoder / Decoder",
+            "在线进行 URL 编码与解码，快速处理链接与查询参数。": "Encode and decode URLs and query parameters online.",
+            "在线Hash计算": "Hash Calculator",
+            "在线计算文件或文本的 MD5、SHA 等哈希值，支持多种算法。": "Compute MD5, SHA and other hashes for text or files in your browser.",
+            "JWT加密解密": "JWT Encoder / Decoder",
+            "解析、校验和生成 JWT，支持 HMAC 与 RSA 密钥对。": "Decode, verify and generate JWTs with HMAC and RSA key pairs.",
+            "UUID生成器": "UUID Generator",
+            "在线生成标准 UUID，支持批量生成与一键复制。": "Generate standard UUIDs online with batch mode and one-click copy.",
+            "SHA加密工具": "SHA Hash Generator",
+            "在线计算文本的 SHA-1、SHA-256、SHA-512 等哈希摘要。": "Generate SHA-1, SHA-256, SHA-512 and other secure hashes online.",
+            "MD5加密工具": "MD5 Hash Generator",
+            "快速计算文本或字符串的 MD5 哈希值。": "Quickly compute MD5 hashes for text and strings.",
+            "进制转换工具": "Number Base Converter",
+            "支持 2 到 36 进制之间的整数与小数互转。": "Convert numbers between base 2 and base 36, including decimals.",
+            "字符串长度计算": "String Length Counter",
+            "实时统计字符串的字符数、字节数、中文与英文数量。": "Count characters, bytes, Chinese characters and words in real time.",
+            "思维导图转意图树": "Mind Map to Intent Tree",
+            "将思维导图内容整理为结构化的意图树，便于梳理需求与对话逻辑。": "Turn mind map content into a structured intent tree for requirements and flows.",
+            "二维码生成/解码": "QR Code Generator / Decoder",
+            "在线生成二维码或识别图片中的二维码内容（第三方工具）。": "Generate QR codes or decode them from images (third-party tool).",
+            "PDF格式转换": "PDF Converter",
+            "PDF 与其他文档格式在线互转（第三方工具）。": "Convert PDFs to and from other document formats (third-party tool).",
+            "IP信息查询": "IP Address Lookup",
+            "查询当前 IP 地址及归属地、运营商等信息（第三方工具）。": "Look up your IP address, location and ISP information (third-party tool).",
+            "临时邮箱": "Temporary Email",
+            "使用一次性临时邮箱接收验证码与邮件（第三方工具）。": "Use a disposable temporary email inbox (third-party tool)."
+        };
+        window.I18N_HANT = {
+            "有需要新增的功能或建议可以联系作者。": "有需要新增的功能或建議可以聯絡作者。",
+            "全部本地处理，不会上传数据到云端": "全部本地處理，不會上傳資料到雲端",
+            "服务条款": "服務條款",
+            "隐私政策": "隱私政策",
+            "全部工具完全在浏览器本地运行，文件和数据不会上传到服务器；跳转使用第三方工具时请以对应网站的隐私政策为准。": "全部工具完全在瀏覽器本地執行，檔案和資料不會上傳到伺服器；跳轉使用第三方工具時請以對應網站的隱私政策為準。",
+            "第三方工具风险提示": "第三方工具風險提示",
+            "您即将跳转到第三方网站，目标工具由第三方提供。其数据处理方式、隐私保护与内容安全由对应网站负责，请在使用前仔细阅读该网站的隐私政策与服务条款。": "您即將跳轉到第三方網站，目標工具由第三方提供。其資料處理方式、隱私保護與內容安全由對應網站負責，請在使用前仔細閱讀該網站的隱私政策與服務條款。",
+            "即将访问": "即將造訪",
+            "取消": "取消",
+            "继续前往": "繼續前往",
+            "所有工具均免费提供，本站在线工具均在浏览器本地运行，数据不会上传服务器。": "所有工具均免費提供，本站在線工具均在瀏覽器本地執行，資料不會上傳伺服器。"
         };
     </script>
     <script src="i18n.js"></script>
+    <script src="feedback.js"></script>
 </body>
 </html>

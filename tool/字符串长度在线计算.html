@@ -3,6 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="实时统计字符串的字符数、字节数、中文与英文数量。 Count characters, bytes, Chinese characters and words in real time.">
+    <meta name="keywords" content="字符串长度计算,String Length Counter,string length counter characters bytes words 字符串 长度 统计,免费在线工具,创造AI">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://chuangzaoai.com/tool/%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%95%BF%E5%BA%A6%E5%9C%A8%E7%BA%BF%E8%AE%A1%E7%AE%97.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="创造AI">
+    <meta property="og:title" content="在线字符串长度统计工具">
+    <meta property="og:description" content="实时统计字符串的字符数、字节数、中文与英文数量。 Count characters, bytes, Chinese characters and words in real time.">
+    <meta property="og:url" content="https://chuangzaoai.com/tool/%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%95%BF%E5%BA%A6%E5%9C%A8%E7%BA%BF%E8%AE%A1%E7%AE%97.html">
+    <meta property="og:image" content="https://chuangzaoai.com/static/picture/avatar_small.png">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="在线字符串长度统计工具">
+    <meta name="twitter:description" content="实时统计字符串的字符数、字节数、中文与英文数量。 Count characters, bytes, Chinese characters and words in real time.">
     <title>在线字符串长度统计工具</title>
     <!-- 引入Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,6 +42,10 @@
         .stat-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        /* 窄屏时为右上角语言切换器预留空间，避免遮挡标题 */
+        @media (max-width: 767px) {
+            body { padding-top: 52px !important; }
         }
     </style>
 </head>
@@ -223,5 +243,6 @@
     };
 </script>
 <script src="i18n.js"></script>
+<script src="feedback.js"></script>
 </body>
 </html>

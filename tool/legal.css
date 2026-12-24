@@ -1,0 +1,203 @@
+/* 服务条款 / 隐私政策 页面样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 72px 20px 24px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.legal-header {
+    margin-bottom: 22px;
+}
+
+.legal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #22d3ee;
+    text-decoration: none;
+    font-size: 0.86rem;
+    margin-bottom: 18px;
+    transition: color 0.18s;
+}
+
+.legal-back:hover {
+    color: #67e8f9;
+}
+
+.legal-title {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    background: linear-gradient(90deg, #06b6d4, #00f0ff, #06b6d4);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: legal-gradient 4s ease infinite;
+}
+
+.legal-updated {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.legal-card {
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(6, 182, 212, 0.15);
+    border-radius: 18px;
+    padding: 28px 30px;
+}
+
+.legal-highlight {
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    color: #a5f3fc;
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+.legal-section + .legal-section {
+    margin-top: 24px;
+}
+
+.legal-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+.legal-section h2::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #22d3ee, #3b82f6);
+    flex-shrink: 0;
+}
+
+.legal-section p {
+    color: #94a3b8;
+    font-size: 0.88rem;
+    line-height: 1.85;
+}
+
+.legal-section a {
+    color: #22d3ee;
+    text-decoration: none;
+}
+
+.legal-section a:hover {
+    text-decoration: underline;
+}
+
+.legal-footer {
+    margin-top: 28px;
+    padding: 20px 0 4px;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.legal-footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 10px;
+}
+
+.legal-footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.18s;
+}
+
+.legal-footer-links a:hover {
+    color: #22d3ee;
+}
+
+.legal-footer p + p {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #475569;
+    line-height: 1.65;
+}
+
+@keyframes legal-gradient {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 64px 12px 20px;
+    }
+
+    .legal-title {
+        font-size: 1.55rem;
+    }
+
+    .legal-card {
+        padding: 20px 16px;
+        border-radius: 15px;
+    }
+
+    .legal-highlight {
+        font-size: 0.84rem;
+    }
+
+    .legal-section p {
+        font-size: 0.84rem;
+    }
+}

@@ -1,6 +1,8 @@
 /**
  * 工具页通用多语言引擎
  * 支持：简体中文（原文） / 繁體中文（自动转换） / English（页面内 I18N_EN 词典）
+ * 默认语言：优先使用用户手动选择并记住的语言，否则按浏览器语言自动判断
+ * （简体中文 → zh-CN，繁体中文 → zh-TW，其他语言 → en）
  *
  * 页面接入方式（置于 </body> 前）：
  *   <script>
@@ -21,12 +23,36 @@
     var LANG_NAMES = { 'zh-CN': '简体中文', 'zh-TW': '繁體中文', 'en': 'English' };
     var LANG_SHORT = { 'zh-CN': '简', 'zh-TW': '繁', 'en': 'EN' };
 
+    // 根据浏览器首选语言决定默认语言：中文（简体/繁体）按地区区分，其余语言统一使用英文
+    function detectBrowserLang() {
+        var lang = '';
+        try {
+            if (navigator.languages && navigator.languages.length) {
+                lang = navigator.languages[0] || '';
+            } else if (navigator.language) {
+                lang = navigator.language;
+            }
+        } catch (e) {}
+        lang = String(lang).toLowerCase();
+
+        if (lang === 'zh' || lang.indexOf('zh-') === 0) {
+            // 繁体：zh-TW / zh-HK / zh-MO / zh-Hant / zh-CHT 等
+            if (lang.indexOf('hant') !== -1 || lang.indexOf('-tw') !== -1 ||
+                lang.indexOf('-hk') !== -1 || lang.indexOf('-mo') !== -1 ||
+                lang.indexOf('-cht') !== -1) {
+                return 'zh-TW';
+            }
+            return 'zh-CN';
+        }
+        return 'en';
+    }
+
     function loadLang() {
         try {
             var saved = localStorage.getItem(STORAGE_KEY);
             if (saved && LANGS.indexOf(saved) !== -1) return saved;
         } catch (e) {}
-        return 'zh-CN';
+        return detectBrowserLang();
     }
 
     var currentLang = loadLang();
@@ -35,7 +61,7 @@
     // ================= 简 → 繁 转换（字符映射 + 常用词组） =================
 
     var HANT_PHRASES = [
-        ['软件', '軟體'], ['设置', '設定'], ['默认', '預設'], ['信息', '資訊'],
+        ['软件', '軟體'], ['设置', '設定'], ['默认', '預設'], ['信息', '資訊'], ['搜索', '搜尋'],
         ['网络', '網路'], ['视频', '影片'], ['在线', '線上'], ['离线', '離線'],
         ['复制', '複製'], ['粘贴', '貼上'], ['保存', '儲存'], ['文件夹', '資料夾'], ['文件', '檔案'], ['打印', '列印'], ['屏幕', '螢幕'], ['鼠标', '滑鼠'],
         ['点击', '點擊'], ['双击', '雙擊'], ['加载', '載入'], ['刷新', '重新整理'],
@@ -115,13 +141,14 @@
         var list = [];
         Object.keys(dictRef).forEach(function (key) {
             if (!/\{\d+\}/.test(key)) return;
-            var parts = key.split(/(\{\d+\})/);
+            // 整体规范化词条后再拆分，避免占位符两侧的空格被 trim 掉
+            var parts = normalize(key).split(/(\{\d+\})/);
             var regexStr = '^';
             parts.forEach(function (p) {
                 if (/^\{\d+\}$/.test(p)) {
                     regexStr += '(.+?)';
                 } else {
-                    regexStr += escapeRegex(normalize(p));
+                    regexStr += escapeRegex(p);
                 }
             });
             regexStr += '$';
