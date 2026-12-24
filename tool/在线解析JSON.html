@@ -370,18 +370,30 @@
 
             $('#btn-clear').click(function() { $input.val('').focus(); updateView(); });
 
-            // 初始化测试数据
-            const example = {
-                "special_chars": ["&currency", "&timestamp", "&region", "&lt;&lt;sane&gt;&gt;"],
-                "multiline": "这是第一行\n这是第二行",
-                "status": "Ready"
-            };
-            // 切换语言后刷新错误提示与视图
+            // 初始化测试数据（示例内容随界面语言切换）
+            function getExample() {
+                var lang = window.ToolI18n ? window.ToolI18n.getLang() : 'zh-CN';
+                var line1 = '这是第一行', line2 = '这是第二行';
+                if (lang === 'en') { line1 = 'This is line 1'; line2 = 'This is line 2'; }
+                else if (lang === 'zh-TW') { line1 = '這是第一行'; line2 = '這是第二行'; }
+                return {
+                    "special_chars": ["&currency", "&timestamp", "&region", "&lt;&lt;sane&gt;&gt;"],
+                    "multiline": line1 + '\n' + line2,
+                    "status": "Ready"
+                };
+            }
+            var currentSample = JSON.stringify(getExample(), null, 4);
+            // 切换语言后刷新错误提示与视图；若示例未被修改则同步切换示例语言
             $(window).on('tool-lang-change', function() {
+                var nextSample = JSON.stringify(getExample(), null, 4);
+                if ($input.val() === currentSample) {
+                    currentSample = nextSample;
+                    $input.val(nextSample);
+                }
                 updateView();
             });
 
-            $input.val(JSON.stringify(example, null, 4));
+            $input.val(currentSample);
             updateView();
         });
     </script>

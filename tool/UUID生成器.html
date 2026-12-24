@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="在线生成标准 UUID，支持批量生成与一键复制。 Generate standard UUIDs online with batch mode and one-click copy.">
+    <meta name="description" content="在线生成 UUID 标识符，支持 UUID1/3/4/5 与批量生成，一键复制。 Generate UUID identifiers online (UUID1/3/4/5) with batch mode and one-click copy.">
     <meta name="keywords" content="UUID生成器,UUID Generator,uuid generator guid generator uuid v4 生成器,免费在线工具,创造AI">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://chuangzaoai.com/tool/UUID%E7%94%9F%E6%88%90%E5%99%A8.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="创造AI">
-    <meta property="og:title" content="在线UUID生成器 - 极简专业版">
-    <meta property="og:description" content="在线生成标准 UUID，支持批量生成与一键复制。 Generate standard UUIDs online with batch mode and one-click copy.">
+    <meta property="og:title" content="在线UUID生成器 - 批量生成与一键复制">
+    <meta property="og:description" content="在线生成 UUID 标识符，支持 UUID1/3/4/5 与批量生成，一键复制。 Generate UUID identifiers online (UUID1/3/4/5) with batch mode and one-click copy.">
     <meta property="og:url" content="https://chuangzaoai.com/tool/UUID%E7%94%9F%E6%88%90%E5%99%A8.html">
     <meta property="og:image" content="https://chuangzaoai.com/static/picture/avatar_small.png">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="zh_TW">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="在线UUID生成器 - 极简专业版">
-    <meta name="twitter:description" content="在线生成标准 UUID，支持批量生成与一键复制。 Generate standard UUIDs online with batch mode and one-click copy.">
-    <title>在线UUID生成器 - 极简专业版</title>
+    <meta name="twitter:title" content="在线UUID生成器 - 批量生成与一键复制">
+    <meta name="twitter:description" content="在线生成 UUID 标识符，支持 UUID1/3/4/5 与批量生成，一键复制。 Generate UUID identifiers online (UUID1/3/4/5) with batch mode and one-click copy.">
+    <title>在线UUID生成器 - 批量生成与一键复制</title>
     <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script> -->
@@ -33,7 +33,7 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, system-ui, sans-serif; padding: 20px; background: #fff; color: #333; }
+        body { font-family: -apple-system, system-ui, sans-serif; padding: 56px 20px 20px; background: #fff; color: #333; }
         .container { max-width: 800px; margin: 0 auto; }
         
         h1 { text-align: center; font-size: 2.2rem; margin-bottom: 30px; font-weight: 800; color: var(--primary-dark); }
@@ -88,7 +88,7 @@
 <div id="toast"></div>
 
 <div class="container">
-    <h1>uuid在线生成器</h1>
+    <h1>UUID 在线生成器</h1>
 
     <div class="version-tabs">
         <button class="version-btn active" data-v="1">UUID1</button>
@@ -112,15 +112,16 @@
         <h2 class="faq-title">UUID常见问题</h2>
         <div class="faq-item">
             <b class="faq-q">什么是UUID</b>
-            <p class="faq-a">UUID 是通用唯一识别码（Universally Unique Identifier）的缩写，是一种软件建构的标准，亦为开放软件基金会组织在分布式计算环境领域的一部分。其目的是让分布式系统中的所有元素，都能有唯一的辨识信息，而不需要通过中央控制端来做辨识信息的指定。UUID 是由一组32位数的16进制数字所构成，以连字符分为五段，形式为8-4-4-4-12的32个字符，理论上总数可达2^128个，完全可以满足全球唯一标识的使用需求。</p>
+            <p class="faq-a">UUID 是通用唯一识别码（Universally Unique Identifier）的缩写，是软件构建中的一种标识符标准，也属于开放软件基金会分布式计算环境规范的一部分。其目的是让分布式系统中的元素都能拥有唯一标识，而无需中央控制端统一分配。标准 UUID 由 32 个十六进制数字组成，以连字符分为 8-4-4-4-12 五段，共 36 个字符（含 4 个连字符），理论上共有 2^128 种可能，足以满足全球唯一标识的需求。</p>
         </div>
         <div class="faq-item">
             <b class="faq-q">如何选择UUID版本</b>
             <div class="faq-a">
-                <p>• <b>UUID1：</b>基于时间戳和MAC地址生成，保证全球唯一性，适合分布式环境下的ID生成，缺点是会暴露设备MAC地址，存在隐私风险。</p>
-                <p>• <b>UUID3：</b>基于命名空间和名称的MD5哈希生成，相同命名空间+相同名称会生成完全一致的UUID，适合需要固定生成结果的场景。</p>
-                <p>• <b>UUID4：</b>基于随机数生成，是使用最广泛的UUID版本，完全随机，不包含任何可追溯信息，隐私性强，适合绝大多数通用场景、数据库主键、会话标识等用途。</p>
-                <p>• <b>UUID5：</b>基于命名空间和名称的SHA-1哈希生成，和UUID3逻辑一致，仅哈希算法不同，安全性更高，同样适合需要固定生成结果的场景。</p>
+                <p>说明：本工具各版本均采用随机数生成，并按所选版本设置 RFC 4122 规定的版本位与变体位，输出格式符合标准。日常使用推荐选择 UUID4。</p>
+                <p>• <b>UUID1：</b>标准中基于时间戳与节点标识生成。本工具为保护隐私，以随机数填充节点部分并设置版本位 1，不读取真实 MAC 地址。</p>
+                <p>• <b>UUID3：</b>标准中基于命名空间与名称的 MD5 哈希生成，结果可复现。本工具以随机数生成并设置版本位 3；如需固定可复现的结果，建议使用对应语言的标准库。</p>
+                <p>• <b>UUID4：</b>基于随机数生成，是使用最广泛、最推荐的版本，不包含任何可追溯信息，隐私性强，适合绝大多数通用场景、数据库主键、会话标识等用途。</p>
+                <p>• <b>UUID5：</b>标准中基于命名空间与名称的 SHA-1 哈希生成，结果可复现。本工具以随机数生成并设置版本位 5；如需固定可复现的结果，建议使用对应语言的标准库。</p>
             </div>
         </div>
     </div>
@@ -193,23 +194,24 @@ $(document).ready(function() {
 
 <script>
     window.I18N_EN = {
-        '在线UUID生成器 - 极简专业版': 'Online UUID Generator - Minimal Pro',
-        'uuid在线生成器': 'Online UUID Generator',
+        '在线UUID生成器 - 批量生成与一键复制': 'Online UUID Generator - Batch & One-Click Copy',
+        'UUID 在线生成器': 'Online UUID Generator',
         '请输入数量': 'Count',
         '生成': 'Generate',
         '复制': 'Copy',
         'UUID常见问题': 'UUID FAQ',
         '什么是UUID': 'What is a UUID',
-        'UUID 是通用唯一识别码（Universally Unique Identifier）的缩写，是一种软件建构的标准，亦为开放软件基金会组织在分布式计算环境领域的一部分。其目的是让分布式系统中的所有元素，都能有唯一的辨识信息，而不需要通过中央控制端来做辨识信息的指定。UUID 是由一组32位数的16进制数字所构成，以连字符分为五段，形式为8-4-4-4-12的32个字符，理论上总数可达2^128个，完全可以满足全球唯一标识的使用需求。': 'UUID stands for Universally Unique Identifier. It is a standard for software construction and part of the Open Software Foundation\'s Distributed Computing Environment. Its purpose is to enable every element in a distributed system to have a unique identification without a central authority assigning it. A UUID consists of 32 hexadecimal digits separated by hyphens into five groups in the form 8-4-4-4-12. With up to 2^128 possible values, it fully satisfies the need for globally unique identifiers.',
+        'UUID 是通用唯一识别码（Universally Unique Identifier）的缩写，是软件构建中的一种标识符标准，也属于开放软件基金会分布式计算环境规范的一部分。其目的是让分布式系统中的元素都能拥有唯一标识，而无需中央控制端统一分配。标准 UUID 由 32 个十六进制数字组成，以连字符分为 8-4-4-4-12 五段，共 36 个字符（含 4 个连字符），理论上共有 2^128 种可能，足以满足全球唯一标识的需求。': 'UUID stands for Universally Unique Identifier. It is an identifier standard in software construction and part of the Open Software Foundation Distributed Computing Environment specification. Its purpose is to give every element in a distributed system a unique identifier without a central authority assigning it. A standard UUID consists of 32 hexadecimal digits separated by hyphens into five groups in the form 8-4-4-4-12, for 36 characters in total (including the 4 hyphens). With 2^128 possible values, it fully satisfies the need for globally unique identifiers.',
         '如何选择UUID版本': 'How to Choose a UUID Version',
+        '说明：本工具各版本均采用随机数生成，并按所选版本设置 RFC 4122 规定的版本位与变体位，输出格式符合标准。日常使用推荐选择 UUID4。': 'Note: All versions in this tool are generated from random numbers, with the version and variant bits set according to RFC 4122 for the selected version, so the output format conforms to the standard. UUID4 is recommended for everyday use.',
         'UUID1：': 'UUID1:',
-        '基于时间戳和MAC地址生成，保证全球唯一性，适合分布式环境下的ID生成，缺点是会暴露设备MAC地址，存在隐私风险。': 'Generated from a timestamp and MAC address, ensuring global uniqueness. Suitable for ID generation in distributed environments, but it exposes the device MAC address and carries privacy risks.',
+        '标准中基于时间戳与节点标识生成。本工具为保护隐私，以随机数填充节点部分并设置版本位 1，不读取真实 MAC 地址。': 'In the standard, generated from a timestamp and node identifier. To protect privacy, this tool fills the node portion with random numbers and sets version bit 1, without reading the real MAC address.',
         'UUID3：': 'UUID3:',
-        '基于命名空间和名称的MD5哈希生成，相同命名空间+相同名称会生成完全一致的UUID，适合需要固定生成结果的场景。': 'Generated from an MD5 hash of a namespace and name. The same namespace + name always produces the same UUID, suitable for scenarios requiring deterministic results.',
+        '标准中基于命名空间与名称的 MD5 哈希生成，结果可复现。本工具以随机数生成并设置版本位 3；如需固定可复现的结果，建议使用对应语言的标准库。': 'In the standard, generated from an MD5 hash of a namespace and name, producing reproducible results. This tool generates with random numbers and sets version bit 3; for fixed, reproducible results, use the standard library of your language.',
         'UUID4：': 'UUID4:',
-        '基于随机数生成，是使用最广泛的UUID版本，完全随机，不包含任何可追溯信息，隐私性强，适合绝大多数通用场景、数据库主键、会话标识等用途。': 'Generated from random numbers. It is the most widely used UUID version, completely random with no traceable information, strong on privacy, and suitable for most general scenarios such as database primary keys and session IDs.',
+        '基于随机数生成，是使用最广泛、最推荐的版本，不包含任何可追溯信息，隐私性强，适合绝大多数通用场景、数据库主键、会话标识等用途。': 'Generated from random numbers. It is the most widely used and recommended version, contains no traceable information, is strong on privacy, and is suitable for most general scenarios such as database primary keys and session IDs.',
         'UUID5：': 'UUID5:',
-        '基于命名空间和名称的SHA-1哈希生成，和UUID3逻辑一致，仅哈希算法不同，安全性更高，同样适合需要固定生成结果的场景。': 'Generated from a SHA-1 hash of a namespace and name. Same logic as UUID3 but with a different hash algorithm and higher security; also suitable for scenarios requiring deterministic results.'
+        '标准中基于命名空间与名称的 SHA-1 哈希生成，结果可复现。本工具以随机数生成并设置版本位 5；如需固定可复现的结果，建议使用对应语言的标准库。': 'In the standard, generated from a SHA-1 hash of a namespace and name, producing reproducible results. This tool generates with random numbers and sets version bit 5; for fixed, reproducible results, use the standard library of your language.'
     };
 </script>
 <script src="i18n.js"></script>

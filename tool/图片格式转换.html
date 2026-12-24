@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。 Convert images between JPG, PNG, WebP and more, with batch support.">
+    <meta name="description" content="在线将图片转换为 JPG、PNG、WebP 格式，支持批量转换。 Convert images between JPG, PNG and WebP online, with batch support.">
     <meta name="keywords" content="图片格式转换,Image Format Converter,image format converter jpg png webp gif convert 图片 格式 转换,免费在线工具,创造AI">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://chuangzaoai.com/tool/%E5%9B%BE%E7%89%87%E6%A0%BC%E5%BC%8F%E8%BD%AC%E6%8D%A2.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="创造AI">
     <meta property="og:title" content="在线图片格式转换器">
-    <meta property="og:description" content="在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。 Convert images between JPG, PNG, WebP and more, with batch support.">
+    <meta property="og:description" content="在线将图片转换为 JPG、PNG、WebP 格式，支持批量转换。 Convert images between JPG, PNG and WebP online, with batch support.">
     <meta property="og:url" content="https://chuangzaoai.com/tool/%E5%9B%BE%E7%89%87%E6%A0%BC%E5%BC%8F%E8%BD%AC%E6%8D%A2.html">
     <meta property="og:image" content="https://chuangzaoai.com/static/picture/avatar_small.png">
     <meta property="og:locale" content="zh_CN">
@@ -18,7 +18,7 @@
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="在线图片格式转换器">
-    <meta name="twitter:description" content="在线将图片转换为 JPG、PNG、WebP 等格式，支持批量转换。 Convert images between JPG, PNG, WebP and more, with batch support.">
+    <meta name="twitter:description" content="在线将图片转换为 JPG、PNG、WebP 格式，支持批量转换。 Convert images between JPG, PNG and WebP online, with batch support.">
     <title>在线图片格式转换器</title>
     <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script> -->
     <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -517,10 +517,10 @@
     <div class="container">
         <!-- 文件上传区域 -->
         <div class="upload-area" id="uploadArea">
-            <input type="file" id="fileInput" multiple accept="image/jpg,image/jpeg,image/png,image/bmp,image/x-icon,image/gif,image/tiff,image/emf,image/wmf" style="display: none;">
+            <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/gif,image/bmp,image/x-icon,image/webp" style="display: none;">
             <button class="upload-btn" id="uploadBtn">点击选择文件</button>
             <div class="upload-hint">
-                <div>请上传需要转换的图片，支持JPG,JPEG,PNG,BMP,ICON,GIF,TIF,TIFF,EMF,WMF格式</div>
+                <div>请上传需要转换的图片，支持 JPG、PNG、GIF、BMP、ICO、WebP 格式</div>
             </div>
         </div>
 
@@ -541,38 +541,12 @@
                                 <span>JPG</span>
                             </label>
                             <label class="radio-item">
-                                <input type="radio" name="format" value="JPEG">
-                                <span>JPEG</span>
-                            </label>
-                            <label class="radio-item">
                                 <input type="radio" name="format" value="PNG">
                                 <span>PNG</span>
                             </label>
                             <label class="radio-item">
-                                <input type="radio" name="format" value="BMP">
-                                <span>BMP</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="format" value="ICON">
-                                <span>ICON</span>
-                            </label>
-                        </div>
-                        <div class="format-group">
-                            <label class="radio-item">
-                                <input type="radio" name="format" value="TIF">
-                                <span>TIF</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="format" value="TIFF">
-                                <span>TIFF</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="format" value="EMF">
-                                <span>EMF</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="format" value="WMF">
-                                <span>WMF</span>
+                                <input type="radio" name="format" value="WEBP">
+                                <span>WebP</span>
                             </label>
                         </div>
                     </div>
@@ -584,7 +558,7 @@
                 <div class="setting-content">
                     <div class="name-input-group">
                         <input type="text" class="name-input" id="outputName" placeholder="请输入图片名称">
-                        <span class="format-suffix" id="formatSuffix">.JPG</span>
+                        <span class="format-suffix" id="formatSuffix">.jpg</span>
                     </div>
                 </div>
             </div>
@@ -609,7 +583,7 @@
 
     <!-- 底部说明 -->
     <div class="footer">
-        <div>本工具支持多种图片格式互转，所有转换均在浏览器本地完成，保护您的隐私安全</div>
+        <div>本工具支持 JPG、PNG、WebP 格式互转，所有转换均在浏览器本地完成，保护您的隐私安全</div>
     </div>
 
     <!-- Toast提示 -->
@@ -644,21 +618,24 @@
             let uploadedFiles = [];
             // 存储转换后的图片
             let convertedImages = [];
-            // 支持的格式
-            const supportedFormats = ['jpg', 'jpeg', 'png', 'bmp', 'icon', 'gif', 'tif', 'tiff', 'emf', 'wmf'];
-            // 格式对应的MIME类型
+            // 支持的输入格式（浏览器可解码的常见图片格式）
+            const supportedFormats = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'ico', 'icon', 'webp'];
+            // 输出格式对应的MIME类型
             const mimeTypes = {
                 'JPG': 'image/jpeg',
-                'JPEG': 'image/jpeg',
                 'PNG': 'image/png',
-                'BMP': 'image/bmp',
-                'ICON': 'image/x-icon',
-                'GIF': 'image/gif',
-                'TIF': 'image/tiff',
-                'TIFF': 'image/tiff',
-                'EMF': 'image/emf',
-                'WMF': 'image/wmf'
+                'WEBP': 'image/webp'
             };
+
+            // 检测浏览器是否支持导出 WebP
+            function supportsWebP() {
+                try {
+                    const c = document.createElement('canvas');
+                    return c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+                } catch (e) {
+                    return false;
+                }
+            }
 
             // 初始化
             init();
@@ -702,7 +679,7 @@
                 // 格式选择变化
                 $('input[name="format"]').on('change', function() {
                     const format = $(this).val();
-                    $('#formatSuffix').text('.' + format);
+                    $('#formatSuffix').text('.' + format.toLowerCase());
                 });
 
                 // 开始转换
@@ -805,7 +782,11 @@
                 showLoading();
                 convertedImages = [];
                 
-                const targetFormat = $('input[name="format"]:checked').val();
+                let targetFormat = $('input[name="format"]:checked').val();
+                if (targetFormat === 'WEBP' && !supportsWebP()) {
+                    targetFormat = 'PNG';
+                    showToast(dyn('当前浏览器不支持导出 WebP，已自动改用 PNG 格式', 'This browser cannot export WebP; switched to PNG automatically'));
+                }
                 const outputName = $('#outputName').val().trim();
                 
                 let completed = 0;
@@ -836,13 +817,7 @@
                     ctx.drawImage(img, 0, 0);
                     
                     // 确定MIME类型
-                    let mimeType = mimeTypes[format] || 'image/png';
-                    
-                    // 对于不支持的格式，降级处理
-                    if (format === 'ICON' || format === 'TIF' || format === 'TIFF' || 
-                        format === 'EMF' || format === 'WMF' || format === 'BMP') {
-                        mimeType = 'image/png';
-                    }
+                    const mimeType = mimeTypes[format] || 'image/png';
                     
                     canvas.toBlob(function(blob) {
                         let fileName;
@@ -932,7 +907,7 @@
                 $('#resultArea').removeClass('show');
                 $('#outputName').val('');
                 $('input[name="format"][value="JPG"]').prop('checked', true);
-                $('#formatSuffix').text('.JPG');
+                $('#formatSuffix').text('.jpg');
             }
 
             // 获取文件扩展名
@@ -980,7 +955,7 @@
     window.I18N_EN = {
         '在线图片格式转换器': 'Online Image Format Converter',
         '点击选择文件': 'Choose Files',
-        '请上传需要转换的图片，支持JPG,JPEG,PNG,BMP,ICON,GIF,TIF,TIFF,EMF,WMF格式': 'Upload images to convert. Supported formats: JPG, JPEG, PNG, BMP, ICON, GIF, TIF, TIFF, EMF, WMF',
+        '请上传需要转换的图片，支持 JPG、PNG、GIF、BMP、ICO、WebP 格式': 'Upload images to convert. Supported formats: JPG, PNG, GIF, BMP, ICO, WebP',
         '自定义设置转换如下': 'Conversion Settings',
         '选择转换格式': 'Target Format',
         '输出图片名称': 'Output File Name',
@@ -990,7 +965,8 @@
         '转换结果': 'Conversion Results',
         '单张下载': 'Download Image',
         '批量打包下载': 'Download All as ZIP',
-        '本工具支持多种图片格式互转，所有转换均在浏览器本地完成，保护您的隐私安全': 'Convert between many image formats. All conversions run locally in your browser to protect your privacy.',
+        '本工具支持 JPG、PNG、WebP 格式互转，所有转换均在浏览器本地完成，保护您的隐私安全': 'Convert between JPG, PNG and WebP. All conversions run locally in your browser to protect your privacy.',
+        '当前浏览器不支持导出 WebP，已自动改用 PNG 格式': 'This browser cannot export WebP; switched to PNG automatically',
         '删除': 'Delete',
         '请先上传需要转换的图片': 'Please upload images to convert first',
         '格式不支持': 'format is not supported'

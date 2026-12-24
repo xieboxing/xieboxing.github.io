@@ -536,9 +536,111 @@
             });
 
             // ========== 初始化示例内容（可选） ==========
-            $(document).ready(function () {
-                // 初始化示例JSON内容
-                const demoJson = {
+            function getDemoJson() {
+                var lang = window.ToolI18n ? window.ToolI18n.getLang() : 'zh-CN';
+                if (lang === 'en') {
+                    return {
+                        "title": "ChuangZao AI | TOON Online Converter",
+                        "json.url": "https://chuangzaoai.com",
+                        "keywords": "smart convert, data transformation",
+                        "Function": [
+                            "Format conversion",
+                            "Data type detection",
+                            {
+                                "description": "Supports multiple encodings",
+                                "status": [1, 2, 3, 4, 5, 6, 7,
+                                    {
+                                        "description2": "Supports multiple encodings 2",
+                                        "description3": "Supports multiple encodings 3"
+                                    }
+                                ]
+                            },
+                            "Timestamp and date conversion",
+                            "TOON validation and beautify",
+                            "Parameter parsing and generation"
+                        ],
+                        "About": {
+                            "QQ": 123456789,
+                            "email": "support@smartconvert.example.com"
+                        },
+                        "Special": [
+                            "&apiKey",
+                            "&secret",
+                            "&nonce",
+                            "&timestamp",
+                            "&signature",
+                            "{{placeholder}}",
+                            "<<custom>>"
+                        ],
+                        "numbers": [
+                            1122334455667788,
+                            2233445566778899,
+                            3344556677889900,
+                            4455667788990011,
+                            5566778899001122,
+                            6677889900112233,
+                            7788990011223344,
+                            8899001122334455,
+                            9900112233445566,
+                            1011121314151617
+                        ],
+                        "id2": 1234567890123456,
+                        "BigNumber": 98765432109876540000,
+                        "content": "This is a sample paragraph for testing TOON conversion. It includes punctuation, numbers such as 123456, and English text of moderate length."
+                    };
+                }
+                if (lang === 'zh-TW') {
+                    return {
+                        "title": "創造AI | TOON 格式線上轉換",
+                        "json.url": "https://chuangzaoai.com",
+                        "keywords": "smart convert, data transformation",
+                        "Function": [
+                            "格式轉換",
+                            "資料類型偵測",
+                            {
+                                "description": "支援多種編碼",
+                                "status": [1, 2, 3, 4, 5, 6, 7,
+                                    {
+                                        "description2": "支援多種編碼 2",
+                                        "description3": "支援多種編碼 3"
+                                    }
+                                ]
+                            },
+                            "時間戳與日期互轉",
+                            "TOON 校驗與美化",
+                            "參數解析與產生"
+                        ],
+                        "About": {
+                            "QQ": 123456789,
+                            "email": "support@smartconvert.example.com"
+                        },
+                        "Special": [
+                            "&apiKey",
+                            "&secret",
+                            "&nonce",
+                            "&timestamp",
+                            "&signature",
+                            "{{placeholder}}",
+                            "<<custom>>"
+                        ],
+                        "numbers": [
+                            1122334455667788,
+                            2233445566778899,
+                            3344556677889900,
+                            4455667788990011,
+                            5566778899001122,
+                            6677889900112233,
+                            7788990011223344,
+                            8899001122334455,
+                            9900112233445566,
+                            1011121314151617
+                        ],
+                        "id2": 1234567890123456,
+                        "BigNumber": 98765432109876540000,
+                        "content": "這是一段用於測試 TOON 轉換的繁體中文範例文字，包含標點符號與數字 123456。"
+                    };
+                }
+                return {
                     "title": "创造AI | TOON格式在线转换",
                     "json.url": "https://chuangzaoai.com",
                     "keywords": "smart convert, data transformation",
@@ -587,7 +689,17 @@
                     "BigNumber": 98765432109876540000,
                     "content": "豫章故郡，洪都新府。星分翼轸，地接衡庐。襟三江而带五湖，控蛮荆而引瓯越。物华天宝，龙光射牛斗之墟；人杰地灵，徐孺下陈蕃之榻。雄州雾列，俊采星驰。台隍枕夷夏之交，宾主尽东南之美。都督阎公之雅望，棨戟遥临；宇文新州之懿范，襜帷暂驻。十旬休假，胜友如云；千里逢迎，高朋满座。腾蛟起凤，孟学士之词宗；紫电青霜，王将军之武库。家君作宰，路出名区；童子何知，躬逢胜饯。"
                 };
-                $('#json-content').val(JSON.stringify(demoJson, null, 2));
+            }
+            var lastDemoText = '';
+            function resetDemoJson() {
+                lastDemoText = JSON.stringify(getDemoJson(), null, 2);
+                $('#json-content').val(lastDemoText);
+            }
+            resetDemoJson();
+            $(window).on('tool-lang-change', function() {
+                if (!$('#json-content').val().trim() || $('#json-content').val() === lastDemoText) {
+                    resetDemoJson();
+                }
             });
         });
     </script>

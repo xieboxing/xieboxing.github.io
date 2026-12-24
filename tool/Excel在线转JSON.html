@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="读取 Excel 文件并在线转换为 JSON，支持表格预览与导出。 Read Excel spreadsheets and convert them to JSON online with preview and export.">
+    <meta name="description" content="粘贴 Excel/CSV 表格数据并在线转换为 JSON，支持按行对象/数组输出、预览与导出。 Convert pasted Excel/CSV table data to JSON online with row-object or row-array output, preview and export.">
     <meta name="keywords" content="Excel在线转JSON,Excel to JSON Converter,excel to json converter xlsx xls spreadsheet excel转json,免费在线工具,创造AI">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://chuangzaoai.com/tool/Excel%E5%9C%A8%E7%BA%BF%E8%BD%ACJSON.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="创造AI">
     <meta property="og:title" content="Excel转JSON - 在线转换工具">
-    <meta property="og:description" content="读取 Excel 文件并在线转换为 JSON，支持表格预览与导出。 Read Excel spreadsheets and convert them to JSON online with preview and export.">
+    <meta property="og:description" content="粘贴 Excel/CSV 表格数据并在线转换为 JSON，支持按行对象/数组输出、预览与导出。 Convert pasted Excel/CSV table data to JSON online with row-object or row-array output, preview and export.">
     <meta property="og:url" content="https://chuangzaoai.com/tool/Excel%E5%9C%A8%E7%BA%BF%E8%BD%ACJSON.html">
     <meta property="og:image" content="https://chuangzaoai.com/static/picture/avatar_small.png">
     <meta property="og:locale" content="zh_CN">
@@ -18,7 +18,7 @@
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Excel转JSON - 在线转换工具">
-    <meta name="twitter:description" content="读取 Excel 文件并在线转换为 JSON，支持表格预览与导出。 Read Excel spreadsheets and convert them to JSON online with preview and export.">
+    <meta name="twitter:description" content="粘贴 Excel/CSV 表格数据并在线转换为 JSON，支持按行对象/数组输出、预览与导出。 Convert pasted Excel/CSV table data to JSON online with row-object or row-array output, preview and export.">
     <title>Excel转JSON - 在线转换工具</title>
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"> -->
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -716,15 +716,36 @@
 
         // ==================== Demo数据模块 ====================
         
-        const demoData = `姓名	年龄	城市	职位	入职日期	是否在职
+        function getDemoData() {
+            const lang = window.ToolI18n ? ToolI18n.getLang() : 'zh-CN';
+            if (lang === 'en') {
+                return `Name	Age	City	Role	Hire Date	Active
+Alice	28	New York	Frontend Engineer	2022-01-15	true
+Bob	32	London	Product Manager	2021-06-20	true
+Carol	25	Berlin	Designer	2023-03-10	false
+David	35	Paris	Engineering Director	2020-09-01	true
+Eve	27	Tokyo	QA Engineer	2022-08-22	true`;
+            }
+            if (lang === 'zh-TW') {
+                return `姓名	年齡	城市	職位	入職日期	是否在職
+張三	28	北京	前端工程師	2022-01-15	true
+李四	32	上海	產品經理	2021-06-20	true
+王五	25	深圳	設計師	2023-03-10	false
+趙六	35	杭州	技術總監	2020-09-01	true
+錢七	27	廣州	測試工程師	2022-08-22	true`;
+            }
+            return `姓名	年龄	城市	职位	入职日期	是否在职
 张三	28	北京	前端工程师	2022-01-15	true
 李四	32	上海	产品经理	2021-06-20	true
 王五	25	深圳	设计师	2023-03-10	false
 赵六	35	杭州	技术总监	2020-09-01	true
 钱七	27	广州	测试工程师	2022-08-22	true`;
+        }
 
+        var lastDemoData = '';
         function loadDemo() {
-            $('#inputData').val(demoData);
+            lastDemoData = getDemoData();
+            $('#inputData').val(lastDemoData);
             updateLineNumbers('inputData', 'inputLineNumbers');
             doConvert();
             showToast('Demo数据已加载', 'success');
@@ -860,6 +881,14 @@
             
             // 页面加载完成后自动加载Demo
             loadDemo();
+
+            // 切换语言时，如仍为示例数据则同步更新
+            $(window).on('tool-lang-change', function() {
+                var cur = $('#inputData').val();
+                if (!cur.trim() || cur === lastDemoData) {
+                    loadDemo();
+                }
+            });
         });
     </script>
 

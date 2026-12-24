@@ -273,7 +273,7 @@
         <!-- 底部功能说明区 -->
         <div class="description-section">
             <h2>SHA加密说明</h2>
-            <p>SHA（Secure Hash Algorithm，安全哈希算法）是一种不可逆的加密算法，将任意长度的输入转换为固定长度的哈希值。本工具支持SHA1、SHA224、SHA256、SHA384、SHA512及SHA3系列算法，广泛应用于数据完整性校验、数字签名等场景。</p>
+            <p>SHA（Secure Hash Algorithm，安全哈希算法）是一种不可逆的哈希算法，将任意长度的输入转换为固定长度的哈希值。本工具支持SHA1、SHA224、SHA256、SHA384、SHA512及SHA3系列算法，广泛应用于数据完整性校验、数字签名等场景。</p>
         </div>
     </div>
 
@@ -293,8 +293,20 @@
                 return isEn() ? en : zh;
             }
 
-            // 示例文本
-            const exampleText = '这是一段用于测试SHA加密的示例文本！';
+            // 按语言返回示例文本
+            function getExampleText() {
+                var lang = window.ToolI18n ? ToolI18n.getLang() : 'zh-CN';
+                if (lang === 'en') return 'This is a sample text for testing SHA encryption!';
+                if (lang === 'zh-TW') return '這是一段用於測試 SHA 加密的示例文字！';
+                return '这是一段用于测试SHA加密的示例文本！';
+            }
+
+            function isExampleText(text) {
+                if (!text) return true;
+                return text === '这是一段用于测试SHA加密的示例文本！' ||
+                    text === '這是一段用於測試 SHA 加密的示例文字！' ||
+                    text === 'This is a sample text for testing SHA encryption!';
+            }
 
             // 算法选择按钮点击事件
             $('.algorithm-btn').on('click', function() {
@@ -391,9 +403,8 @@
             // 切换语言时刷新示例与结果
             $(window).on('tool-lang-change', function() {
                 var cur = $('#input-text').val();
-                var zhExample = '这是一段用于测试SHA加密的示例文本！';
-                if (!cur || cur === zhExample) {
-                    $('#input-text').val(L(zhExample, 'This is a sample text for testing SHA encryption!'));
+                if (isExampleText(cur)) {
+                    $('#input-text').val(getExampleText());
                     if ($('#result-text').val()) {
                         $('#result-text').val(encrypt($('#input-text').val(), currentAlgorithm));
                     }
@@ -401,7 +412,7 @@
             });
 
             // 页面加载完成后自动填充示例文本并加密
-            $('#input-text').val(exampleText);
+            $('#input-text').val(getExampleText());
             $('#encrypt-btn').click();
         });
     </script>
@@ -415,7 +426,7 @@
         '复制结果': 'Copy Result',
         '加密结果（哈希值）:': 'Hash Result:',
         'SHA加密说明': 'About SHA',
-        'SHA（Secure Hash Algorithm，安全哈希算法）是一种不可逆的加密算法，将任意长度的输入转换为固定长度的哈希值。本工具支持SHA1、SHA224、SHA256、SHA384、SHA512及SHA3系列算法，广泛应用于数据完整性校验、数字签名等场景。': 'SHA (Secure Hash Algorithm) is a one-way cryptographic hash function that converts an input of any length into a fixed-length hash value. This tool supports SHA1, SHA224, SHA256, SHA384, SHA512 and SHA3. It is widely used for data integrity verification, digital signatures and more.'
+        'SHA（Secure Hash Algorithm，安全哈希算法）是一种不可逆的哈希算法，将任意长度的输入转换为固定长度的哈希值。本工具支持SHA1、SHA224、SHA256、SHA384、SHA512及SHA3系列算法，广泛应用于数据完整性校验、数字签名等场景。': 'SHA (Secure Hash Algorithm) is a one-way cryptographic hash function that converts an input of any length into a fixed-length hash value. This tool supports SHA1, SHA224, SHA256, SHA384, SHA512 and SHA3. It is widely used for data integrity verification, digital signatures and more.'
     };
 </script>
 <script src="i18n.js"></script>
