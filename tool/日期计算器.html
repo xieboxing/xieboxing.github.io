@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日期计算器 - 日期差计算与日期推算</title>
+    <meta name="description" content="在线日期计算器：计算两个日期相差的天数、周数、年月日与工作日，支持日期推算加减天数">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        /* ================= 基础重置与排版 ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-top: -14px;
+        }
+
+        /* ================= 卡片样式 ================= */
+        .card {
+            background-color: #fdfdfd;
+            border: 1px solid #e0e4e8;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-left: 4px solid #4CAF50;
+            padding-left: 10px;
+            line-height: 1.2;
+        }
+
+        /* ================= 表单元素 ================= */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .form-item {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-item label {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+        input[type="date"],
+        input[type="datetime-local"],
+        select {
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid #ccd0d5;
+            border-radius: 4px;
+            font-size: 15px;
+            background-color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        input[type="date"]:focus,
+        input[type="datetime-local"]:focus,
+        select:focus {
+            border-color: #4CAF50;
+        }
+        .action-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            height: 38px;
+            padding: 0 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn-secondary {
+            background-color: #fff;
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+        }
+        .btn-secondary:hover {
+            background-color: #eef9ee;
+        }
+        .hint {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ================= 结果展示 ================= */
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .result-item {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e4e8;
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+        .result-item .label {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        .result-item .value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-family: Consolas, Monaco, monospace;
+            word-break: break-all;
+        }
+        .result-item .value small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #666;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .result-item.highlight {
+            border-color: #4CAF50;
+            background-color: #f3fbf3;
+        }
+        .result-item.highlight .value {
+            color: #2e7d32;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 20px 12px; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>日期计算器</h1>
+    <p class="subtitle">日期差计算 · 日期推算（加减天数）</p>
+
+    <!-- ================= 日期差计算 ================= -->
+    <div class="card">
+        <h2 class="card-title">日期差计算</h2>
+
+        <div class="form-row">
+            <div class="form-item">
+                <label for="diff-start">开始日期</label>
+                <input type="date" id="diff-start">
+            </div>
+            <div class="form-item">
+                <label for="diff-end">结束日期</label>
+                <input type="date" id="diff-end">
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button class="btn" id="btn-diff">计算相差</button>
+            <button class="btn btn-secondary" id="btn-swap">交换日期</button>
+            <button class="btn btn-secondary" id="btn-diff-today">开始日期设为今天</button>
+            <span class="hint" id="diff-note"></span>
+        </div>
+
+        <div class="result-grid" id="diff-result">
+            <div class="result-item highlight">
+                <div class="label">相隔天数</div>
+                <div class="value" id="diff-days">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">日历相差（年/月/天）</div>
+                <div class="value" id="diff-ymd">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">折合周数</div>
+                <div class="value" id="diff-weeks">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">包含首尾共</div>
+                <div class="value" id="diff-inclusive">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">总小时</div>
+                <div class="value" id="diff-hours">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">总分钟</div>
+                <div class="value" id="diff-minutes">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">总秒数</div>
+                <div class="value" id="diff-seconds">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">工作日（周一至周五）</div>
+                <div class="value" id="diff-workdays">-</div>
+            </div>
+            <div class="result-item">
+                <div class="label">周末天数</div>
+                <div class="value" id="diff-weekend">-</div>
+            </div>
+        </div>
+        <p class="hint" style="margin-top:12px">工作日与周末天数按「开始日期含、结束日期不含」的区间统计，未扣除法定节假日。</p>
+    </div>
+
+    <!-- ================= 日期推算 ================= -->
+    <div class="card">
+        <h2 class="card-title">日期推算（加减天数）</h2>
+        <div class="form-row">
+            <div class="form-item">
+                <label for="add-base">基准日期</label>
+                <input type="date" id="add-base">
+            </div>
+            <div class="form-item">
+                <label for="add-days">相差天数（负数表示往前推）</label>
+                <input type="number" id="add-days" value="30" style="height:40px;padding:0 12px;border:1px solid #ccd0d5;border-radius:4px;font-size:15px;outline:none;">
+            </div>
+        </div>
+        <div class="result-item highlight">
+            <div class="label">推算结果</div>
+            <div class="value" id="add-result">-</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    $(function () {
+        // ================= 通用工具 =================
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function htmlEscape(str) {
+            return $('<div>').text(str).html();
+        }
+
+        // ================= 日期差计算 =================
+
+        // 将 YYYY-MM-DD 解析为 UTC 零点时间戳，避免夏令时影响
+        function parseDateUTC(str) {
+            if (!str) return NaN;
+            var p = str.split('-');
+            if (p.length !== 3) return NaN;
+            var y = parseInt(p[0], 10);
+            var m = parseInt(p[1], 10);
+            var d = parseInt(p[2], 10);
+            var ts = Date.UTC(y, m - 1, d);
+            var check = new Date(ts);
+            if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
+                return NaN;
+            }
+            return ts;
+        }
+
+        function formatUTCDate(ts) {
+            var d = new Date(ts);
+            return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+        }
+
+        function getTodayStr() {
+            var now = new Date();
+            return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+        }
+
+        function calcDateDiff() {
+            var startStr = $('#diff-start').val();
+            var endStr = $('#diff-end').val();
+            var note = $('#diff-note');
+            note.text('');
+
+            var startTs = parseDateUTC(startStr);
+            var endTs = parseDateUTC(endStr);
+            if (isNaN(startTs) || isNaN(endTs)) {
+                $('#diff-result .value').text('-');
+                note.text('请选择有效的开始和结束日期').css('color', '#c0392b');
+                return;
+            }
+
+            var swapped = false;
+            if (endTs < startTs) {
+                var tmp = startTs;
+                startTs = endTs;
+                endTs = tmp;
+                swapped = true;
+                note.text('结束日期早于开始日期，已按较早日期 → 较晚日期计算').css('color', '#856404');
+            }
+
+            var DAY_MS = 86400000;
+            var totalDays = Math.round((endTs - startTs) / DAY_MS);
+
+            // 拆分为年 / 月 / 天（处理月末借位，如 1 月 31 日 → 3 月 1 日 = 1 个月 1 天）
+            var s = new Date(startTs);
+            var e = new Date(endTs);
+            var years = e.getUTCFullYear() - s.getUTCFullYear();
+            var months = e.getUTCMonth() - s.getUTCMonth();
+            var days;
+
+            var startMonthIndex = s.getUTCFullYear() * 12 + s.getUTCMonth();
+            var anchorMonthIndex = startMonthIndex + years * 12 + months;
+            var anchorYear = Math.floor(anchorMonthIndex / 12);
+            var anchorMonth = anchorMonthIndex % 12;
+            var anchorMonthDays = new Date(Date.UTC(anchorYear, anchorMonth + 1, 0)).getUTCDate();
+            var anchorTs = Date.UTC(anchorYear, anchorMonth, Math.min(s.getUTCDate(), anchorMonthDays));
+
+            if (anchorTs > endTs) {
+                months--;
+                if (months < 0) {
+                    months += 12;
+                    years--;
+                }
+                anchorMonthIndex = startMonthIndex + years * 12 + months;
+                anchorYear = Math.floor(anchorMonthIndex / 12);
+                anchorMonth = anchorMonthIndex % 12;
+                anchorMonthDays = new Date(Date.UTC(anchorYear, anchorMonth + 1, 0)).getUTCDate();
+                anchorTs = Date.UTC(anchorYear, anchorMonth, Math.min(s.getUTCDate(), anchorMonthDays));
+            }
+            days = Math.round((endTs - anchorTs) / DAY_MS);
+
+            // 工作日与周末统计（开始含、结束不含）
+            var workdays = 0;
+            var weekend = 0;
+            for (var t = startTs; t < endTs; t += DAY_MS) {
+                var dow = new Date(t).getUTCDay();
+                if (dow === 0 || dow === 6) weekend++;
+                else workdays++;
+            }
+
+            var weeks = Math.floor(totalDays / 7);
+            var remDays = totalDays % 7;
+
+            $('#diff-days').text(totalDays + ' 天');
+            $('#diff-ymd').html(
+                years + '<small> 年 </small>' + months + '<small> 月 </small>' + days + '<small> 天</small>'
+            );
+            $('#diff-weeks').html(
+                weeks + '<small> 周 </small>' + (remDays ? remDays + '<small> 天</small>' : '')
+            );
+            $('#diff-inclusive').text((totalDays + 1) + ' 天');
+            $('#diff-hours').text(totalDays * 24 + ' 小时');
+            $('#diff-minutes').text((totalDays * 1440).toLocaleString('en-US') + ' 分钟');
+            $('#diff-seconds').text((totalDays * 86400).toLocaleString('en-US') + ' 秒');
+            $('#diff-workdays').text(workdays + ' 天');
+            $('#diff-weekend').text(weekend + ' 天');
+
+            if (swapped) {
+                note.text('结束日期早于开始日期，已按较早日期 → 较晚日期计算').css('color', '#856404');
+            }
+        }
+
+        // ================= 日期推算 =================
+
+        function calcDateAdd() {
+            var baseTs = parseDateUTC($('#add-base').val());
+            var offsetRaw = $('#add-days').val();
+            var offset = parseInt(offsetRaw, 10);
+            if (isNaN(baseTs) || isNaN(offset)) {
+                $('#add-result').text('-');
+                return;
+            }
+            var result = formatUTCDate(baseTs + offset * 86400000);
+            var d = new Date(parseDateUTC(result));
+            var weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            $('#add-result').html(htmlEscape(result) + ' <small>' + weekdays[d.getUTCDay()] + '</small>');
+        }
+
+        // ================= 初始化与事件绑定 =================
+
+        // 日期差默认值
+        var today = new Date();
+        var todayStr = getTodayStr();
+        var weekLater = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+        var weekLaterStr = weekLater.getFullYear() + '-' + pad(weekLater.getMonth() + 1) + '-' + pad(weekLater.getDate());
+
+        $('#diff-start').val(todayStr);
+        $('#diff-end').val(weekLaterStr);
+        $('#add-base').val(todayStr);
+
+        $('#btn-diff').on('click', calcDateDiff);
+        $('#diff-start, #diff-end').on('change', calcDateDiff);
+
+        $('#btn-swap').on('click', function () {
+            var a = $('#diff-start').val();
+            $('#diff-start').val($('#diff-end').val());
+            $('#diff-end').val(a);
+            calcDateDiff();
+        });
+
+        $('#btn-diff-today').on('click', function () {
+            $('#diff-start').val(getTodayStr());
+            calcDateDiff();
+        });
+
+        $('#add-base, #add-days').on('input change', calcDateAdd);
+
+        // 初次计算
+        calcDateDiff();
+        calcDateAdd();
+    });
+</script>
+
+</body>
+</html>
