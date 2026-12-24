@@ -1,465 +1,1110 @@
-<!-- 
-Author: Pavith Bambaravanage
-URL: https://github.com/Pavith19 
--->
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Scientific Calculator" />
-    <meta name="author" content="Pavith Bambaravanage" />
-
-    <meta property="og:title" content="Scientific | Calculator" />
-    <meta property="og:image" content="/scientific-calculator/images/logo.png" />
-    <meta property="og:description" content="Scientific Calculator" />
-    <meta property="og:url" content="https://github.com/Pavith19/Scientific-Calculator.git" />
-    <meta property="og:type" content="Calculator">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>科学计算器</title>
-    <!-- Favicon-->
-    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <meta name="description" content="免费在线科学计算器，支持三角函数、对数、阶乘、幂运算、百分数等常用计算。">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxMCIgeT0iMTUiIHdpZHRoPSI4MCIgaGVpZ2h0PSI3MCIgcng9IjEyIiBmaWxsPSIjMjU2M2ViIi8+PHJlY3QgeD0iMjAiIHk9IjI1IiB3aWR0aD0iNjAiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSI1NSIgcj0iNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTUiIHI9IjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjU1IiByPSI1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSI3MiIgcj0iNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNzIiIHI9IjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjcyIiByPSI1IiBmaWxsPSIjZmZmIi8+PC9zdmc+">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=UA-176091712-1"></script> -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+        html, body {
+            min-height: 100%;
+        }
 
-        gtag('config', 'UA-176091712-1');
-    </script>
-    <!-- <script src="https://code.jquery.com/jquery-3.5.1.slim.js" integrity="sha256-DrT5NfxfbHvMHux31Lkhxg42LY6of8TaYyK50jnxRnM=" crossorigin="anonymous"></script> -->
-    <!-- <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script> -->
-    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.slim.min.js"></script>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(219, 234, 254, 0.9) 0%, transparent 45%),
+                radial-gradient(circle at 100% 10%, rgba(237, 233, 254, 0.9) 0%, transparent 42%),
+                #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            padding: 56px 16px 32px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
 
+        .calculator {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 22px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06);
+            padding: 20px;
+        }
 
-    <!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous"> -->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css"> -->
-    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+        .calc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+            margin-bottom: 16px;
+        }
 
-    <!-- <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script> -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/js/bootstrap.min.js"></script> -->
-    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.5.0/js/bootstrap.min.js"></script>
-    
-    <!-- <script src="https://kit.fontawesome.com/607f62eb6e.js" crossorigin="anonymous"></script> -->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" crossorigin="anonymous"> -->
-    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        .calc-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #0f172a;
+        }
 
-    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script> -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.0/dist/jquery.min.js"></script> -->
-    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        .calc-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
 
-    <!-- <link rel="stylesheet" href="./css/bootstrap.min.css"> -->
-    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
-    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.0/css/bootstrap.min.css">
+        .angle-switch {
+            display: inline-flex;
+            background: #e2e8f0;
+            border-radius: 10px;
+            padding: 3px;
+        }
 
-    <link rel="stylesheet" href="./css/styles.min.css?version=1">
-    <script src="./js/scripts.min.js?version=1"></script>
-    
+        .angle-btn {
+            border: 0;
+            background: transparent;
+            color: #475569;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: inherit;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
 
+        .angle-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+        }
+
+        .text-btn {
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: inherit;
+            padding: 7px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s;
+        }
+
+        .text-btn:hover {
+            color: #ef4444;
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        .display {
+            background: linear-gradient(160deg, #0f172a, #1e293b);
+            border-radius: 16px;
+            padding: 12px 16px 14px;
+            margin-bottom: 14px;
+            color: #f8fafc;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history {
+            height: 74px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 8px;
+            padding-right: 2px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+        }
+
+        .history::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .history::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 2px;
+        }
+
+        .history-empty {
+            font-size: 0.78rem;
+            color: #64748b;
+            line-height: 1.5;
+            padding-top: 2px;
+        }
+
+        .history-item {
+            display: block;
+            width: 100%;
+            flex-shrink: 0;
+            border: 0;
+            background: transparent;
+            color: #94a3b8;
+            text-align: right;
+            font-family: inherit;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            padding: 2px 0;
+            cursor: pointer;
+            word-break: break-all;
+            transition: color 0.15s;
+        }
+
+        .history-item:hover {
+            color: #e2e8f0;
+        }
+
+        .history-result {
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .expr-input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #ffffff;
+            text-align: right;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            font-family: inherit;
+            padding: 4px 0;
+            caret-color: transparent;
+        }
+
+        .expr-input::placeholder {
+            color: #475569;
+        }
+
+        .preview {
+            min-height: 24px;
+            text-align: right;
+            font-size: 0.95rem;
+            color: #7dd3fc;
+            line-height: 1.4;
+            word-break: break-all;
+        }
+
+        .preview.is-error {
+            color: #fca5a5;
+            font-size: 0.82rem;
+        }
+
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .key {
+            border: 0;
+            border-radius: 12px;
+            height: 48px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            background: #f1f5f9;
+            color: #0f172a;
+            transition: transform 0.08s, background 0.15s, box-shadow 0.15s;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .key:hover {
+            background: #e2e8f0;
+        }
+
+        .key:active {
+            transform: scale(0.95);
+        }
+
+        .key-fn {
+            background: #eef2ff;
+            color: #3730a3;
+            font-size: 0.9rem;
+        }
+
+        .key-fn:hover {
+            background: #e0e7ff;
+        }
+
+        .key-op {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 1.1rem;
+        }
+
+        .key-op:hover {
+            background: #bfdbfe;
+        }
+
+        .key-clear {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .key-clear:hover {
+            background: #fecaca;
+        }
+
+        .key-eq {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .key-eq:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+        }
+
+        .hint {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 52px 10px 20px;
+            }
+
+            .calculator {
+                padding: 14px;
+                border-radius: 18px;
+            }
+
+            .calc-header {
+                margin-bottom: 12px;
+            }
+
+            .calc-title {
+                font-size: 1.05rem;
+            }
+
+            .display {
+                padding: 10px 12px 12px;
+                min-height: 132px;
+            }
+
+            .history {
+                height: 62px;
+            }
+
+            .expr-input {
+                font-size: 1.55rem;
+            }
+
+            .keys {
+                gap: 6px;
+            }
+
+            .key {
+                height: 44px;
+                font-size: 0.95rem;
+                border-radius: 10px;
+            }
+
+            .key-fn {
+                font-size: 0.82rem;
+            }
+
+            .key-op {
+                font-size: 1rem;
+            }
+
+            .angle-btn {
+                padding: 4px 8px;
+            }
+
+            .text-btn {
+                padding: 6px 8px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .calc-title {
+                font-size: 0.95rem;
+            }
+
+            .key {
+                height: 40px;
+            }
+
+            .angle-btn {
+                font-size: 0.7rem;
+                padding: 4px 7px;
+            }
+
+            .text-btn {
+                font-size: 0.7rem;
+                padding: 6px 7px;
+            }
+        }
+    </style>
 </head>
-
-<body data-gr-c-s-loaded="true">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-2"></div>
-            <div class="col-lg-8">
-                <div class="col-lg-offset shadow design mt-80 mb-55" style="background-color:white;">
-                    <div class="row">
-                        <!-- <div class="col btn-primary px-2 text-center"> -->
-                        <!-- new blue color -->
-                        <div class="col px-2 text-center newblue">
-                            <a class="hrefWithoutDecoration" href="">
-                                <h1 style="margin: 0% !important;">科学计算器 </h1>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col mt-3 mb-2 mx-3">
-                            <textarea id="history" rows="4" style="text-align:right " readonly
-                                class="full-width p-3 round2 adiow"></textarea>
-                        </div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-lg-12">
-                            <div class="row">
-                                <div class="col mx-3 ">
-                                    <input type="text" readonly class="full-width round2 py-2 px-4 dDoNo"
-                                        style="text-align: right" id="expression1">
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col pl-3" id="content-desktop">
-                                    <div class="row pt-2">
-                                        <div class="col">
-                                            <input type="button" value="Ans"
-                                                class="full-width round btn-color onhoverdark" onclick="answer()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1 ">
-                                        <div class="col">
-                                            <input type="button" value="sin"
-                                                class="full-width round btn-color onhoverdark" onclick="sinfn()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="cos"
-                                                class="full-width round btn-color onhoverdark" onclick="cosfn()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="tan"
-                                                class="full-width round btn-color onhoverdark" onclick="tanfn()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="EXP"
-                                                class="full-width round btn-color onhoverdark" onclick="exp()" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col pl-3" id="content-desktop">
-                                    <div class="row pt-2">
-                                        <div class="col">
-                                            <input type="button" value="%"
-                                                class="full-width round btn-color onhoverdark A2W7l"
-                                                onclick="percentage()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="π"
-                                                class="full-width round btn-color onhoverdark" onclick="pi()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="e"
-                                                class="full-width round btn-color onhoverdark" onclick="e()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="ln"
-                                                class="full-width round btn-color onhoverdark" onclick="lnfn()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="log"
-                                                class="full-width round btn-color onhoverdark" onclick="logfn()" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md pl-3" id="content-desktop">
-                                    <div class="row pt-2">
-                                        <div class="col">
-                                            <input type="button" value="!"
-                                                class="full-width round btn-color onhoverdark" onclick="factorial()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="√"
-                                                class="full-width round btn-color onhoverdark" onclick="squareroot()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="x&#8319"
-                                                class="full-width round btn-color onhoverdark" onclick="power()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="x&#178"
-                                                class="full-width round btn-color onhoverdark" onclick="square()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="|x|"
-                                                class="full-width round btn-color onhoverdark" onclick="abs()" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col pl-3">
-                                    <div id="content-mobile">
-                                        <div class="row pt-2">
-                                            <div class="col">
-                                                <input type="button" value="log"
-                                                    class="full-width round btn-color onhoverdark" onclick="logfn()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="ln"
-                                                    class="full-width round btn-color onhoverdark" onclick="lnfn()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="|x|"
-                                                    class="full-width round btn-color onhoverdark" onclick="abs()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="("
-                                                    class="full-width round btn-color onhoverdark A2W7l"
-                                                    onclick="display1('(')" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="content-desktop">
-                                        <div class="row pt-2">
-                                            <div class="col">
-                                                <input type="button" value="("
-                                                    class="full-width round btn-color onhoverdark A2W7l"
-                                                    onclick="display1('(')" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="7" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('7')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="4" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('4')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="1" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('1')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="0" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('0')" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col px-3">
-                                    <div id="content-mobile">
-                                        <div class="row pt-2">
-                                            <div class="col">
-                                                <input type="button" value="Ans"
-                                                    class="full-width round btn-color onhoverdark" onclick="answer()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="sin"
-                                                    class="full-width round btn-color onhoverdark A2W7l"
-                                                    onclick="sinfn()" />
-                                            </div>
-                                        </div>
-
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="x&#8319"
-                                                    class="full-width round btn-color onhoverdark" onclick="power()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value=")"
-                                                    class="full-width round btn-color onhoverdark onhoverlight A2W7l"
-                                                    onclick="display1(')')" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="content-desktop">
-                                        <div class="row pt-2">
-                                            <div class="col">
-                                                <input type="button" value=")"
-                                                    class="full-width round btn-color onhoverdark onhoverlight A2W7l"
-                                                    onclick="display1(')')" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="8" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('8')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="5" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('5')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="2" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('2')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="."
-                                                class="full-width round onhoverlight mF5fo G7BHUb" onclick="display1('.')" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="row pt-2">
-                                        <div class="col">
-                                            <input type="button" value="C"
-                                                class="full-width round btn-color onhoverdark" onclick="allclr()" />
-                                        </div>
-                                    </div>
-                                    <div id="content-mobile">
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="cos"
-                                                    class="full-width round btn-color onhoverdark" onclick="cosfn()" />
-                                            </div>
-                                        </div>
-
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="√"
-                                                    class="full-width round btn-color onhoverdark"
-                                                    onclick="squareroot()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="π"
-                                                    class="full-width round btn-color onhoverdark" onclick="pi()" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="9" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('9')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="6" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('6')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="3" class="full-width round onhoverlight A2W7l"
-                                                onclick="display1('3')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="="
-                                                class="full-width round btn-color-blue onhoverlightblue mF5fo"
-                                                onclick="runtwofunction()" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col px-3">
-                                    <div class="row pt-2">
-                                        <div class="col">
-                                            <input type="button" value="⌫"
-                                                class="full-width round btn-color onhoverdark UpZIS" onclick="back()" />
-                                        </div>
-                                    </div>
-                                    <div id="content-mobile">
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="tan"
-                                                    class="full-width round btn-color onhoverdark" onclick="tanfn()" />
-                                            </div>
-                                        </div>
-
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="!"
-                                                    class="full-width round btn-color onhoverdark"
-                                                    onclick="factorial()" />
-                                            </div>
-                                        </div>
-                                        <div class="row pt-1">
-                                            <div class="col">
-                                                <input type="button" value="e"
-                                                    class="full-width round btn-color onhoverdark" onclick="e()" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="÷"
-                                                class="full-width round btn-color onhoverdark mF5fo"
-                                                onclick="display1('/')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="×"
-                                                class="full-width round btn-color onhoverdark mF5fo"
-                                                onclick="multiply()" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="-"
-                                                class="full-width round btn-color onhoverdark mF5fo"
-                                                onclick="display1('-')" />
-                                        </div>
-                                    </div>
-                                    <div class="row pt-1">
-                                        <div class="col">
-                                            <input type="button" value="+"
-                                                class="full-width round btn-color onhoverdark mF5fo"
-                                                onclick="display1('+')" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<body>
+<main class="calculator">
+    <header class="calc-header">
+        <h1 class="calc-title">科学计算器</h1>
+        <div class="calc-tools">
+            <div class="angle-switch" role="group" aria-label="角度单位">
+                <button type="button" id="mode-deg" class="angle-btn active" data-mode="deg" title="角度制" aria-pressed="true">DEG</button>
+                <button type="button" id="mode-rad" class="angle-btn" data-mode="rad" title="弧度制" aria-pressed="false">RAD</button>
             </div>
+            <button type="button" id="clear-history" class="text-btn" title="清空历史记录">清空历史</button>
         </div>
+    </header>
+
+    <section class="display" aria-label="计算显示区">
+        <div class="history" id="calc-history" aria-live="polite"></div>
+        <input type="text" id="calc-expr" class="expr-input" readonly inputmode="none" placeholder="0" aria-label="表达式" autocomplete="off">
+        <div class="preview" id="calc-preview" aria-live="polite"></div>
+    </section>
+
+    <div class="keys" id="calc-keys">
+        <button type="button" class="key key-clear" data-action="clear" title="清空" aria-label="清空">C</button>
+        <button type="button" class="key key-fn" data-action="back" title="退格" aria-label="退格">⌫</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="(" title="左括号" aria-label="左括号">(</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert=")" title="右括号" aria-label="右括号">)</button>
+        <button type="button" class="key key-op" data-action="insert" data-insert="÷" title="除" aria-label="除">÷</button>
+
+        <button type="button" class="key key-fn" data-action="insert" data-insert="sin(" title="正弦" aria-label="正弦">sin</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="cos(" title="余弦" aria-label="余弦">cos</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="tan(" title="正切" aria-label="正切">tan</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="π" title="圆周率" aria-label="圆周率">π</button>
+        <button type="button" class="key key-op" data-action="insert" data-insert="×" title="乘" aria-label="乘">×</button>
+
+        <button type="button" class="key key-fn" data-action="insert" data-insert="ln(" title="自然对数" aria-label="自然对数">ln</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="log(" title="常用对数" aria-label="常用对数">log</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="√(" title="平方根" aria-label="平方根">√</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="e" title="自然常数" aria-label="自然常数">e</button>
+        <button type="button" class="key key-op" data-action="insert" data-insert="−" title="减" aria-label="减">−</button>
+
+        <button type="button" class="key key-fn" data-action="insert" data-insert="²" title="平方" aria-label="平方">x²</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="^" title="幂运算" aria-label="幂运算">xⁿ</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="!" title="阶乘" aria-label="阶乘">!</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="%" title="百分号" aria-label="百分号">%</button>
+        <button type="button" class="key key-op" data-action="insert" data-insert="+" title="加" aria-label="加">+</button>
+
+        <button type="button" class="key" data-action="insert" data-insert="7">7</button>
+        <button type="button" class="key" data-action="insert" data-insert="8">8</button>
+        <button type="button" class="key" data-action="insert" data-insert="9">9</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="abs(" title="绝对值" aria-label="绝对值">|x|</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="Ans" title="上一个结果" aria-label="上一个结果">Ans</button>
+
+        <button type="button" class="key" data-action="insert" data-insert="4">4</button>
+        <button type="button" class="key" data-action="insert" data-insert="5">5</button>
+        <button type="button" class="key" data-action="insert" data-insert="6">6</button>
+        <button type="button" class="key key-fn" data-action="insert" data-insert="×10^" title="科学计数法" aria-label="科学计数法">EXP</button>
+        <button type="button" class="key key-eq" data-action="equals" title="等于" aria-label="等于">=</button>
+
+        <button type="button" class="key" data-action="insert" data-insert="1">1</button>
+        <button type="button" class="key" data-action="insert" data-insert="2">2</button>
+        <button type="button" class="key" data-action="insert" data-insert="3">3</button>
+        <button type="button" class="key" data-action="insert" data-insert="0">0</button>
+        <button type="button" class="key" data-action="insert" data-insert=".">.</button>
     </div>
-   
-    <!-- <div id="content-mobile">
-        <div class="copyright py-4 text-center text-dark">
-            <div class="container">
-                <small>
-                    <a target="_blank" class="hrefWithoutDecoration2" href="">Copyright © Pavith Bambaravanage  &nbsp;<small></small></a>
-                </small>
-            </div>
-        </div>
-    </div>
-    <div id="content-desktop">
-        <div class="copyright py-4 text-center text-dark">
-            <div class="container">
-                <a target="_blank" class="hrefWithoutDecoration2" href="">Copyright © Pavith Bambaravanage  &nbsp;<small></small></a>
-            </div>
-        </div>
-    </div> -->
 
+    <p class="hint">支持键盘输入：数字、+ - * / ^ ( )，Enter 计算，Esc 清空，Backspace 退格</p>
+</main>
+
+<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    (function () {
+        'use strict';
+
+        // 错误文案：同时提供简体与英文，繁体由 i18n.js 自动转换
+        var ERRORS = {
+            syntax: ['表达式错误', 'Invalid expression'],
+            div0: ['除数不能为零', 'Division by zero'],
+            sqrt_domain: ['负数不能开平方', 'Cannot take square root of a negative number'],
+            log_domain: ['对数的真数必须大于0', 'Logarithm input must be greater than 0'],
+            factorial: ['阶乘仅支持非负整数（最大170）', 'Factorial only supports non-negative integers (max 170)'],
+            out_of_range: ['结果超出范围', 'Result out of range'],
+            undefined: ['结果无定义', 'Result is undefined'],
+            calc: ['计算错误', 'Calculation error']
+        };
+
+        function isEn() {
+            return !!(window.ToolI18n && window.ToolI18n.getLang() === 'en');
+        }
+
+        function tr(text) {
+            return window.ToolI18n ? window.ToolI18n.t(text) : text;
+        }
+
+        function dyn(zh, en) {
+            return isEn() ? en : tr(zh);
+        }
+
+        // 带错误码的异常，便于多语言展示
+        function CalcError(code) {
+            this.code = code;
+        }
+
+        function fail(code) {
+            throw new CalcError(code);
+        }
+
+        function errorText(code) {
+            var pair = ERRORS[code] || ERRORS.calc;
+            return dyn(pair[0], pair[1]);
+        }
+
+        // ---------- 词法分析 ----------
+        function tokenize(str) {
+            var tokens = [];
+            var i = 0;
+            var funcs = ['sin', 'cos', 'tan', 'ln', 'log', 'abs'];
+
+            while (i < str.length) {
+                var ch = str.charAt(i);
+
+                if (/\s/.test(ch)) {
+                    i++;
+                    continue;
+                }
+
+                // 数字（不支持 e 科学计数法，结果为 1×10^n 形式；e 始终表示自然常数）
+                if (/[0-9.]/.test(ch)) {
+                    var numMatch = /^(?:\d+(?:\.\d*)?|\.\d+)/.exec(str.slice(i));
+                    if (!numMatch) fail('syntax');
+                    tokens.push({ type: 'num', value: parseFloat(numMatch[0]) });
+                    i += numMatch[0].length;
+                    continue;
+                }
+
+                if (ch === 'π') {
+                    tokens.push({ type: 'const', name: 'pi' });
+                    i++;
+                    continue;
+                }
+
+                if (ch === 'e') {
+                    tokens.push({ type: 'const', name: 'e' });
+                    i++;
+                    continue;
+                }
+
+                if (str.slice(i, i + 3) === 'Ans') {
+                    tokens.push({ type: 'ans' });
+                    i += 3;
+                    continue;
+                }
+
+                var matchedFunc = false;
+                for (var f = 0; f < funcs.length; f++) {
+                    if (str.slice(i, i + funcs[f].length) === funcs[f]) {
+                        tokens.push({ type: 'func', name: funcs[f] });
+                        i += funcs[f].length;
+                        matchedFunc = true;
+                        break;
+                    }
+                }
+                if (matchedFunc) continue;
+
+                if (ch === '√') {
+                    tokens.push({ type: 'func', name: 'sqrt' });
+                    i++;
+                    continue;
+                }
+
+                if (ch === '(') {
+                    tokens.push({ type: 'lparen' });
+                    i++;
+                    continue;
+                }
+
+                if (ch === ')') {
+                    tokens.push({ type: 'rparen' });
+                    i++;
+                    continue;
+                }
+
+                if (ch === '²') {
+                    tokens.push({ type: 'op', value: 'sq' });
+                    i++;
+                    continue;
+                }
+
+                var op = ch;
+                if (ch === '×') op = '*';
+                else if (ch === '÷') op = '/';
+                else if (ch === '−') op = '-';
+
+                if ('+-*/^!%'.indexOf(op) !== -1) {
+                    tokens.push({ type: 'op', value: op });
+                    i++;
+                    continue;
+                }
+
+                fail('syntax');
+            }
+
+            return tokens;
+        }
+
+        // ---------- 语法分析 + 求值（递归下降） ----------
+        function Parser(tokens, ans, isDeg) {
+            this.tokens = tokens;
+            this.pos = 0;
+            this.ans = ans;
+            this.isDeg = isDeg;
+        }
+
+        Parser.prototype.peek = function () {
+            return this.tokens[this.pos] || null;
+        };
+
+        Parser.prototype.next = function () {
+            return this.tokens[this.pos++] || null;
+        };
+
+        Parser.prototype.startsPrimary = function (t) {
+            if (!t) return false;
+            return t.type === 'num' || t.type === 'const' || t.type === 'ans' ||
+                t.type === 'func' || t.type === 'lparen';
+        };
+
+        Parser.prototype.parse = function () {
+            if (!this.tokens.length) fail('syntax');
+            var value = this.parseExpression();
+            if (this.pos < this.tokens.length) fail('syntax');
+            if (typeof value !== 'number' || isNaN(value)) fail('calc');
+            if (!isFinite(value)) fail('out_of_range');
+            return value;
+        };
+
+        Parser.prototype.parseExpression = function () {
+            var value = this.parseTerm();
+            while (true) {
+                var t = this.peek();
+                if (t && t.type === 'op' && (t.value === '+' || t.value === '-')) {
+                    this.next();
+                    var rhs = this.parseTerm();
+                    value = t.value === '+' ? value + rhs : value - rhs;
+                } else {
+                    break;
+                }
+            }
+            return value;
+        };
+
+        Parser.prototype.parseTerm = function () {
+            var value = this.parseUnary();
+            while (true) {
+                var t = this.peek();
+                if (!t) break;
+
+                if (t.type === 'op' && (t.value === '*' || t.value === '/')) {
+                    this.next();
+                    var rhs = this.parseUnary();
+                    if (t.value === '/') {
+                        if (rhs === 0) fail('div0');
+                        value = value / rhs;
+                    } else {
+                        value = value * rhs;
+                    }
+                } else if (this.startsPrimary(t)) {
+                    // 隐式乘法：2π、2(3+4)、3sin(30) 等
+                    var implicitRhs = this.parseUnary();
+                    value = value * implicitRhs;
+                } else {
+                    break;
+                }
+            }
+            return value;
+        };
+
+        Parser.prototype.parseUnary = function () {
+            var t = this.peek();
+            if (t && t.type === 'op' && (t.value === '+' || t.value === '-')) {
+                this.next();
+                var operand = this.parseUnary();
+                return t.value === '-' ? -operand : operand;
+            }
+            return this.parsePower();
+        };
+
+        Parser.prototype.parsePower = function () {
+            var base = this.parsePostfix();
+            var t = this.peek();
+            if (t && t.type === 'op' && t.value === '^') {
+                this.next();
+                var exponent = this.parseUnary();
+                var result = Math.pow(base, exponent);
+                if (isNaN(result) || !isFinite(result)) fail('out_of_range');
+                return result;
+            }
+            return base;
+        };
+
+        Parser.prototype.parsePostfix = function () {
+            var value = this.parsePrimary();
+            while (true) {
+                var t = this.peek();
+                if (t && t.type === 'op' && (t.value === '!' || t.value === 'sq' || t.value === '%')) {
+                    this.next();
+                    if (t.value === '!') value = factorial(value);
+                    else if (t.value === 'sq') value = value * value;
+                    else value = value / 100;
+                } else {
+                    break;
+                }
+            }
+            return value;
+        };
+
+        Parser.prototype.parsePrimary = function () {
+            var t = this.next();
+            if (!t) fail('syntax');
+
+            if (t.type === 'num') return t.value;
+            if (t.type === 'const') return t.name === 'pi' ? Math.PI : Math.E;
+            if (t.type === 'ans') return this.ans;
+
+            if (t.type === 'lparen') {
+                var inner = this.parseExpression();
+                var close = this.next();
+                if (!close || close.type !== 'rparen') fail('syntax');
+                return inner;
+            }
+
+            if (t.type === 'func') {
+                var open = this.next();
+                if (!open || open.type !== 'lparen') fail('syntax');
+                var arg = this.parseExpression();
+                var end = this.next();
+                if (!end || end.type !== 'rparen') fail('syntax');
+                return this.applyFunc(t.name, arg);
+            }
+
+            fail('syntax');
+        };
+
+        Parser.prototype.applyFunc = function (name, x) {
+            var isDeg = this.isDeg;
+            var rad = isDeg ? x * Math.PI / 180 : x;
+
+            if (name === 'sin') {
+                var s = Math.sin(rad);
+                return Math.abs(s) < 1e-12 ? 0 : s;
+            }
+            if (name === 'cos') {
+                var c = Math.cos(rad);
+                return Math.abs(c) < 1e-12 ? 0 : c;
+            }
+            if (name === 'tan') {
+                if (Math.abs(Math.cos(rad)) < 1e-12) fail('undefined');
+                var tanValue = Math.tan(rad);
+                return Math.abs(tanValue) < 1e-12 ? 0 : tanValue;
+            }
+            if (name === 'ln') {
+                if (x <= 0) fail('log_domain');
+                return Math.log(x);
+            }
+            if (name === 'log') {
+                if (x <= 0) fail('log_domain');
+                return Math.log(x) / Math.LN10;
+            }
+            if (name === 'sqrt') {
+                if (x < 0) fail('sqrt_domain');
+                return Math.sqrt(x);
+            }
+            if (name === 'abs') return Math.abs(x);
+
+            fail('calc');
+        };
+
+        function factorial(n) {
+            if (n < 0 || Math.floor(n) !== n || n > 170) fail('factorial');
+            var result = 1;
+            for (var k = 2; k <= n; k++) result *= k;
+            if (!isFinite(result)) fail('out_of_range');
+            return result;
+        }
+
+        // 自动补齐未闭合的右括号，方便连续输入
+        function closeParens(expr) {
+            var depth = 0;
+            for (var i = 0; i < expr.length; i++) {
+                var ch = expr.charAt(i);
+                if (ch === '(') depth++;
+                else if (ch === ')') {
+                    depth--;
+                    if (depth < 0) return expr;
+                }
+            }
+            while (depth > 0) {
+                expr += ')';
+                depth--;
+            }
+            return expr;
+        }
+
+        function evaluate(rawExpr, autoClose) {
+            var expr = autoClose === false ? rawExpr : closeParens(rawExpr);
+            if (!expr) fail('syntax');
+            var tokens = tokenize(expr);
+            var parser = new Parser(tokens, state.ans, state.angle === 'deg');
+            var value = parser.parse();
+            return { value: value, expr: expr };
+        }
+
+        // 统一数字展示：12 位有效数字；极大/极小值显示为 a×10^n，便于继续参与运算与解析
+        function formatNumber(n) {
+            if (typeof n !== 'number' || isNaN(n) || !isFinite(n)) fail('out_of_range');
+            if (n === 0) return '0';
+            var s = String(parseFloat(n.toPrecision(12)));
+            if (s.indexOf('e') !== -1) {
+                var parts = s.split('e');
+                var power = parseInt(parts[1], 10);
+                return parts[0] + '×10^' + (power < 0 ? '(' + power + ')' : power);
+            }
+            return s;
+        }
+
+        // ---------- 计算器状态与 UI ----------
+        var state = {
+            expr: '',
+            ans: 0,
+            angle: 'deg',
+            justEvaluated: false,
+            errorCode: null
+        };
+        var history = [];
+        var $expr, $preview;
+
+        function renderHistory() {
+            var $box = $('#calc-history');
+            if (!$box.length) return;
+            $box.empty();
+
+            if (!history.length) {
+                $('<div class="history-empty"></div>')
+                    .text(dyn('暂无历史记录', 'No history yet'))
+                    .appendTo($box);
+                return;
+            }
+
+            history.forEach(function (item) {
+                var $row = $('<button type="button" class="history-item"></button>')
+                    .attr('title', dyn('点击使用该结果', 'Click to reuse this result'));
+                $('<span class="history-expr"></span>').text(item.expr).appendTo($row);
+                $row.append(document.createTextNode(' = '));
+                $('<span class="history-result"></span>').text(item.result).appendTo($row);
+                $row.on('click', function () {
+                    state.expr = item.result;
+                    state.justEvaluated = true;
+                    state.errorCode = null;
+                    updateDisplay();
+                    updatePreview();
+                });
+                $box.append($row);
+            });
+
+            $box.scrollTop($box[0].scrollHeight);
+        }
+
+        function updateDisplay() {
+            if (!$expr) return;
+            $expr.val(state.expr);
+            if ($expr[0]) $expr[0].scrollLeft = $expr[0].scrollWidth;
+
+            $('#mode-deg')
+                .toggleClass('active', state.angle === 'deg')
+                .attr('aria-pressed', state.angle === 'deg' ? 'true' : 'false');
+            $('#mode-rad')
+                .toggleClass('active', state.angle === 'rad')
+                .attr('aria-pressed', state.angle === 'rad' ? 'true' : 'false');
+        }
+
+        function updatePreview() {
+            if (!$preview) return;
+            $preview.removeClass('is-error');
+
+            if (state.errorCode) {
+                $preview.text(errorText(state.errorCode)).addClass('is-error');
+                return;
+            }
+
+            if (!state.expr || state.justEvaluated) {
+                $preview.text('');
+                return;
+            }
+
+            try {
+                var res = evaluate(state.expr, true);
+                $preview.text('= ' + formatNumber(res.value));
+            } catch (err) {
+                $preview.text('');
+            }
+        }
+
+        function showError(code) {
+            state.errorCode = ERRORS[code] ? code : 'calc';
+            if ($preview) {
+                $preview.text(errorText(state.errorCode)).addClass('is-error');
+            }
+        }
+
+        function clearAll() {
+            state.expr = '';
+            state.justEvaluated = false;
+            state.errorCode = null;
+            updateDisplay();
+            updatePreview();
+        }
+
+        function backspace() {
+            if (!state.expr) return;
+
+            state.justEvaluated = false;
+            state.errorCode = null;
+
+            var multiTokens = ['×10^', 'sin(', 'cos(', 'tan(', 'ln(', 'log(', 'abs(', '√(', 'Ans'];
+            var removed = false;
+            for (var i = 0; i < multiTokens.length; i++) {
+                var token = multiTokens[i];
+                if (state.expr.slice(-token.length) === token) {
+                    state.expr = state.expr.slice(0, -token.length);
+                    removed = true;
+                    break;
+                }
+            }
+            if (!removed) state.expr = state.expr.slice(0, -1);
+
+            updateDisplay();
+            updatePreview();
+        }
+
+        function insertText(text) {
+            if (!text) return;
+
+            if (state.justEvaluated) {
+                // 结果后输入运算符/后缀可继续计算，输入数字或函数则重新开始
+                if (!/^[+\-−×÷^!%²]$/.test(text)) {
+                    state.expr = '';
+                }
+                state.justEvaluated = false;
+            }
+
+            state.errorCode = null;
+
+            if (text === '.') {
+                var trailingNumber = (state.expr.match(/[0-9.]*$/) || [''])[0];
+                if (trailingNumber.indexOf('.') !== -1) return;
+                var last = state.expr.slice(-1);
+                if (state.expr === '' || /[+\-−×÷^(]/.test(last)) {
+                    text = '0.';
+                } else if (last === ')' || last === 'π' || last === 'e' || last === '²' || last === '!' || last === '%') {
+                    text = '×0.';
+                }
+            } else if (state.expr === '' && /^[+×÷^!%²)]/.test(text)) {
+                return;
+            }
+
+            var lastChar = state.expr.slice(-1);
+            var ops = '+−×÷^';
+
+            // 左括号后不允许直接输入二元运算符（负号除外）
+            if (lastChar === '(' && /^[+×÷^!%²)]/.test(text)) return;
+
+            // 连续输入两个运算符时，用新运算符替换旧的（负号允许作为一元负号）
+            if (lastChar && ops.indexOf(lastChar) !== -1 && text.length === 1 &&
+                ops.indexOf(text) !== -1 && text !== '−') {
+                state.expr = state.expr.slice(0, -1) + text;
+            } else {
+                state.expr += text;
+            }
+
+            updateDisplay();
+            updatePreview();
+        }
+
+        function equals() {
+            if (!state.expr || state.justEvaluated) return;
+
+            try {
+                var res = evaluate(state.expr, true);
+                var formatted = formatNumber(res.value);
+
+                history.push({ expr: res.expr, result: formatted });
+                if (history.length > 50) history.shift();
+
+                state.ans = res.value;
+                state.expr = formatted;
+                state.justEvaluated = true;
+                state.errorCode = null;
+
+                renderHistory();
+                updateDisplay();
+                updatePreview();
+            } catch (err) {
+                showError(err && err.code ? err.code : 'calc');
+            }
+        }
+
+        $(function () {
+            $expr = $('#calc-expr');
+            $preview = $('#calc-preview');
+
+            renderHistory();
+            updateDisplay();
+            updatePreview();
+
+            // 按键点击
+            $('#calc-keys').on('click', '.key', function () {
+                var $btn = $(this);
+                var action = $btn.attr('data-action');
+
+                if (action === 'clear') {
+                    clearAll();
+                } else if (action === 'back') {
+                    backspace();
+                } else if (action === 'equals') {
+                    equals();
+                } else if (action === 'insert') {
+                    insertText($btn.attr('data-insert'));
+                }
+            });
+
+            // 角度单位切换
+            $('.angle-btn').on('click', function () {
+                var mode = $(this).attr('data-mode');
+                if (mode !== 'deg' && mode !== 'rad') return;
+                state.angle = mode;
+                updateDisplay();
+                updatePreview();
+            });
+
+            // 清空历史记录
+            $('#clear-history').on('click', function () {
+                history = [];
+                renderHistory();
+            });
+
+            // 键盘支持
+            $(document).on('keydown', function (e) {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+                var key = e.key;
+                var handled = true;
+
+                if (key.length === 1 && key >= '0' && key <= '9') {
+                    insertText(key);
+                } else if (key === '.') {
+                    insertText('.');
+                } else if (key === '+') {
+                    insertText('+');
+                } else if (key === '-') {
+                    insertText('−');
+                } else if (key === '*') {
+                    insertText('×');
+                } else if (key === '/') {
+                    insertText('÷');
+                } else if (key === '^') {
+                    insertText('^');
+                } else if (key === '(' || key === ')') {
+                    insertText(key);
+                } else if (key === '%' || key === '!') {
+                    insertText(key);
+                } else if (key === 'Enter' || key === '=') {
+                    equals();
+                } else if (key === 'Backspace') {
+                    backspace();
+                } else if (key === 'Escape' || key === 'Delete') {
+                    clearAll();
+                } else {
+                    handled = false;
+                }
+
+                if (handled) e.preventDefault();
+            });
+
+            // 语言切换时刷新动态文案
+            $(window).on('tool-lang-change', function () {
+                renderHistory();
+                updateDisplay();
+                if (state.errorCode) {
+                    showError(state.errorCode);
+                } else {
+                    updatePreview();
+                }
+            });
+        });
+    })();
+</script>
 
 <script>
     window.I18N_EN = {
-        '科学计算器': 'Scientific Calculator'
+        '科学计算器': 'Scientific Calculator',
+        '清空历史': 'Clear History',
+        '清空历史记录': 'Clear history',
+        '角度单位': 'Angle unit',
+        '角度制': 'Degrees',
+        '弧度制': 'Radians',
+        '表达式': 'Expression',
+        '暂无历史记录': 'No history yet',
+        '点击使用该结果': 'Click to reuse this result',
+        '清空': 'Clear',
+        '退格': 'Backspace',
+        '左括号': 'Left parenthesis',
+        '右括号': 'Right parenthesis',
+        '除': 'Divide',
+        '正弦': 'Sine',
+        '余弦': 'Cosine',
+        '正切': 'Tangent',
+        '圆周率': 'Pi',
+        '乘': 'Multiply',
+        '自然对数': 'Natural logarithm',
+        '常用对数': 'Common logarithm',
+        '平方根': 'Square root',
+        '自然常数': "Euler's number",
+        '减': 'Subtract',
+        '平方': 'Square',
+        '幂运算': 'Power',
+        '阶乘': 'Factorial',
+        '百分号': 'Percent',
+        '加': 'Add',
+        '绝对值': 'Absolute value',
+        '上一个结果': 'Previous answer',
+        '科学计数法': 'Scientific notation',
+        '等于': 'Equals',
+        '支持键盘输入：数字、+ - * / ^ ( )，Enter 计算，Esc 清空，Backspace 退格': 'Keyboard supported: digits, + - * / ^ ( ), Enter to calculate, Esc to clear, Backspace to delete',
+        '表达式错误': 'Invalid expression',
+        '除数不能为零': 'Division by zero',
+        '负数不能开平方': 'Cannot take square root of a negative number',
+        '对数的真数必须大于0': 'Logarithm input must be greater than 0',
+        '阶乘仅支持非负整数（最大170）': 'Factorial only supports non-negative integers (max 170)',
+        '结果超出范围': 'Result out of range',
+        '结果无定义': 'Result is undefined',
+        '计算错误': 'Calculation error'
     };
 </script>
 <script src="../i18n.js"></script>
 </body>
-
 </html>
