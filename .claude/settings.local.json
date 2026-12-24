@@ -1,11 +1,35 @@
 {
   "permissions": {
     "allow": [
-      "Bash(powershell -Command \"[System.IO.File]::ReadAllText\\(''c:/code/xieboxing-web/customerServiceAgent/sensitiveWord.js'', [System.Text.Encoding]::GetEncoding\\(''GBK''\\)\\) | Select-Object -First 1000\")",
-      "Bash(powershell -Command \"$bytes = [System.IO.File]::ReadAllBytes\\(''c:/code/xieboxing-web/customerServiceAgent/sensitiveWord.js''\\); [System.Text.Encoding]::GetEncoding\\(''GBK''\\).GetString\\($bytes[0..500]\\)\")",
-      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -Command \"[System.IO.File]::ReadAllText\\(''c:/code/xieboxing-web/customerServiceAgent/sensitiveWord.js'', [System.Text.Encoding]::Default\\) | Select-Object -First 1000\")",
-      "Bash(node -e \":*)",
-      "Bash(node format_array.js)"
+      "Read",
+      "Write",
+      "Edit",
+      "Bash",
+      "Bash(*)",
+      "Bash(npx:*)",
+      "Bash(npx tsx:*)",
+      "Bash(sqlite3:*)",
+      "Bash(sed:*)",
+      "Bash(sh:*)",
+      "Bash(bash:*)",
+      "Git",
+      "Npm",
+      "Pip",
+      "Bash(rm:e:/code/RAG分段/novels/scripts/*)",
+      "Bash(rm:e:/code/RAG分段/novels/!(*.md))",
+      "Bash(rm:e:/code/RAG分段/!(*.md))",
+      "Skill(loop)",
+      "Skill(loop:*)",
+      "Bash(grep -rn \"index.html\\\\|href=\\\\\"/\\\\|location.href\\\\|\\\\.\\\\./\" tool/*.html tool/科学计算器)",
+      "Bash(grep -n \"index.html\\\\|href=\\\\\"/\\\\|location\\\\|\\\\.\\\\./\" tool/*.html)"
+    ],
+    "deny": [],
+    "ask": [],
+    "defaultMode": "bypassPermissions",
+    "allowedModes": [
+      "bypassPermissions",
+      "ask",
+      "default"
     ]
   }
 }

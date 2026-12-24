@@ -1,0 +1,4 @@
+{
+// 唯一有效：自动启动Bypass免确认模式
+"anthropic.claude-code.initialPermissionMode": "bypassPermissions"
+}
