@@ -446,7 +446,7 @@
         /* 经历教育 */
         .exp-edu-wrapper {
             display: grid;
-            grid-template-columns: 1fr 0.9fr;
+            grid-template-columns: 1fr;
             gap: 2rem;
         }
         .work-experience h3, .education h3 {
@@ -458,12 +458,13 @@
             color: #e0f0ff;
         }
         .timeline {
-            border-left: 2px solid #00f0ff;
-            padding-left: 1.2rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
         }
         .timeline-item {
             padding: 1.2rem;
-            margin-bottom: 1.2rem;
+            margin-bottom: 0;
             border-radius: 20px;
         }
         .timeline-marker {
@@ -645,6 +646,9 @@
                 grid-template-columns: 1fr;
             }
             .exp-edu-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .timeline {
                 grid-template-columns: 1fr;
             }
             #scroll-progress {
